@@ -1,0 +1,29 @@
+{
+  "questions": 160,
+  "extended_cross_question_chains": 12,
+  "numbered_sections": 16,
+  "source_words": 23845,
+  "files": {
+    "build_guide.py": 21864,
+    "build_report.json": 765,
+    "diagrams.py": 6007,
+    "DRMS_Architecture.png": 185600,
+    "DRMS_Project_Interview_Guide.docx": 423925,
+    "DRMS_Project_Interview_Guide.html": 201464,
+    "DRMS_Project_Interview_Guide.md": 167838,
+    "DRMS_Project_Interview_Guide.pdf": 1390919,
+    "DRMS_Request_Flow.png": 158217,
+    "PDF_Preview_Page_01.png": 189623,
+    "PDF_Preview_Page_02.png": 172618,
+    "PDF_Preview_Page_06.png": 192214,
+    "PDF_Preview_Page_08.png": 460599,
+    "PDF_Preview_Page_09.png": 444008,
+    "PDF_Preview_Page_12.png": 314344,
+    "PDF_Preview_Page_31.png": 333646,
+    "PDF_Preview_Page_69.png": 61513,
+    "project_evidence.json": 5432,
+    "render_pdf_preview.ps1": 2318,
+    "validate_guide.py": 2975,
+    "verify_project.py": 6211
+  }
+}

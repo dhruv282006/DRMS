@@ -1,0 +1,55 @@
+{
+  "checked_date": "2026-11-19",
+  "sources": [
+    {
+      "title": "XGBoost",
+      "url": "https://arxiv.org/abs/1603.02754",
+      "status": "Primary author paper checked"
+    },
+    {
+      "title": "SHAP",
+      "url": "https://arxiv.org/abs/1705.07874",
+      "status": "Primary author paper checked"
+    },
+    {
+      "title": "Assam flood hazard zoning",
+      "url": "https://www.mdpi.com/2072-4292/14/24/6229",
+      "status": "Publisher search record checked; author attribution corrected"
+    },
+    {
+      "title": "Disaster resource allocation",
+      "url": "https://www.mdpi.com/2305-6290/9/1/41",
+      "status": "Publisher abstract checked"
+    },
+    {
+      "title": "K-Means",
+      "url": "https://digicoll.lib.berkeley.edu/record/113015",
+      "status": "Original publication archive record checked"
+    },
+    {
+      "title": "Statistical learning textbook",
+      "url": "https://www.statlearning.com/",
+      "status": "Author-maintained book site checked"
+    },
+    {
+      "title": "SDG 11",
+      "url": "https://sdgs.un.org/goals/goal11",
+      "status": "Official targets checked"
+    },
+    {
+      "title": "SDG 13",
+      "url": "https://sdgs.un.org/goals/goal13",
+      "status": "Official targets checked"
+    },
+    {
+      "title": "US20130332474A1",
+      "url": "https://patents.google.com/patent/US20130332474A1/en",
+      "status": "Patent publication and related grant-publication dates checked; legal status not independently established"
+    },
+    {
+      "title": "Espacenet",
+      "url": "https://worldwide.espacenet.com/",
+      "status": "Linked lookup attempted; document page retrieval unsuccessful"
+    }
+  ]
+}

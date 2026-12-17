@@ -1,0 +1,1146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRMS Project Interview Guide</title><style>
+    :root{color-scheme:light}*{box-sizing:border-box}
+    body{margin:0;background:#edf2f7;color:#243448;font:16px/1.65 'Segoe UI',Arial,sans-serif}
+    main{max-width:1100px;margin:24px auto;padding:48px 62px;background:white;border-radius:12px;box-shadow:0 4px 24px #163d6812}
+    h1,h2,h3{color:#163d68;line-height:1.3;scroll-margin-top:24px}
+    h1{font-size:40px}h2{margin-top:42px;font-size:27px;border-bottom:2px solid #dfebf4;padding-bottom:10px}
+    h3{font-size:20px;margin-top:30px}.question{color:#087f8c}
+    p{margin:12px 0 16px}li{margin:7px 0}a{color:#087f8c;text-underline-offset:3px}
+    table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;margin:22px 0}
+    th,td{border:1px solid #d5dfeb;text-align:left;vertical-align:top;padding:10px}
+    th{background:#163d68;color:white}tr:nth-child(even){background:#f1f5fa}
+    figure{margin:28px 0}img{width:100%;height:auto}
+    pre{background:#eff4f9;padding:16px;border-radius:6px;font:13px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+    code{overflow-wrap:anywhere}blockquote{border-left:4px solid #087f8c;margin:22px 0;padding:4px 20px;background:#f2f8fa}
+    nav{max-width:1100px;margin:24px auto 0;background:#163d68;padding:20px 28px;border-radius:12px}
+    nav a{display:inline-block;margin:5px 16px 5px 0;color:white;font-size:14px}
+    .hint{max-width:1100px;margin:20px auto;color:#536579;font-size:14px}.print-index{display:none}
+    @media(max-width:700px){main{margin:12px;padding:22px}nav{margin:12px}h1{font-size:30px}table{font-size:11px}th,td{padding:6px}}
+    @media print{
+      @page{size:A4;margin:17mm 15mm 19mm;@bottom-center{content:'DRMS Interview Guide | ' counter(page);font:8pt Arial;color:#536579}}
+      body{background:white;font:10pt/1.42 Arial,sans-serif;color:#243448}
+      main{max-width:none;padding:0;margin:0;border-radius:0;box-shadow:none}
+      nav,.hint{display:none}h1{font-size:29pt;margin:15mm 0 10mm}
+      .print-index{display:block;break-before:page;break-after:page}.print-index h2{margin-top:0}
+      .print-index ol{list-style:none;padding-left:0}
+      .print-index li{margin:10pt 0}
+      h2{font-size:18pt}h2.chapter{break-before:page;margin-top:0}
+      h3{font-size:12pt;margin-top:18pt;break-after:avoid}
+      p{orphans:3;widows:3;margin:7pt 0 10pt}
+      table{font-size:8pt;line-height:1.35;table-layout:fixed}
+      th,td{padding:6px;overflow-wrap:anywhere}thead{display:table-header-group}
+      th{background:#e7edf6;color:#163d68}tr{break-inside:avoid}
+      pre,figure{break-inside:avoid}pre{font-size:8pt}
+      img{max-height:198mm;object-fit:contain}a{color:#087f8c}
+    }
+    </style></head><body><nav aria-label="Guide sections"><a href="#heading_3">1. Start here: verified facts and resume corrections</a><a href="#heading_8">2. Introduce the project and explain your contribution</a><a href="#heading_14">3. Architecture and complete request flows</a><a href="#heading_19">4. Every technology: what it does and why this stack</a><a href="#heading_22">5. React and JavaScript explained in simple words</a><a href="#heading_28">6. Backend and API fundamentals in this project</a><a href="#heading_34">7. All 16 domain endpoints and how to discuss them</a><a href="#heading_35">8. Machine learning: understand the entire 12-feature pipeline</a><a href="#heading_41">9. Priority, resources, alerts, routing and maps</a><a href="#heading_48">10. Interview question bank: 160 answers and answered follow-ups</a><a href="#heading_225">11. Twelve realistic cross-question conversations</a><a href="#heading_238">12. Current limitations: what to acknowledge and how to answer</a><a href="#heading_240">13. Node, Express, MongoDB, JWT, bcrypt, OAuth and OTP</a><a href="#heading_250">14. Whiteboard, code-reading and scenario exercises</a><a href="#heading_261">15. Demonstration plan and preparation schedule</a><a href="#heading_267">16. References, verification scope and rebuilding the document</a></nav><main><h1 id="heading_1">DRMS Disaster Relief Management System</h1>
+<h2 id="heading_2">Interview preparation guide</h2>
+<p>Prepared for Ajay | 30 October 2026 | Code-verified project edition</p>
+<p><strong>Your goal:</strong> Explain the project naturally, describe your actual contribution, understand every technology, defend the resume claims, and handle progressively deeper questions.</p>
+<p><strong>How to practise:</strong> Read the text labelled <strong>Say</strong> aloud. Learn the reasoning instead of memorising sentences. Completed-work language is appropriate only for work you personally did. Use <strong>I would</strong> for proposed improvements. Replace the personal-history placeholders before your interview. Code shows what exists; it cannot establish who wrote it or how long you worked on it.</p>
+<p><strong>Scope:</strong> This guide concerns the flood dashboard in this repository, not the separate donation application guide. React is implemented here. Node.js supports frontend tooling, while Python/FastAPI runs the application backend. Express, MongoDB, JWT, bcrypt, OAuth and OTP are not implemented in this project; Section 13 explains them as comparison and extension topics.</p>
+<p>No document can predict every possible interview question. This guide gives you 160 project-specific questions with first-person answers and answered follow-ups, 12 longer cross-question conversations, architecture diagrams, formulas, whiteboard exercises and a preparation plan.</p>
+<section class="print-index"><h2>Find your topic</h2><ol><li><a href="#heading_3">1. Start here: verified facts and resume corrections</a></li><li><a href="#heading_8">2. Introduce the project and explain your contribution</a></li><li><a href="#heading_14">3. Architecture and complete request flows</a></li><li><a href="#heading_19">4. Every technology: what it does and why this stack</a></li><li><a href="#heading_22">5. React and JavaScript explained in simple words</a></li><li><a href="#heading_28">6. Backend and API fundamentals in this project</a></li><li><a href="#heading_34">7. All 16 domain endpoints and how to discuss them</a></li><li><a href="#heading_35">8. Machine learning: understand the entire 12-feature pipeline</a></li><li><a href="#heading_41">9. Priority, resources, alerts, routing and maps</a></li><li><a href="#heading_48">10. Interview question bank: 160 answers and answered follow-ups</a></li><li><a href="#heading_225">11. Twelve realistic cross-question conversations</a></li><li><a href="#heading_238">12. Current limitations: what to acknowledge and how to answer</a></li><li><a href="#heading_240">13. Node, Express, MongoDB, JWT, bcrypt, OAuth and OTP</a></li><li><a href="#heading_250">14. Whiteboard, code-reading and scenario exercises</a></li><li><a href="#heading_261">15. Demonstration plan and preparation schedule</a></li><li><a href="#heading_267">16. References, verification scope and rebuilding the document</a></li></ol><p>Start with Sections 1–3, then practise the questions and follow-up conversations aloud. Use the personal-ownership placeholders only after filling in your actual work.</p></section><h2 class="chapter" id="heading_3">1. Start here: verified facts and resume corrections</h2>
+<h3 id="heading_4">1.1 Your submitted resume description</h3>
+<blockquote><p>Built a disaster relief platform processing 816 district-level records across 37 states for flood-risk monitoring, severity classification, and emergency planning.<br/><br/>Developed a 12-feature XGBoost pipeline and 17 FastAPI endpoints for predictions, alerts, routing, resource allocation, GeoJSON maps, and analytics.</p></blockquote>
+<p>The core project is present, but some wording needs precision before you are challenged on it.</p>
+<table><thead><tr><th>Topic</th><th>What the current code/data proves</th><th>How to describe it professionally</th></tr></thead><tbody>
+<tr><td>Dataset size</td><td>Both unified CSV files contain 816 rows and 40 columns</td><td>816 raw district-level records</td></tr>
+<tr><td>Cleaned runtime size</td><td>Startup cleaning removes 84 duplicate rows across 12 duplicated district/state groups, leaving 732 unique pairs</td><td>732 unique district/state entries after cleaning</td></tr>
+<tr><td>Geographic coverage</td><td>37 distinct source labels, including states, union territories and legacy labels</td><td>37 state/UT labels in the source dataset; do not call these 37 current Indian states</td></tr>
+<tr><td>Feature count</td><td><code>FEATURES</code> in <code>flood_predictor.py</code> contains exactly 12 predictors</td><td>12-feature XGBoost regression pipeline</td></tr>
+<tr><td>Target</td><td><code>Severity_Score</code></td><td>Predict a numerical severity score, then apply rule thresholds</td></tr>
+<tr><td>Endpoint count</td><td>16 application <code>/api</code> operations; 2 additional manual routes <code>/</code> and <code>/health</code></td><td>16 domain API endpoints, plus service-info and health routes</td></tr>
+<tr><td>Main dashboard</td><td>Uses simulated rainfall and a historical-severity adjustment formula</td><td>A fast heuristic planning dashboard</td></tr>
+<tr><td>ML endpoint</td><td><code>POST /api/predict</code> calls the trained XGBoost pipeline</td><td>A separate ML inference endpoint</td></tr>
+<tr><td>Weather</td><td>OpenWeather integration exists; the dashboard itself simulates weather</td><td>Live-capable weather endpoints with simulation paths</td></tr>
+<tr><td>Optimisation</td><td>Greedy allocation sorted by severity</td><td>Heuristic resource allocation; no active PuLP solver</td></tr>
+<tr><td>Persistence/authentication</td><td>CSV, GeoJSON, joblib and in-process state; no database or login</td><td>Prototype without durable operational storage or user authentication</td></tr>
+<tr><td>Performance/impact</td><td>No controlled production benchmark or field outcome supplied</td><td>Discuss functionality; do not invent accuracy, response time or lives saved</td></tr>
+</tbody></table>
+<p><strong>Say if asked about the counts:</strong> “The input CSV has 816 records. After normalising names and removing duplicate district/state entries, the runtime dashboard works with 732 unique entries. The 37 figure refers to labels in the source data, including union territories and legacy administrative names. In the current version I can show 16 domain API endpoints plus two service routes; I would update the endpoint count on my resume.”</p>
+<p>Do not invent a past 17-endpoint revision to defend the submitted number. You would need a real historical commit to make that claim.</p>
+<h3 id="heading_5">1.2 Safer resume wording</h3>
+<blockquote><p>Built a React and FastAPI disaster-relief planning dashboard using 816 source records, cleaned into 732 unique district/state entries across 37 source state/UT labels.<br/><br/>Implemented a 12-feature XGBoost severity-regression pipeline and 16 domain API endpoints for prediction, weather, alerts, resource planning, routing, GeoJSON maps and CSV reporting.</p></blockquote>
+<p>Use “implemented” only for the parts you personally implemented. If this was team work, write “contributed to” and name your owned modules. This wording describes an academic planning prototype, not a validated operational forecasting service.</p>
+<h3 id="heading_6">1.3 Fill in these personal facts</h3>
+<ul><li>Team size: [actual number]. Duration: [actual dates]. Your role: [actual role].</li><li>Modules you wrote: [actual paths]. Modules built by teammates or adapted: [actual details].</li><li>One difficult bug you personally diagnosed: [symptom, cause, fix, verification].</li><li>Original dataset sources and licence: [traceable source documents]. The CSV alone does not establish provenance.</li><li>Exact severity-target and DFSI definitions: [original dataset documentation]. Do not guess what DFSI stands for.</li><li>Any actual measured evaluation: [saved report, split, seed and metrics]. No verified numerical ML score is asserted in this guide.</li><li>Hosting you personally completed: [URL and deployment evidence]. Configuration files alone do not prove deployment.</li></ul>
+<h3 id="heading_7">1.4 Evidence map: know which file to open</h3>
+<p>All paths below are relative to the repository root.</p>
+<table><thead><tr><th>Interview topic</th><th>Evidence to open</th></tr></thead><tbody>
+<tr><td>Dependencies and frontend versions</td><td><code>flood-dashboard/frontend/package.json</code> and <code>package-lock.json</code></td></tr>
+<tr><td>Backend packages</td><td><code>flood-dashboard/backend/requirements.txt</code></td></tr>
+<tr><td>Startup, router registration, CORS</td><td><code>flood-dashboard/backend/app.py</code></td></tr>
+<tr><td>Paths, thresholds and dispatch centres</td><td><code>flood-dashboard/backend/config.py</code></td></tr>
+<tr><td>Normalisation, deduplication and CSV loading</td><td><code>flood-dashboard/backend/routers/states.py</code></td></tr>
+<tr><td>Features, training, inference and heuristic probability</td><td><code>flood-dashboard/backend/models/flood_predictor.py</code></td></tr>
+<tr><td>Main dashboard formula</td><td><code>flood-dashboard/backend/routers/dashboard.py</code></td></tr>
+<tr><td>Actual ML request path</td><td><code>flood-dashboard/backend/routers/prediction.py</code></td></tr>
+<tr><td>Priority weights</td><td><code>flood-dashboard/backend/models/priority_engine.py</code></td></tr>
+<tr><td>Greedy allocation and cost estimates</td><td><code>flood-dashboard/backend/models/resource_optimizer.py</code></td></tr>
+<tr><td>Weather integration and fallbacks</td><td><code>flood-dashboard/backend/services/weather_service.py</code>, <code>routers/weather.py</code></td></tr>
+<tr><td>Routing integration</td><td><code>flood-dashboard/backend/services/routing_service.py</code></td></tr>
+<tr><td>Alert rules and stable IDs</td><td><code>flood-dashboard/backend/services/alert_service.py</code></td></tr>
+<tr><td>Detail explanation and static water references</td><td><code>flood-dashboard/backend/routers/alert_detail.py</code></td></tr>
+<tr><td>CSV columns and export</td><td><code>flood-dashboard/backend/routers/reports.py</code></td></tr>
+<tr><td>Shared frontend state and HTTP actions</td><td><code>flood-dashboard/frontend/src/store/floodStore.js</code></td></tr>
+<tr><td>Navigation and 10-minute refresh</td><td><code>flood-dashboard/frontend/src/App.jsx</code></td></tr>
+<tr><td>Map matching and colours</td><td><code>src/components/map/FloodMap.jsx</code>, <code>src/utils/colorScale.js</code> under frontend</td></tr>
+<tr><td>Modal request hook</td><td><code>flood-dashboard/frontend/src/hooks/useAlertDetail.js</code></td></tr>
+<tr><td>GeoJSON preprocessing</td><td><code>flood-dashboard/preprocess_geojson.py</code></td></tr>
+</tbody></table>
+<h2 class="chapter" id="heading_8">2. Introduce the project and explain your contribution</h2>
+<h3 id="heading_9">2.1 A 30-second introduction</h3>
+<p><strong>Say:</strong> “My project is a disaster-relief planning dashboard focused on flood risk. It brings district-level severity information, weather views, alerts, resource gaps and route estimates into one interface. I used React for the frontend and Python with FastAPI for the backend. The repository also includes a 12-feature XGBoost model exposed through a prediction endpoint. The goal is to help an operator identify vulnerable districts and explore response plans.”</p>
+<h3 id="heading_10">2.2 A 90-second explanation</h3>
+<p><strong>Say:</strong> “The problem I focused on was that flood-risk information and response planning can be scattered across separate datasets and tools. I built a prototype that presents district data, severity maps, priority rankings, estimated resource requirements and routing in one workflow.</p>
+<p>“The input contains 816 district-level records. The backend normalises names and removes duplicates, leaving 732 unique district/state entries across 37 source geographic labels. React renders seven views, Zustand shares the selected state and results, and Leaflet displays district polygons. FastAPI provides the data and decision endpoints.</p>
+<p>“For machine learning, I used an XGBoost regressor with 12 features to estimate severity, followed by threshold-based categories. That model runs through a dedicated prediction endpoint. The main dashboard currently uses a faster historical-severity formula with simulated weather, so I describe those paths separately.</p>
+<p>“My contribution was [your actual owned modules]. The main lesson was making the data, prediction logic and interface agree about names, units and risk meaning. The next steps are consistent scoring, stronger evaluation and operational data integration.”</p>
+<h3 id="heading_11">2.3 A three-minute explanation structure</h3>
+<ol><li><strong>Problem, 20 seconds:</strong> “An operator needs to know where risk is high, what resources are missing and where response teams could travel.”</li><li><strong>Workflow, 30 seconds:</strong> “Select a state, inspect the map and rankings, open an alert, review resource gaps, estimate a route and download a report.”</li><li><strong>Architecture, 45 seconds:</strong> “React calls FastAPI; the backend loads CSV and GeoJSON, separates prediction from rule-based decision modules, and integrates weather and routing providers.”</li><li><strong>Your work, 45 seconds:</strong> “I personally implemented [specific module], including [concrete request or algorithm].”</li><li><strong>Technical depth, 25 seconds:</strong> “The ML model is a regressor; classification is applied after scoring. The allocation method is greedy, with explicit estimated supply and demand.”</li><li><strong>Limitation and improvement, 15 seconds:</strong> “It is a planning prototype. I would first unify scoring and source metadata before validating it on independent flood events.”</li></ol>
+<h3 id="heading_12">2.4 “What exactly did YOU do?”</h3>
+<p>Use the version matching your actual ownership.</p>
+<p><strong>If you built the entire project:</strong> “I worked across the frontend, API and modelling layers. For example, I implemented the state-selection flow, connected the shared store to the dashboard API, prepared district data, exposed the prediction route and integrated the map, alert and resource views. I can walk through one path in code from the click to the final response.”</p>
+<p><strong>If your role was frontend:</strong> “My main ownership was the React dashboard: page components, Zustand actions, API integration, map interaction and loading/error states. The backend and model were [teammate's responsibility / existing modules]. I understand their contracts, but I would distinguish that from code I personally wrote.”</p>
+<p><strong>If your role was backend/ML:</strong> “I owned [actual routers/data preparation/model work]. I designed the inputs and outputs so the frontend could consume the results, and implemented [concrete function]. My frontend contribution was [actual scope].”</p>
+<p><strong>Follow-up: “Show me one contribution.”</strong> “I would open [owned file], show its caller and inputs, walk through the transformation, then show the response and how I checked it. For example, <code>selectState</code> requests a dashboard payload and distributes it to the shared state.”</p>
+<h3 id="heading_13">2.5 Answering a question you cannot fully answer</h3>
+<p><strong>Say:</strong> “I have not implemented that part in this project. My understanding is [accurate short explanation]. To add it, I would [concrete approach], and verify [important failure condition].”</p>
+<p>For an implementation fact you cannot recall: “I do not want to guess the value. I can show the configuration or dependency file and explain how it affects the system.”</p>
+<h2 class="chapter" id="heading_14">3. Architecture and complete request flows</h2>
+<h3 id="heading_15">3.1 Actual architecture</h3>
+<figure><img alt="DRMS actual architecture: dashboard heuristics and ML inference are distinct paths" src="DRMS_Architecture.png"/></figure>
+<p><strong>Say:</strong> “The browser runs a React single-page application. Zustand stores shared UI state and Axios sends requests to FastAPI. FastAPI loads the district CSV, simplified GeoJSON and model artefact at startup. Domain modules calculate rankings, allocations and alerts. Weather and routing services provide vendor integrations and fallback results. There is no database or authentication service in the current architecture.”</p>
+<p>The diagram separates two important paths: the dashboard planning path uses historical severity plus simulated rainfall; <code>POST /api/predict</code> uses the XGBoost pipeline. Imports of <code>predict</code> in another file do not prove the function is called.</p>
+<h3 id="heading_16">3.2 Selecting a state: the real browser-to-backend flow</h3>
+<figure><img alt="State selection, dashboard planning and separate XGBoost inference request flow" src="DRMS_Request_Flow.png"/></figure>
+<ol><li><code>App</code> initially renders <code>StateSelector</code> and fetches the available state labels.</li><li>Selecting a state calls <code>useFloodStore.selectState(stateName)</code>.</li><li>The store resets relevant data, sets loading flags and requests <code>GET /api/dashboard/{state_name}</code>.</li><li>Vite's development proxy forwards <code>/api</code> to <code>http://127.0.0.1:8000</code>. A production host needs its own equivalent route configuration.</li><li>The dashboard router filters the in-memory dataframe for the normalised state.</li><li>For each district it simulates weather and adjusts historical severity. It then computes summary, priorities, allocation estimates and alerts.</li><li>The response contains <code>districts</code>, <code>summary</code>, <code>priorities</code>, <code>resources</code>, <code>alerts</code> and <code>weather_status</code>.</li><li>Zustand updates those fields, causing consuming React components to render the new data.</li><li>The store separately requests state GeoJSON. The map joins polygon names to district records and applies styles.</li><li>An interval refreshes the selected state's dashboard every ten minutes while that selection is active.</li></ol>
+<p><strong>Important:</strong> API-key status is not provenance for every number on screen. The dashboard still calls simulation even when a weather key is active.</p>
+<h3 id="heading_17">3.3 Training versus inference</h3>
+<p><strong>Training:</strong> Read raw CSV → build historical plus synthetic weather features → fill missing values → 80/20 random split → fit StandardScaler and XGBRegressor → print test R² → persist pipeline with joblib.</p>
+<p><strong>Inference:</strong> Validate district request → look up district history in cleaned runtime data → use supplied rainfall, or simulate missing rainfall → construct 12 columns in fixed order → pipeline prediction → clamp score to 0–10 → thresholds and advisory fields → JSON response.</p>
+<p><strong>Say:</strong> “Training learns the model once from examples. Inference uses the saved model for a new input. The application loads the saved pipeline at startup; if the artefact is missing, the current loader trains it at startup, which I would avoid in production.”</p>
+<h3 id="heading_18">3.4 Other flows you should know</h3>
+<p><strong>Weather:</strong> A dedicated endpoint can call OpenWeather for current weather and forecast, returning source information. Bulk weather permits live calls for at most eight districts and applies a three-second combined timeout for each attempted district; the remaining districts use simulation. Global API availability does not imply every district is live.</p>
+<p><strong>Alert detail:</strong> Clicking an alert opens a modal. <code>useAlertDetail</code> tracks data/loading/error and requests the district detail. That backend path independently simulates weather and computes a heuristic severity, resource requirements, cost explanation and static water references.</p>
+<p><strong>Routing:</strong> The form posts coordinates and planning parameters. The service tries OpenRouteService with the <code>driving-car</code> profile; otherwise it returns Haversine-based estimated distance, ETA and a straight interpolated line. A <code>vehicle_type</code> field exists but does not currently select another provider profile.</p>
+<p><strong>CSV:</strong> The report route independently generates simulated conditions, priorities and alerts, writes 25 columns using Python's CSV module, and returns a download response. It does not export a frozen copy of the dashboard snapshot. Some column mappings need correction, discussed in Section 12.</p>
+<h2 class="chapter" id="heading_19">4. Every technology: what it does and why this stack</h2>
+<p>Version strings here are declarations from this repository, not claims about the newest available releases. Frontend declarations use compatible-version ranges; consult the lockfile for exact resolved frontend versions. Python itself and Node.js runtime versions are not pinned in the inspected files.</p>
+<table><thead><tr><th>Technology/tool</th><th>Present role</th><th>Why it fits / interview wording</th></tr></thead><tbody>
+<tr><td>JavaScript and JSX</td><td>Frontend language and component markup</td><td>“I use JavaScript for browser behaviour and JSX to describe component structure.”</td></tr>
+<tr><td>React <code>^19.2.5</code> / React DOM</td><td>Interactive page and component rendering</td><td>“Reusable components make it easier to keep map, panels and pages consistent.”</td></tr>
+<tr><td>React Router DOM <code>^7.14.2</code></td><td>Seven browser routes</td><td>“It switches views without a full page reload.”</td></tr>
+<tr><td>Zustand <code>^5.0.12</code></td><td>Shared client state and async actions</td><td>“Multiple pages need the same selected state and district data without prop drilling.”</td></tr>
+<tr><td>Axios <code>^1.15.2</code></td><td>Main JSON HTTP requests, base URL and timeouts</td><td>“It centralises common request settings and exposes response/error details.”</td></tr>
+<tr><td>Browser Fetch API</td><td>CSV download</td><td>“The report button fetches a file response and turns it into a browser download.”</td></tr>
+<tr><td>Vite <code>^8.0.10</code></td><td>Dev server, bundling, React/Tailwind plugins, dev proxy</td><td>“It supports fast iteration and a production frontend build.”</td></tr>
+<tr><td>Node.js and npm</td><td>Run Vite and manage frontend packages</td><td>“Node is a tooling runtime here, not the FastAPI application's backend.”</td></tr>
+<tr><td>Tailwind CSS <code>^4.2.4</code></td><td>Utility styling and theme CSS</td><td>“Utilities help me compose consistent spacing, layout and colour.”</td></tr>
+<tr><td>Leaflet <code>^1.9.4</code></td><td>Browser map engine</td><td>“It draws map layers and handles zoom, bounds and interactions.”</td></tr>
+<tr><td>react-leaflet <code>^5.0.0</code></td><td>React bindings for Leaflet</td><td>“It lets components declare map layers and synchronise them with React data.”</td></tr>
+<tr><td>GeoJSON</td><td>District polygons and feature properties</td><td>“It carries boundaries; the CSV carries the risk-related values joined to those boundaries.”</td></tr>
+<tr><td>CARTO tiles / OpenStreetMap data</td><td>Background basemap referenced by the map</td><td>“The basemap supplies geographical context, while district overlays are our data.”</td></tr>
+<tr><td>Recharts <code>^3.8.1</code></td><td>React charts for distributions and resource/rain views</td><td>“It maps JavaScript arrays into reusable chart components.”</td></tr>
+<tr><td>lucide-react <code>^1.11.0</code></td><td>Interface icons</td><td>“It provides consistent SVG icons; it has no prediction role.”</td></tr>
+<tr><td>ESLint and React plugins</td><td>Static JavaScript and hooks checks</td><td>“Lint checks catch certain code-quality mistakes; they do not prove domain correctness.”</td></tr>
+<tr><td>Python</td><td>Backend and modelling language</td><td>“The data-processing and ML libraries are already in Python, so I avoid a second application backend language.”</td></tr>
+<tr><td>FastAPI <code>0.115.0</code></td><td>HTTP routes, request handling, generated API schema</td><td>“Typed request models and automatic API documentation simplify integration.”</td></tr>
+<tr><td>Pydantic</td><td>Transitive request-model dependency used via BaseModel</td><td>“It parses and validates request structure and types; domain bounds still need explicit rules.”</td></tr>
+<tr><td>Uvicorn <code>0.30.6</code></td><td>ASGI server</td><td>“It accepts HTTP connections and runs the FastAPI app.”</td></tr>
+<tr><td>pandas <code>2.2.3</code></td><td>CSV, dataframe cleaning, filtering, summaries</td><td>“The dataset is small enough for straightforward in-memory analysis.”</td></tr>
+<tr><td>NumPy <code>1.26.4</code></td><td>Numeric operations, missing/finite checks, training noise</td><td>“It supplies efficient numerical primitives used directly and by the ML ecosystem.”</td></tr>
+<tr><td>scikit-learn <code>1.5.2</code></td><td>Pipeline, StandardScaler and train/test split</td><td>“It packages preprocessing and prediction together.”</td></tr>
+<tr><td>XGBoost <code>2.1.1</code></td><td>Gradient-boosted tree regressor</td><td>“It is a reasonable candidate for nonlinear patterns in structured features, subject to evaluation.”</td></tr>
+<tr><td>joblib <code>1.4.2</code></td><td>Save/load fitted pipeline</td><td>“It avoids retraining the model for every request.”</td></tr>
+<tr><td>HTTPX <code>0.27.2</code></td><td>Async weather and routing provider HTTP calls</td><td>“It supports awaited network requests with timeouts.”</td></tr>
+<tr><td>asyncio</td><td>Background verification, concurrent bulk weather tasks</td><td>“It lets network-bound tasks wait concurrently.”</td></tr>
+<tr><td>python-dotenv <code>1.0.1</code></td><td>Load development environment configuration</td><td>“It separates runtime configuration from source code.”</td></tr>
+<tr><td>CSV / JSON / pathlib / math / datetime</td><td>Standard-library data, path, distance and time helpers</td><td>“These handle exports, geometry files, paths, formulas and timestamps.”</td></tr>
+<tr><td>PuLP <code>2.9.0</code></td><td>Listed dependency, unused in active allocation code</td><td>“The current allocator is greedy; I have not implemented an LP model with PuLP.”</td></tr>
+<tr><td>Git</td><td>Repository versioning</td><td>“I can use commit history to explain changes, subject to my actual workflow.”</td></tr>
+<tr><td>Docker Compose / Render YAML</td><td>Deployment configuration files</td><td>“They express deployment intent. The referenced Dockerfile is absent in the inspected tree, so the deployment path is incomplete.”</td></tr>
+</tbody></table>
+<p>The React introduction describes UI composition through components; FastAPI documents its typed API and schema features. These explain the roles above, while actual usage is established by the repository files. <a href="https://react.dev/learn">React quick start</a>, <a href="https://fastapi.tiangolo.com/features/">FastAPI features</a>.</p>
+<p><strong>Development dependencies in plain words:</strong> <code>@vitejs/plugin-react</code> connects React transformation and refresh behaviour to Vite. <code>@tailwindcss/vite</code> connects Tailwind processing. <code>@eslint/js</code> supplies JavaScript lint configurations; <code>eslint-plugin-react-hooks</code> checks hook rules; <code>eslint-plugin-react-refresh</code> checks refresh-related component-export conventions; <code>globals</code> supplies recognised environment global names. <code>@types/react</code> and <code>@types/react-dom</code> provide type declarations for tooling and editor assistance; their presence does not mean the application itself was written in TypeScript. These packages help build or check the frontend and do not run the flood model.</p>
+<h3 id="heading_20">4.1 Why this stack instead of another one?</h3>
+<p><strong>Say:</strong> “React fits a dashboard with repeated panels, maps and interactive filters. FastAPI keeps the API in the same language as pandas and XGBoost, so I can call the model directly without a separate Node-to-Python service. Zustand is enough for shared state at this scale. Leaflet and GeoJSON fit district-level mapping. CSV is acceptable for a small, mostly read-only prototype, though I would add a database for operational updates.”</p>
+<p><strong>Do not say:</strong> “React is always fastest,” “FastAPI is automatically secure,” “XGBoost is always most accurate,” “MongoDB cannot handle geospatial data,” or “a library is used just because it appears in requirements.” Tie choices to this problem and measured evidence.</p>
+<h3 id="heading_21">4.2 Learn these comparisons</h3>
+<table><thead><tr><th>Comparison</th><th>Spoken answer</th></tr></thead><tbody>
+<tr><td>React versus plain JavaScript</td><td>“Plain JavaScript is enough for simpler pages. React helps organise interacting views as reusable components.”</td></tr>
+<tr><td>Zustand versus Context</td><td>“Context distributes values; Zustand gives a dedicated shared store with actions and subscriptions. I chose a small store for this dashboard's cross-page state.”</td></tr>
+<tr><td>Zustand versus Redux</td><td>“Redux offers a more prescriptive ecosystem. Zustand required less setup for this prototype; neither is automatically faster in every application.”</td></tr>
+<tr><td>Axios versus fetch</td><td>“Both make HTTP requests. Axios supplies convenient shared defaults; fetch is built into the browser and works well for this download.”</td></tr>
+<tr><td>FastAPI versus Express</td><td>“Both can serve APIs. Python was convenient because the preprocessing and model code were already Python.”</td></tr>
+<tr><td>FastAPI versus Django</td><td>“Django has broader built-in application features. This prototype mainly needs API endpoints, so FastAPI fits the narrower service.”</td></tr>
+<tr><td>XGBoost versus linear regression</td><td>“Linear regression is an important simple baseline. Boosted trees can model nonlinear interactions, but I need a fair evaluation before claiming improvement.”</td></tr>
+<tr><td>XGBoost versus random forest</td><td>“A forest generally averages independently trained trees; boosting adds trees sequentially to improve the current prediction.”</td></tr>
+<tr><td>CSV versus database</td><td>“CSV is simple for this fixed dataset. A database becomes valuable for concurrent updates, queries, histories and access control.”</td></tr>
+<tr><td>Leaflet versus Google Maps</td><td>“Leaflet supports custom overlays without tying the dashboard to one hosted map API. Tile terms and operational requirements still matter.”</td></tr>
+</tbody></table>
+<h2 class="chapter" id="heading_22">5. React and JavaScript explained in simple words</h2>
+<h3 id="heading_23">5.1 The actual component structure</h3>
+<pre><code>main.jsx: StrictMode &gt; BrowserRouter &gt; App
+App, before selection: StateSelector
+App, after selection: TopBar + Sidebar + Routes
+  /            DashboardPage: map, KPIs, panels
+  /weather     WeatherPage
+  /analytics   AnalyticsPage
+  /resources   ResourcesPage
+  /routing     RoutingPage
+  /alerts      AlertsPage
+  /reports     ReportsPage
+Shared UI: FloodMap, charts, panels, AlertDetailModal
+Shared data: useFloodStore
+Reusable request logic: useAlertDetail</code></pre>
+<p><strong>Say:</strong> “A component is a function that describes one piece of the screen. I split the application into pages, layout components, map components, charts and alert details. That lets me work on one responsibility at a time.”</p>
+<h3 id="heading_24">5.2 Props, state and rendering</h3>
+<p><strong>Props</strong> are values a parent passes into a component, such as <code>factors</code> passed into <code>PredictionExplanation</code>. <strong>Local state</strong> belongs to one component, such as a search query or selected alert. <strong>Shared state</strong> belongs in the Zustand store when several views need it. <strong>Rendering</strong> means React calls components to calculate what the UI should look like; it does not mean every DOM element is replaced.</p>
+<p><strong>Say:</strong> “I keep temporary UI choices local and shared district data in the store. I update state through setters rather than mutating it directly, so React can render from the new values.”</p>
+<h3 id="heading_25">5.3 Hooks you actually use</h3>
+<table><thead><tr><th>Hook</th><th>Simple meaning</th><th>Project example</th><th>Follow-up answer</th></tr></thead><tbody>
+<tr><td>useState</td><td>Remember a changing local value</td><td>Alert filter, acknowledged set, modal selection</td><td>“A setter schedules a render; I should not expect the current variable to change immediately in the same function.”</td></tr>
+<tr><td>useEffect</td><td>Synchronise with something outside rendering</td><td>Initial state-list request; refresh interval</td><td>“The dependency array controls when it reruns; cleanup clears the interval.”</td></tr>
+<tr><td>useMemo</td><td>Cache a calculated value between renders</td><td>District lookup, filtered lists, chart arrays</td><td>“It is an optimisation, not durable storage or a correctness guarantee.”</td></tr>
+<tr><td>useCallback</td><td>Cache a function reference between renders</td><td>Map styling/matching callbacks, alert request function</td><td>“It can help dependency stability; it does not automatically stop child renders.”</td></tr>
+<tr><td>Custom hook</td><td>Package reusable stateful logic</td><td>useAlertDetail</td><td>“It bundles fetch, loading, error and retry behaviour; each hook call still has its own local state.”</td></tr>
+<tr><td>useFloodStore</td><td>Subscribe to shared external-store state</td><td>Selected state and dashboard results</td><td>“Components receive shared values and call store actions.”</td></tr>
+</tbody></table>
+<p><code>useRef</code>, <code>useReducer</code> and <code>useContext</code> are useful React concepts, but are not used in the inspected source. A ref can hold a DOM reference or mutable value without triggering rendering. A reducer expresses state transitions through actions. Context distributes a value through a subtree. Do not claim those hooks were used here.</p>
+<h3 id="heading_26">5.4 JavaScript concepts tied to this code</h3>
+<p><strong>Destructuring:</strong> <code>const { districts } = useFloodStore()</code> extracts a field. <strong>Spread:</strong> <code>{ ...s.loading, dashboard: true }</code> creates an updated object. <strong>Optional chaining:</strong> <code>error?.response?.data</code> safely checks possibly missing objects. <strong>Nullish coalescing:</strong> <code>score ?? 0</code> substitutes only for null/undefined. <strong>map/filter/sort:</strong> transform, select and order district arrays. <code>sort()</code> mutates its array, so copy shared arrays before sorting them.</p>
+<p><strong>async/await:</strong> An async function returns a Promise. <code>await</code> pauses that function while a request completes and lets the event loop do other work. It does not make CPU-heavy code run in parallel. <code>try/catch/finally</code> handles success/failure/cleanup.</p>
+<p><strong>Promise.all:</strong> Coordinates multiple Promises. In <code>selectState</code>, it currently wraps only one dashboard request, so it does not provide meaningful parallelism there. <code>asyncio.gather</code> in Python is the analogous concurrent-wait mechanism for bulk weather tasks, not the same runtime.</p>
+<p><strong>Controlled input:</strong> The input value comes from React state and an event updates that state. <strong>Stable keys:</strong> A list item needs an identity that survives ordering changes; a stable district identifier is better than an array index.</p>
+<h3 id="heading_27">5.5 What to improve in the frontend</h3>
+<p>Rapidly selecting state A then state B can allow A's slower response to overwrite B. Both dashboard and GeoJSON calls need cancellation or a latest-request identity check. <code>useAlertDetail</code> similarly lacks cancellation. Some store actions swallow errors and leave the UI with limited diagnostic feedback. Subscribing to the entire store can cause unnecessary renders. A forced GeoJSON key rebuild on selection can be expensive. These are opportunities to explain engineering judgement, not claims of completed fixes.</p>
+<h2 class="chapter" id="heading_28">6. Backend and API fundamentals in this project</h2>
+<h3 id="heading_29">6.1 The building blocks</h3>
+<p><strong>FastAPI</strong> is the Python web framework: it connects URL operations to Python functions. <strong>Uvicorn</strong> is the server running that framework. <strong>ASGI</strong> is the interface between server and application, supporting asynchronous application behaviour. <strong>Pydantic BaseModel</strong> defines the expected JSON body. <strong>APIRouter</strong> groups related operations. A <strong>service</strong> handles provider integration; a <strong>domain module</strong> handles business calculations.</p>
+<p><strong>Say:</strong> “The request enters Uvicorn, reaches FastAPI routing and request validation, then the handler reads the in-memory district data and calls the required domain or service functions. The resulting dictionary becomes a JSON response.”</p>
+<h3 id="heading_30">6.2 Method, path, query, body and status</h3>
+<p><code>GET /api/states/BIHAR/districts</code> contains a path parameter. <code>GET /api/weather/bulk?state=BIHAR</code> contains a query parameter. <code>POST /api/predict</code> accepts a JSON body. GET operations read representations; POST fits submitting a computation request. A route plus method is an endpoint operation, not every possible parameter value.</p>
+<p><strong>Status codes:</strong> 200 successful response; 404 missing district/state in handlers that raise it; 422 invalid request schema; 503 GeoJSON unavailable. The code has inconsistent missing-state behaviour: some routes return an empty result or plain text with status 200. Do not promise uniform error handling that is not implemented.</p>
+<h3 id="heading_31">6.3 Startup and memory</h3>
+<p><code>lifespan</code> loads CSV, model and GeoJSON before serving requests and schedules API-key verification as a background task. Dataframes, model, state lists and GeoJSON indexes live in module-level memory. Each server worker would have its own copies; this is not a shared database or distributed cache. There is no automatic CSV hot reload.</p>
+<h3 id="heading_32">6.4 CORS and configuration</h3>
+<p><strong>Say:</strong> “During development the frontend is on port 5173 and the backend is on port 8000. The Vite proxy forwards <code>/api</code> requests. CORS configures which browser origins may read cross-origin API responses. CORS is not authentication, and it does not stop a direct server-to-server request.”</p>
+<p>Provider keys are read from environment variables, optionally loaded by python-dotenv. A development <code>.env</code> file is not encryption or a full secret-management system. Keep provider keys on the backend and do not put them in frontend bundles.</p>
+<h3 id="heading_33">6.5 A request you can explain line by line</h3>
+<pre><code>{
+  "state": "BIHAR",
+  "district": "Patna",
+  "current_rainfall_mm": 12.0,
+  "forecast_24hr_rain_mm": 80.0,
+  "use_live_weather": false
+}</code></pre>
+<p><strong>Say:</strong> “The route normalises the state and matches the district case-insensitively. If it finds a row, it builds the historical district dictionary, fills missing rainfall from simulation and calls the model function. The fixed feature list ensures the dataframe columns have the expected order. The response contains severity, risk level, advisory factors and recommendation. The <code>use_live_weather</code> field currently has no effect in this handler.”</p>
+<p>Rainfall values are illustrative inputs, not a measured flood event or expected prediction output. The request schema accepts types, but lacks explicit nonnegative rainfall bounds and realistic upper limits.</p>
+<h2 class="chapter" id="heading_34">7. All 16 domain endpoints and how to discuss them</h2>
+<table><thead><tr><th>#</th><th>Method and actual mounted path</th><th>Input</th><th>What it does / limitation</th></tr></thead><tbody>
+<tr><td>1</td><td>GET <code>/api/states</code></td><td>None</td><td>Sorted runtime source-state labels</td></tr>
+<tr><td>2</td><td>GET <code>/api/states/{state_name}/districts</code></td><td>State path</td><td>District attributes from cleaned data</td></tr>
+<tr><td>3</td><td>GET <code>/api/states/{state_name}/summary</code></td><td>State path</td><td>Historical aggregate statistics</td></tr>
+<tr><td>4</td><td>GET <code>/api/weather/status</code></td><td>None</td><td>Provider key/activity status, not per-value provenance</td></tr>
+<tr><td>5</td><td>GET <code>/api/weather/bulk</code></td><td>Required <code>state</code> query</td><td>Live-capable first-eight district weather, timeout and simulated fallbacks</td></tr>
+<tr><td>6</td><td>GET <code>/api/weather/district/{district_name}</code></td><td>District path, required lat/lon query</td><td>Current weather and forecast, live or fallback</td></tr>
+<tr><td>7</td><td>POST <code>/api/predict</code></td><td>PredictionRequest JSON</td><td>Real XGBoost inference with supplied or simulated rainfall</td></tr>
+<tr><td>8</td><td>GET <code>/api/priority/{state_name}</code></td><td>State path</td><td>Heuristic severity and weighted priority ranking</td></tr>
+<tr><td>9</td><td>GET <code>/api/resources/{state_name}</code></td><td>State path</td><td>Heuristic severity and greedy resource planning</td></tr>
+<tr><td>10</td><td>POST <code>/api/route</code></td><td>RouteRequest JSON</td><td>ORS driving-car route, or approximate fallback</td></tr>
+<tr><td>11</td><td>GET <code>/api/alerts</code></td><td>Required <code>state</code> query</td><td>Rule-generated alerts from simulated/adjusted inputs</td></tr>
+<tr><td>12</td><td>GET <code>/api/geojson/{state_name}</code></td><td>State path</td><td>State-filtered boundary FeatureCollection</td></tr>
+<tr><td>13</td><td>GET <code>/api/geojson</code></td><td>None</td><td>Entire loaded boundary collection</td></tr>
+<tr><td>14</td><td>GET <code>/api/reports/csv</code></td><td>Required <code>state</code> query</td><td>Generated 25-column CSV; known mapping issues</td></tr>
+<tr><td>15</td><td>GET <code>/api/dashboard/{state_name}</code></td><td>State path</td><td>Unified planning payload; heuristic, not model inference</td></tr>
+<tr><td>16</td><td>GET <code>/api/alert-detail/{state_name}/{district_name}</code></td><td>State and district paths</td><td>Heuristic alert drill-down and static water references</td></tr>
+</tbody></table>
+<p>Also registered manually: <code>GET /</code> for service information and <code>GET /health</code> returning <code>{"status":"ok"}</code>. Framework-generated OpenAPI and documentation routes are not counted as domain endpoints. The hand-written list returned by <code>/</code> is incomplete and has an outdated weather-path entry; use actual route registrations or OpenAPI for the inventory.</p>
+<p><strong>Say if asked to list the APIs:</strong> “There are state and district data APIs, weather APIs, prediction, priority and resource planning, routing, alerts, GeoJSON, dashboard aggregation, detail views and CSV export. I can show the exact method-and-path table; I count 16 domain operations.”</p>
+<h2 class="chapter" id="heading_35">8. Machine learning: understand the entire 12-feature pipeline</h2>
+<h3 id="heading_36">8.1 What machine learning means here</h3>
+<p><strong>Say:</strong> “I provide examples with input attributes and a known severity score. XGBoost learns a function from those attributes to the score. It is supervised regression because the target is a number. I then use thresholds to assign risk categories. The algorithm does not directly learn emergency dispatch policy.”</p>
+<p>Gradient boosting adds trees in stages, updating the current predictor to reduce an objective. XGBoost adds efficient implementation and controls for tree complexity and sampling. It is not a neural network or a language model. <a href="https://xgboost.readthedocs.io/en/stable/tutorials/model.html">XGBoost model introduction</a>.</p>
+<h3 id="heading_37">8.2 Every feature, in actual order</h3>
+<table><thead><tr><th>#</th><th>Feature</th><th>Simple explanation and source</th><th>Interview caution</th></tr></thead><tbody>
+<tr><td>1</td><td>Monsoon_Normal_Rain_mm</td><td>Typical monsoon rainfall from CSV</td><td>Historical normal, not current rainfall</td></tr>
+<tr><td>2</td><td>Annual_Normal_Rain_mm</td><td>Typical annual rainfall from CSV</td><td>Different time window from monsoon total</td></tr>
+<tr><td>3</td><td>Flood_Freq_Per_Year</td><td>Historical flood frequency</td><td>Verify source period and definition</td></tr>
+<tr><td>4</td><td>Pct_Flooded_Area</td><td>Historical affected-area percentage</td><td>Confirm percentage scale and provenance</td></tr>
+<tr><td>5</td><td>Avg_Duration_Days</td><td>Historical event duration</td><td>Must be known at prediction time for the intended task</td></tr>
+<tr><td>6</td><td>DFSI_Score</td><td>Dataset-provided index</td><td>Verify its definition and overlap with target; do not invent expansion</td></tr>
+<tr><td>7</td><td>Population</td><td>District population</td><td>Exposure, not rainfall</td></tr>
+<tr><td>8</td><td>Urban_Rural_Ratio</td><td>Dataset urban/rural measure</td><td>Confirm whether it is a ratio or fraction</td></tr>
+<tr><td>9</td><td>current_rainfall_mm</td><td>Training uses monsoon daily average plus noise; inference uses request or simulation</td><td>Hour/day semantics differ across the code</td></tr>
+<tr><td>10</td><td>forecast_24hr_rain_mm</td><td>Training uses 0.7 × historical maximum daily rain plus noise</td><td>Synthetic proxy, not observed historical forecasts</td></tr>
+<tr><td>11</td><td>rainfall_anomaly_ratio</td><td>Rainfall divided by annual daily average</td><td>Must compare compatible accumulation windows</td></tr>
+<tr><td>12</td><td>consecutive_rain_days</td><td>Training uses 5 × flood frequency; inference uses forecast/current ratio formula</td><td>Neither is an actual measured consecutive-day sequence</td></tr>
+</tbody></table>
+<p><strong>Say:</strong> “Eight features come from district history and exposure, and four represent weather conditions or proxies. The current training weather features are synthetic. I would replace them with timestamped observed and forecast weather, align units, and make feature definitions identical between training and serving.”</p>
+<h3 id="heading_38">8.3 Exact configuration you should remember</h3>
+<pre><code>Target: Severity_Score
+Input to training: raw configured CSV, 816 rows in the checked file
+Split: test_size=0.2, random_state=42 -&gt; 652 train / 164 test rows
+Pipeline: StandardScaler -&gt; XGBRegressor
+n_estimators=200       max_depth=6       learning_rate=0.05
+subsample=0.8          colsample_bytree=0.8
+random_state=42        verbosity=0
+Evaluation implemented: pipeline.score on test data (R²)
+Artefact: backend/models/flood_model.joblib</code></pre>
+<p><strong>Say:</strong> “The model has up to 200 boosting stages, depth up to six, and a learning rate of 0.05. Row and feature subsampling are both 0.8. These are configured values, not the result of a documented hyperparameter search.”</p>
+<p>StandardScaler learns mean and scale on the training partition inside the pipeline. For this tree model scaling is generally unnecessary. A pipeline is still helpful for packaging transformations and inference consistently. Missing-value medians are currently computed before splitting, so the pipeline does not eliminate all leakage in this implementation. Scikit-learn explains why learned preprocessing belongs inside the training split. <a href="https://scikit-learn.org/stable/common_pitfalls.html">Common ML pitfalls</a>.</p>
+<h3 id="heading_39">8.4 Severity and advisory fields</h3>
+<pre><code>Clamp model output to [0, 10]
+CRITICAL: score &gt;= 8      HIGH: 6 &lt;= score &lt; 8
+MEDIUM:   4 &lt;= score &lt; 6  LOW:  2 &lt;= score &lt; 4
+MINIMAL:  score &lt; 2</code></pre>
+<p>The inference response maps MINIMAL to LOW in <code>severity_class</code>, but retains MINIMAL in <code>risk_level</code>. The UI colour helpers use different cutoffs: 7, 5, 3 and 1. Alert rules have their own conditions, including high-flood at 6.5. Discuss these as inconsistent policies that should be unified or explicitly named.</p>
+<pre><code>flood_probability = sigmoid((severity - 4.5) * 0.8)
+sigmoid(x) = 1 / (1 + exp(-x))
+confidence_score = min(0.95, 0.6 + severity * 0.04)</code></pre>
+<p><strong>Say:</strong> “Those fields are hand-defined transformations of severity. They are not calibrated event probability or statistically estimated confidence. A higher severity does not by itself mean a prediction is more certain.”</p>
+<h3 id="heading_40">8.5 The evaluation answer you should give</h3>
+<p><strong>Say:</strong> “The training function calculates test R², but I do not have a verified saved result to quote. Before claiming forecasting performance I would deduplicate before the split, fit imputation only on training data, audit target construction, align weather features and evaluate on separate events or time periods. I would report MAE, RMSE and R² for severity, then precision, recall and false-negative rate for the decision thresholds.”</p>
+<p><strong>Why this matters:</strong> Raw duplicates can appear on both sides of the random split. DFSI and other historical outcome-like features may encode information used to construct severity. Synthetic weather does not establish temporal forecasting skill. Different day/hour semantics and consecutive-day formulas create train/serve skew. None of these concerns is resolved by a high random-split score.</p>
+<h2 class="chapter" id="heading_41">9. Priority, resources, alerts, routing and maps</h2>
+<h3 id="heading_42">9.1 Dashboard severity formula</h3>
+<pre><code>anomaly = simulated_rain / max(annual_average_daily_rain, 0.01)
+adjusted_severity = min(10,
+  historical_severity * (0.7 + 0.3 * min(anomaly, 3)))</code></pre>
+<p><strong>Say:</strong> “The dashboard multiplies historical severity by a rainfall-based factor, capped so the result stays at most ten. This is a transparent heuristic, independent from the XGBoost endpoint. Its current rainfall units and simulation assumptions need review.”</p>
+<p>Example for practising arithmetic, not a real prediction: historical severity 5 and anomaly 2 gives <code>5 × (0.7 + 0.6) = 6.5</code>. Anomaly capped at 3 gives a maximum multiplier of 1.6 before the final score cap.</p>
+<h3 id="heading_43">9.2 Weighted priority formula</h3>
+<pre><code>priority = 100 * (
+  0.35 * min(severity/10, 1)
+  + 0.25 * population/max_state_population
+  + 0.20 * resource_gap_score
+  + 0.12 * min(current_rain/200, 1)
+  + 0.08 * min(flood_frequency/3, 1)
+)</code></pre>
+<p><strong>Say:</strong> “Severity has the largest weight, but priority also considers population, existing shortage, rainfall and historical frequency. The weights add to one. They are design choices, not parameters learned by XGBoost, and would need domain review.”</p>
+<p>If normalised values are severity 0.8, population 0.5, gap 0.7, rain 0.25 and frequency 0.5, the score is <code>100 × (0.28 + 0.125 + 0.14 + 0.03 + 0.04) = 61.5</code>.</p>
+<h3 id="heading_44">9.3 Resource planning in plain words</h3>
+<ol><li>Estimate local available teams, boats, medical units, camps and helicopters from population and an urban factor.</li><li>Estimate requirements from impact population multiplied by severity/10 and resource-specific divisors.</li><li>Create a modelled state pool from summed available resources multiplied by 1.5.</li><li>Sort districts by predicted severity descending, not by the weighted priority score.</li><li>For each resource type, compute <code>gap = max(0, required - local_available)</code> and allocate <code>min(gap, remaining_pool)</code>.</li><li>Decrease the pool, calculate remaining shortfall, estimate transport and assign a planning status.</li></ol>
+<p><strong>Say:</strong> “The allocator is greedy: it fills high-severity districts first until the modelled reserve is exhausted. It is easy to explain and fast for the dataset, but it cannot guarantee globally optimal allocation or fair minimum coverage.”</p>
+<p>The pool is estimated, not a verified warehouse inventory. Counting local stock as locally available and also deriving a pooled reserve from the same stock can double-count capacity. A production design should distinguish deployable central reserves from committed local assets.</p>
+<p><strong>Coverage definition:</strong> In this code, <code>coverage_pct</code> counts districts with remaining gap below 50%, divided by all districts. It does not mean all needs are met or that this percentage of people is protected.</p>
+<h3 id="heading_45">9.4 Alerts</h3>
+<p>Five rules check extreme severity (≥8), high severity (≥6.5), rainfall above 2.5 times a historical reference, resource gap ≥0.85, or frequency &gt;1.5 combined with forecast &gt;80 mm. A district may trigger several alerts. Alerts are sorted by level and have six-hour expiry metadata. They are generated on request rather than stored in a durable notification system.</p>
+<p><strong>Say:</strong> “The rules convert modelled conditions into understandable advisory messages. They do not automatically contact emergency services or dispatch teams. Acknowledgement is a frontend state change and is not persisted on the server.”</p>
+<h3 id="heading_46">9.5 Routing and cost</h3>
+<p>Haversine calculates great-circle distance between two latitude/longitude points. The route-service fallback multiplies it by 1.35 and assumes 40 km/h. The allocation module separately uses a 1.3 multiplier. OpenRouteService can return a road-network route when configured, but the code does not supply live flood closures or a flood-avoidance layer.</p>
+<pre><code>estimated_cost = distance_km * 10 + team_size * 500 + affected_population * 2</code></pre>
+<p><strong>Say:</strong> “Distance, duration and cost are planning estimates with explicit assumptions. I would not call the straight-line fallback a usable road route or claim that a driving-car route is verified safe during flooding.”</p>
+<h3 id="heading_47">9.6 Geographic data</h3>
+<p>GeoJSON stores geometry and feature properties. Leaflet draws it; react-leaflet exposes that drawing through React components. The map normalises names, tries explicit aliases, reverse aliases and finally partial matches. Unmatched features are shown in grey. Feature-name ambiguity can create incorrect matches; stable administrative codes would be safer. Leaflet documents per-feature styling and interaction through GeoJSON layers. <a href="https://leafletjs.com/examples/geojson/">Leaflet GeoJSON guide</a>.</p>
+<p>GeoJSON positions use longitude then latitude. Leaflet latitude/longitude arrays typically use latitude then longitude. The routing provider receives longitude/latitude. Swapping those orders is a common source of invalid placement.</p>
+<p>The preprocessing script skips points to simplify rings. It is not a full topology-preserving Douglas–Peucker implementation despite a comment comparing it to that algorithm. A production map should validate resulting polygons and retain the required basemap attribution; the main map currently disables the visible attribution control.</p>
+<h2 class="chapter" id="heading_48">10. Interview question bank: 160 answers and answered follow-ups</h2>
+<p>Start with Q001–Q020, Q061–Q090 and Q141–Q160. Then work through the remaining topics. Each <strong>Say</strong> is a suggested spoken answer grounded in this repository or explicitly phrased as a proposal. Personal contribution and personal history still require your confirmation.</p>
+<h3 id="heading_49">Project, ownership and resume: Q001–Q010</h3>
+<h3 class="question" id="heading_50">Q001. Explain your project.</h3>
+<p><strong>Say:</strong> “It is a flood-risk and disaster-relief planning dashboard. An operator can select a state, inspect district severity, view alerts, compare estimated resources and request route estimates. React handles the interface and FastAPI handles data and decisions. I also have a dedicated XGBoost severity-prediction endpoint. It is a prototype with simulated and estimated paths, rather than a validated emergency-response service.”</p>
+<p><strong>Cross-question — Who uses it?</strong> “The intended users are response planners and dashboard operators. I do not claim actual agency adoption without evidence.”</p>
+<h3 class="question" id="heading_51">Q002. What problem does it solve?</h3>
+<p><strong>Say:</strong> “It brings risk and response information into one workflow. A district's rainfall or severity alone does not show how exposed its population is or what resources may be missing. The dashboard lets an operator inspect those dimensions together and compare districts, which supports planning and further investigation.”</p>
+<p><strong>Cross-question — How did you measure usefulness?</strong> “The repository demonstrates the workflow. A real effectiveness claim would need user studies or operational evaluation; I have not established that from the available evidence.”</p>
+<h3 class="question" id="heading_52">Q003. What did you personally do?</h3>
+<p><strong>Say:</strong> “My owned work was [actual modules]. A concrete example is [actual function or screen]: it takes [input], performs [transformation] and returns [output]. I verified it through [actual check]. I can open the file and trace the request. Other parts were [team or reused work].”</p>
+<p><strong>Cross-question — Why not just say you did everything?</strong> “I want my contribution to be precise. I can explain the whole architecture while distinguishing implementation ownership.”</p>
+<h3 class="question" id="heading_53">Q004. Is it a full-stack project?</h3>
+<p><strong>Say:</strong> “Yes. The browser interface, API integration and Python backend are present, along with data-processing and model code. The current storage is file-based and in-memory rather than a database. Full-stack here means I connect frontend interaction to backend behaviour; it does not imply every production feature is complete.”</p>
+<p><strong>Cross-question — Where is the database layer?</strong> “There is no database service in this version. The backend loads CSV and GeoJSON and keeps them in memory.”</p>
+<h3 class="question" id="heading_54">Q005. How do you justify 816 records?</h3>
+<p><strong>Say:</strong> “816 is the raw row count of the unified CSV. The runtime loader normalises district and state names, then removes duplicate district/state entries by keeping the row with the highest population. That produces 732 unique entries. I distinguish raw input size from the number of cleaned operational records.”</p>
+<p><strong>Cross-question — Is keeping the highest population always right?</strong> “No. It is a deterministic prototype rule; a production merge should consider source date, authority and conflicting values.”</p>
+<h3 class="question" id="heading_55">Q006. How can you say 37 states?</h3>
+<p><strong>Say:</strong> “I should say 37 source state/UT labels. The dataset includes union territories and legacy administrative labels, so that count is not a claim about the current number of Indian states. I would update the resume wording and maintain an administrative-code mapping for a production dataset.”</p>
+<p><strong>Cross-question — Did you verify every boundary is current?</strong> “No. Geographic coverage and administrative vintage require separate validation of the CSV and GeoJSON.”</p>
+<h3 class="question" id="heading_56">Q007. Where are the 17 endpoints on your resume?</h3>
+<p><strong>Say:</strong> “The current source registers 16 domain API endpoints. It also registers service information and health routes, giving 18 manually defined routes in total. The resume count needs correction; I can show the route inventory rather than defend an inconsistent number.”</p>
+<p><strong>Cross-question — Are Swagger routes included?</strong> “No. Documentation and schema routes are generated by the framework and I exclude them from the domain API count.”</p>
+<h3 class="question" id="heading_57">Q008. What is the main achievement?</h3>
+<p><strong>Say:</strong> “The main achievement is an end-to-end planning workflow connecting district data, maps, ranking, resources and reports through a React interface and a modular Python API. The ML pipeline is another concrete component. I would describe those implemented capabilities rather than invent a production impact or accuracy improvement.”</p>
+<p><strong>Cross-question — Give a numerical result.</strong> “The verifiable numbers are 816 source records, 732 cleaned entries, 12 model features and 16 domain endpoints.”</p>
+<h3 class="question" id="heading_58">Q009. What is unique about the project?</h3>
+<p><strong>Say:</strong> “The useful aspect is combining district risk information with estimated response needs and geography in one interface. I am not claiming a new flood-science algorithm. The engineering work is integrating those pieces and making their inputs and outputs understandable.”</p>
+<p><strong>Cross-question — How is it different from a weather app?</strong> “It adds district vulnerability, prioritisation and resource-planning views, while a weather app primarily reports weather conditions.”</p>
+<h3 class="question" id="heading_59">Q010. What would you improve first?</h3>
+<p><strong>Say:</strong> “I would first make scoring consistent across dashboard, detail and export, and show source and timestamp for each result. I would align rainfall units and training/serving features, then evaluate on independent events. After that I would add persistent operational data, access control and deployment checks.”</p>
+<p><strong>Cross-question — Why not add more features first?</strong> “An operator must be able to understand and trust the meaning of existing results before relying on a larger feature set.”</p>
+<h3 id="heading_60">Architecture and design: Q011–Q020</h3>
+<h3 class="question" id="heading_61">Q011. Walk me through the architecture.</h3>
+<p><strong>Say:</strong> “React renders pages and uses Zustand for shared data. Axios calls FastAPI. The backend reads a cleaned in-memory dataframe, uses domain modules for priorities, allocation and alerts, and serves boundary data for the map. The model is loaded from joblib for the prediction endpoint. Separate service modules integrate OpenWeather and OpenRouteService.”</p>
+<p><strong>Cross-question — Is there a microservice architecture?</strong> “No. This is a modular single backend with a separate browser frontend.”</p>
+<h3 class="question" id="heading_62">Q012. What happens when I select Bihar?</h3>
+<p><strong>Say:</strong> “The store sets Bihar as selected, clears old dashboard fields and requests its unified dashboard endpoint. The handler filters the dataframe, computes district planning values, then returns summaries, priorities, resources and alerts. The store updates those fields and separately fetches Bihar GeoJSON. React renders the consuming panels and map.”</p>
+<p><strong>Cross-question — Does that call XGBoost?</strong> “No. This dashboard handler uses a historical-severity formula with simulated rainfall.”</p>
+<h3 class="question" id="heading_63">Q013. Why have a unified dashboard endpoint?</h3>
+<p><strong>Say:</strong> “It reduces browser coordination and lets the main views receive related results from one calculation pass. It also avoids repeating the same district lookup for several first-load calls. The tradeoff is a larger response and more responsibilities in one request.”</p>
+<p><strong>Cross-question — Is it a perfect snapshot?</strong> “It is more internally coordinated for those returned fields, but detail and export still recompute independently and can disagree.”</p>
+<h3 class="question" id="heading_64">Q014. Why fetch GeoJSON separately?</h3>
+<p><strong>Say:</strong> “Boundary data can be much larger than summary data and changes less frequently. Fetching it separately lets the dashboard values arrive independently and supports future caching. In this version the backend keeps it in memory, but the client action does not implement a full persistent cache or conditional request policy.”</p>
+<p><strong>Cross-question — What caching would you add?</strong> “ETags or versioned immutable boundary assets, with appropriate HTTP cache headers.”</p>
+<h3 class="question" id="heading_65">Q015. Why separate routers, services and models?</h3>
+<p><strong>Say:</strong> “Routers handle the HTTP contract, services handle external providers, and domain modules implement prediction or planning calculations. This makes a provider change less likely to affect a UI contract and makes calculations easier to inspect. Some duplication remains across routers and should be extracted into shared functions.”</p>
+<p><strong>Cross-question — Give a duplication example.</strong> “Several routes independently simulate weather and adjust historical severity.”</p>
+<h3 class="question" id="heading_66">Q016. Is this MVC?</h3>
+<p><strong>Say:</strong> “It separates presentation, request handlers and domain logic, but I would describe the actual folders rather than claim strict MVC. React is the presentation layer; FastAPI routers act as HTTP handlers; the Python model and service modules hold computation and integration code.”</p>
+<p><strong>Cross-question — What does model mean here?</strong> “It can mean a trained ML model, a request schema or a domain object, so I specify which meaning I intend.”</p>
+<h3 class="question" id="heading_67">Q017. What happens when the backend starts?</h3>
+<p><strong>Say:</strong> “The lifespan function loads district data, the saved model and district boundaries before serving. It also starts a background weather-key verification task. This avoids reading the CSV and model from disk on every request, but the process needs memory for those objects and every worker would load its own copy.”</p>
+<p><strong>Cross-question — What if the saved model is missing?</strong> “The current loader trains it at startup. I would replace that with an explicit model-build step for deployment.”</p>
+<h3 class="question" id="heading_68">Q018. Where does state live?</h3>
+<p><strong>Say:</strong> “Local React state holds temporary screen choices. Zustand holds shared frontend data such as selection and dashboard results. Backend module globals hold the dataframe, model and GeoJSON indexes. These are separate copies with different lifetimes. Neither a browser refresh nor a backend restart should be confused with durable operational storage.”</p>
+<p><strong>Cross-question — Does Zustand survive refresh?</strong> “This store does not use persistence middleware, so the shared selection resets.”</p>
+<h3 class="question" id="heading_69">Q019. What is the difference between frontend and backend routing?</h3>
+<p><strong>Say:</strong> “React Router chooses which screen the browser renders, such as <code>/analytics</code>. FastAPI chooses the Python function for an API method and path, such as <code>GET /api/states</code>. Client navigation does not itself perform backend authorisation or calculate domain results.”</p>
+<p><strong>Cross-question — What happens on a direct production page refresh?</strong> “The host should return the SPA entry document for valid client routes while forwarding <code>/api</code> separately.”</p>
+<h3 class="question" id="heading_70">Q020. Why not use one language for everything?</h3>
+<p><strong>Say:</strong> “JavaScript is the natural browser language, and Python makes pandas and XGBoost straightforward to use in the backend. FastAPI lets me call those Python functions directly. A Node backend could work too, but it would require a deliberate integration strategy for the Python pipeline or a different inference runtime.”</p>
+<p><strong>Cross-question — Is two-language architecture always better?</strong> “No. Team skills, deployment needs and existing libraries determine the tradeoff.”</p>
+<h3 id="heading_71">React components and hooks: Q021–Q030</h3>
+<h3 class="question" id="heading_72">Q021. What is React and how did you use it?</h3>
+<p><strong>Say:</strong> “React is a UI library that lets me express the interface as components driven by data. I used page components for dashboard, weather, analytics, resources, routing, alerts and reports, then shared components for layout, charts and map interactions.”</p>
+<p><strong>Cross-question — Why components?</strong> “They give each part a clear responsibility and let related screens reuse the same behaviour or visual structure.”</p>
+<h3 class="question" id="heading_73">Q022. What is JSX?</h3>
+<p><strong>Say:</strong> “JSX is syntax for writing UI structure inside JavaScript. A component returns JSX that React uses to describe the screen. It looks like HTML, but it supports JavaScript expressions in braces and uses conventions such as <code>className</code>.”</p>
+<p><strong>Cross-question — Does the browser execute JSX directly?</strong> “No. The frontend toolchain transforms it into JavaScript the browser can execute.”</p>
+<h3 class="question" id="heading_74">Q023. What is the difference between props and state?</h3>
+<p><strong>Say:</strong> “Props are inputs supplied by a parent. State is a component's remembered changing data. For example, explanation factors arrive as props, while an alert filter is local state. Data needed by many unrelated views belongs in the shared store.”</p>
+<p><strong>Cross-question — Can a child change a prop directly?</strong> “It should ask the owner to update state through a callback or action, rather than mutate the supplied data.”</p>
+<h3 class="question" id="heading_75">Q024. Explain useState with a project example.</h3>
+<p><strong>Say:</strong> “<code>AlertsPage</code> uses state for the filter, acknowledged IDs and selected alert. Changing a filter through its setter tells React to render the page with the new selection. I should create a new Set or object for an update rather than mutate the existing state.”</p>
+<p><strong>Cross-question — Why use a functional updater?</strong> “When the next value depends on the previous value, it uses the latest queued state safely.”</p>
+<h3 class="question" id="heading_76">Q025. Explain useEffect with a project example.</h3>
+<p><strong>Say:</strong> “The app uses an effect to fetch the state list and another to manage a ten-minute refresh interval. The interval effect depends on the selected state and returns cleanup to clear the old timer. Effects synchronise the rendered component with external work.”</p>
+<p><strong>Cross-question — Why cleanup?</strong> “Without it, changing selections or unmounting could leave timers running and trigger duplicate requests.”</p>
+<h3 class="question" id="heading_77">Q026. What is a dependency array?</h3>
+<p><strong>Say:</strong> “It tells React which reactive values the effect uses. When one changes, the effect is resynchronised. An empty array represents no changing component dependencies, while omitting the array runs the effect after each committed render.”</p>
+<p><strong>Cross-question — Does an empty array guarantee one execution?</strong> “No. Development StrictMode can run an extra setup/cleanup cycle, and remounts create a new component lifetime.”</p>
+<h3 class="question" id="heading_78">Q027. Why use useMemo?</h3>
+<p><strong>Say:</strong> “I use it for derived values such as district lookups, filtered lists and chart data, so unchanged dependencies can reuse a previous calculation. It is useful when calculation or reference stability matters. It is not a substitute for a data cache or a reason to memoise every expression.”</p>
+<p><strong>Cross-question — Is the boolean canFetch worth memoising?</strong> “Probably not for calculation cost. That expression is trivial; I would simplify unless there is a specific measured reason.”</p>
+<h3 class="question" id="heading_79">Q028. Why use useCallback?</h3>
+<p><strong>Say:</strong> “Map matching, styling and detail-fetch functions use callbacks whose references depend on selected values. <code>useCallback</code> can keep a function reference stable until those dependencies change. It helps some hook and component interactions, but does not make the function's work faster by itself.”</p>
+<p><strong>Cross-question — Does it stop all child renders?</strong> “No. Child props, state, context and memoisation determine rendering behaviour.”</p>
+<h3 class="question" id="heading_80">Q029. What is your custom hook?</h3>
+<p><strong>Say:</strong> “<code>useAlertDetail</code> accepts state and district names and manages the detail request, loading, error and retry state. The modal can focus on displaying the result rather than repeating request logic. I would add cancellation or a request identity check to prevent stale responses.”</p>
+<p><strong>Cross-question — Is it a shared cache?</strong> “No. Its data is local to each hook invocation.”</p>
+<h3 class="question" id="heading_81">Q030. What is StrictMode doing?</h3>
+<p><strong>Say:</strong> “The app wraps the component tree in StrictMode to enable development checks that reveal unsafe assumptions about rendering and effects. That can expose missing cleanup. I would make effects safe to set up and clean up rather than remove the checks to hide a duplicate development request.”</p>
+<p><strong>Cross-question — Does it intentionally double requests in production?</strong> “No. The extra development checks are not the normal production behaviour.”</p>
+<h3 id="heading_82">State, JavaScript and frontend integration: Q031–Q040</h3>
+<h3 class="question" id="heading_83">Q031. Why did you use Zustand?</h3>
+<p><strong>Say:</strong> “Selection, district records, priorities and resources are needed on several pages. Zustand gives me a small shared store with values and actions, so I do not pass the same props through the entire layout. The current store also centralises most HTTP requests.”</p>
+<p><strong>Cross-question — What is the downside?</strong> “Broad subscriptions and unrelated fields can cause unnecessary renders or make state transitions harder to reason about.”</p>
+<h3 class="question" id="heading_84">Q032. What is prop drilling?</h3>
+<p><strong>Say:</strong> “It is passing a value through intermediate components that only forward it to a deeper child. For a selected state used across sidebar, map and pages, a shared store avoids that repeated forwarding. I still use normal props for tightly related parent-child data.”</p>
+<p><strong>Cross-question — Why not make everything global?</strong> “Temporary component concerns such as a search box or open modal are easier to reason about locally.”</p>
+<h3 class="question" id="heading_85">Q033. How does React update the screen?</h3>
+<p><strong>Say:</strong> “A state or store update causes subscribed components to render a new UI description. React reconciles that with the previous output and commits necessary DOM changes. I avoid saying it rebuilds the entire actual DOM on every state update.”</p>
+<p><strong>Cross-question — What is reconciliation?</strong> “It is the process of matching old and new rendered elements so React can preserve or update the appropriate nodes and state.”</p>
+<h3 class="question" id="heading_86">Q034. Why do lists need keys?</h3>
+<p><strong>Say:</strong> “A key identifies an item across renders, particularly when a list is filtered or sorted. The identity should come from the data. An array index can refer to a different district after sorting, which can cause the wrong component state to be preserved.”</p>
+<p><strong>Cross-question — Is district name globally unique?</strong> “Not necessarily. A stable administrative ID, or at least a state-plus-district composite, is safer.”</p>
+<h3 class="question" id="heading_87">Q035. Explain async/await.</h3>
+<p><strong>Say:</strong> “An async function returns a Promise. Await lets that function continue after an asynchronous result arrives while other event-loop work can proceed. I use it to request API data and update loading state around the response.”</p>
+<p><strong>Cross-question — Does it make sorting a large array nonblocking?</strong> “No. CPU work still occupies the JavaScript thread unless I restructure it or use a worker.”</p>
+<h3 class="question" id="heading_88">Q036. What does Promise.all do in your store?</h3>
+<p><strong>Say:</strong> “It waits for the supplied promises and rejects if one rejects. In <code>selectState</code> it currently contains just the dashboard request, so that wrapper adds no real parallel-request benefit. GeoJSON is requested afterwards in a separate action.”</p>
+<p><strong>Cross-question — When would allSettled help?</strong> “When independent requests should each produce an outcome even if another request fails.”</p>
+<h3 class="question" id="heading_89">Q037. How do you handle loading and errors?</h3>
+<p><strong>Say:</strong> “The store uses loading flags and an error field, and the alert-detail hook uses local loading/error/retry state. Components can show progress or a retry action. Some store actions currently catch errors without recording useful details, so error handling should be made consistent.”</p>
+<p><strong>Cross-question — What should users see?</strong> “An actionable message about the failed operation and whether previous results are stale, without leaking provider keys or internal traces.”</p>
+<h3 class="question" id="heading_90">Q038. What happens if I switch states quickly?</h3>
+<p><strong>Say:</strong> “The current code has a race: an older response can arrive after a newer selection and overwrite the displayed data. I would cancel prior requests or compare the response's request ID with the latest active selection before committing dashboard and GeoJSON updates.”</p>
+<p><strong>Cross-question — Is hiding the button sufficient?</strong> “No. It may reduce interaction but does not address all overlapping requests or background refreshes.”</p>
+<h3 class="question" id="heading_91">Q039. What are controlled inputs?</h3>
+<p><strong>Say:</strong> “A controlled input gets its current value from React state and updates it through an event handler. That makes form behaviour explicit. The routing page keeps selections such as team size and vehicle type in component state before submitting the request.”</p>
+<p><strong>Cross-question — Where should validation happen?</strong> “Both client-side for feedback and server-side for enforcement; client checks can be bypassed.”</p>
+<h3 class="question" id="heading_92">Q040. Does the frontend call the XGBoost endpoint automatically?</h3>
+<p><strong>Say:</strong> “The main shared store's state-selection flow calls the dashboard endpoint, which uses heuristic severity. I do not see an automatic <code>/predict</code> call in that flow. I would demonstrate the model endpoint separately through its API contract, and avoid saying every dashboard number is an XGBoost output.”</p>
+<p><strong>Cross-question — How would you integrate it?</strong> “I would introduce a shared scoring service, batch district inference, and return explicit model version and input-source metadata.”</p>
+<h3 id="heading_93">Python, FastAPI and HTTP: Q041–Q050</h3>
+<h3 class="question" id="heading_94">Q041. What is FastAPI?</h3>
+<p><strong>Say:</strong> “FastAPI is the Python framework that exposes the project functions as HTTP APIs. I use routers for separate features and Pydantic models for structured request bodies. It also generates an OpenAPI schema and interactive documentation, which helps inspect requests and responses.”</p>
+<p><strong>Cross-question — Why not just use Python functions?</strong> “The functions perform computation, but an HTTP framework lets the browser call them over the network with defined contracts.”</p>
+<h3 class="question" id="heading_95">Q042. What is Uvicorn?</h3>
+<p><strong>Say:</strong> “Uvicorn is the ASGI server that runs the FastAPI application. The command <code>uvicorn app:app --reload --port 8000</code> loads the <code>app</code> object from the <code>app</code> module. Reload is useful while developing, but I would use an appropriate production process setup when hosting.”</p>
+<p><strong>Cross-question — Is Uvicorn the business framework?</strong> “No. It handles the server interface; FastAPI defines the application routing and request handling.”</p>
+<h3 class="question" id="heading_96">Q043. What does Pydantic validate?</h3>
+<p><strong>Say:</strong> “It validates and parses the declared request structure and types. For example, <code>PredictionRequest</code> requires state and district strings and accepts optional rainfall numbers. The current models do not express every domain rule, such as nonnegative rainfall or valid latitude ranges.”</p>
+<p><strong>Cross-question — How would you add bounds?</strong> “I would declare appropriate field constraints and test invalid, missing and extreme values at the API boundary.”</p>
+<h3 class="question" id="heading_97">Q044. What is an APIRouter?</h3>
+<p><strong>Say:</strong> “It groups related API operations with a prefix and tags. For example, the weather router uses <code>/api/weather</code>, while several other routers use <code>/api</code>. The main app registers these routers, creating the final mounted paths.”</p>
+<p><strong>Cross-question — Why count mounted paths?</strong> “A decorator path alone can omit its router prefix. The actual endpoint is the combined method and mounted path.”</p>
+<h3 class="question" id="heading_98">Q045. What is REST?</h3>
+<p><strong>Say:</strong> “REST is an architectural style for resource-oriented network interfaces. This project uses JSON over HTTP with clear GET and POST operations. I would call the APIs REST-style rather than claim the prototype demonstrates every formal REST constraint.”</p>
+<p><strong>Cross-question — Why POST for prediction?</strong> “The input is a structured computation request, so a JSON body is convenient and avoids putting all feature-related inputs in a URL.”</p>
+<h3 class="question" id="heading_99">Q046. What is the difference between 401 and 403?</h3>
+<p><strong>Say:</strong> “401 means authentication is missing or invalid. 403 means the caller is not allowed to perform the operation. The current project has no user authentication layer, so these are concepts I would apply when adding protected operations.”</p>
+<p><strong>Cross-question — Does a missing district return 401?</strong> “No. That is a resource lookup failure, typically 404.”</p>
+<h3 class="question" id="heading_100">Q047. Explain CORS.</h3>
+<p><strong>Say:</strong> “CORS is a browser mechanism controlling which origins can read cross-origin responses. The backend loads allowed origins from configuration. The local Vite proxy also lets browser <code>/api</code> requests go through the frontend dev origin.”</p>
+<p><strong>Cross-question — Does CORS secure an endpoint from curl?</strong> “No. Server-side authentication and authorisation must enforce access independently of browser CORS behaviour.”</p>
+<h3 class="question" id="heading_101">Q048. Does async def make an endpoint fast?</h3>
+<p><strong>Say:</strong> “It helps when the handler awaits nonblocking I/O such as HTTPX requests. CPU-bound dataframe loops or model inference still use CPU time and can block the event loop when run directly in an async handler. I would profile and move expensive work to an appropriate thread, process or job architecture.”</p>
+<p><strong>Cross-question — Are all endpoints asynchronous?</strong> “No. This code includes both normal and async functions.”</p>
+<h3 class="question" id="heading_102">Q049. How are external calls protected from hanging?</h3>
+<p><strong>Say:</strong> “HTTPX clients have explicit timeouts. The bulk weather router also wraps concurrent current and forecast calls in a three-second combined timeout and falls back if needed. The main browser Axios client has a fifteen-second default, with some operation-specific overrides.”</p>
+<p><strong>Cross-question — Does a timeout prove failure at the provider?</strong> “No. It means this caller stopped waiting; a retry policy must consider whether the operation is safe to repeat.”</p>
+<h3 class="question" id="heading_103">Q050. What is dependency injection and did you use it?</h3>
+<p><strong>Say:</strong> “Dependency injection supplies a function's collaborators through defined inputs or framework hooks rather than hiding all construction inside it. FastAPI supports dependencies, but this project mainly imports module-level data and functions rather than using a formal <code>Depends</code> architecture.”</p>
+<p><strong>Cross-question — Where would it help?</strong> “Supplying a data repository, authenticated user or provider client would improve replacement and testing.”</p>
+<h3 id="heading_104">Data processing and quality: Q051–Q060</h3>
+<h3 class="question" id="heading_105">Q051. What does pandas do here?</h3>
+<p><strong>Say:</strong> “It reads the CSV into a dataframe, normalises and filters district records, fills missing numerical values and computes state summaries. It is convenient for this small tabular dataset and the model's feature matrix.”</p>
+<p><strong>Cross-question — Is pandas a database?</strong> “No. It is an in-process analysis library and does not give me durable transactions or shared multi-user storage.”</p>
+<h3 class="question" id="heading_106">Q052. What does NumPy do here?</h3>
+<p><strong>Say:</strong> “NumPy provides numeric arrays and operations used by the data and modelling libraries. The code uses it for numeric dtype selection, NaN/infinity checks and Gaussian noise during preparation. It helps keep numerical operations consistent.”</p>
+<p><strong>Cross-question — Why check infinity as well as NaN?</strong> “An infinite number can also make model inputs or JSON responses invalid, especially after division.”</p>
+<h3 class="question" id="heading_107">Q053. Explain your cleaning pipeline.</h3>
+<p><strong>Say:</strong> “At runtime I strip and uppercase state labels, remove asterisks and surrounding space from district names, apply the implemented coordinate checks, remove duplicate district/state rows and fill numerical missing values with medians. I then cache the sorted state list. This is useful cleaning, but not a complete provenance or geographical validation process.”</p>
+<p><strong>Cross-question — Are district names uppercased too?</strong> “Not by the basic runtime cleaner; matching logic normalises case separately.”</p>
+<h3 class="question" id="heading_108">Q054. How are duplicates removed?</h3>
+<p><strong>Say:</strong> “The loader sorts by district, state and descending population, then drops duplicates on district and state. It retains one row for each pair. The inspected input loses 84 extra rows, going from 816 to 732 entries.”</p>
+<p><strong>Cross-question — Does training use the same cleaned data?</strong> “No. The training function reads the raw CSV directly, so that inconsistency is an evaluation concern.”</p>
+<h3 class="question" id="heading_109">Q055. Why use median imputation?</h3>
+<p><strong>Say:</strong> “The median is a simple fill value that is less affected by large outliers than the mean. It lets the prototype continue when some numeric entries are missing. However, a missing value may have domain meaning, so I would track missingness and validate feature-specific choices.”</p>
+<p><strong>Cross-question — Where should the training median be learned?</strong> “Only on the training partition, then reused for validation and inference.”</p>
+<h3 class="question" id="heading_110">Q056. How do you validate coordinates?</h3>
+<p><strong>Say:</strong> “The current runtime code checks longitude for missing or out-of-range values, attempts a few manual corrections and drops rows still failing that check. It does not comprehensively validate latitude or whether a point lies in its district. I would add those checks and review manual corrections against an authoritative source.”</p>
+<p><strong>Cross-question — Is longitude within 180 enough?</strong> “No. It can be numerically valid and still point to the wrong place.”</p>
+<h3 class="question" id="heading_111">Q057. What is your data source?</h3>
+<p><strong>Say:</strong> “The application uses the unified CSV and district GeoJSON stored in this repository. To make an external-source claim, I need the original dataset documentation, release date, licence and transformation history. I would show those rather than assume that a filename establishes official provenance.”</p>
+<p><strong>Cross-question — What does DFSI mean?</strong> “It is a dataset-provided score used as a feature. I would verify its exact expansion and formula from the source documentation.”</p>
+<h3 class="question" id="heading_112">Q058. What is the difference between population and impact population?</h3>
+<p><strong>Say:</strong> “Population is the total district population field. Impact population is a separate dataset measure intended to represent exposure or impact, whose original definition needs confirmation. Some runtime dictionaries cap it at total population to avoid impossible single-snapshot exposure values.”</p>
+<p><strong>Cross-question — Could an original impact figure exceed population legitimately?</strong> “Possibly if it sums repeated events. That is why source semantics matter before changing or presenting it as current exposure.”</p>
+<h3 class="question" id="heading_113">Q059. How do you join CSV and GeoJSON data?</h3>
+<p><strong>Say:</strong> “The map builds a lookup from normalised district names, then tries direct names, known aliases, reverse aliases and finally partial matches against GeoJSON properties. A match provides the severity and population attributes for that polygon. Unmatched polygons are grey.”</p>
+<p><strong>Cross-question — Is partial matching reliable?</strong> “It can confuse similarly named districts. I would replace it with reviewed stable administrative IDs.”</p>
+<h3 class="question" id="heading_114">Q060. Is the dataset large enough for this project?</h3>
+<p><strong>Say:</strong> “It is enough to demonstrate the interface and API workflow. It is small for proving a general flood predictor, particularly with duplicates and synthetic weather. The number of independent flood events, timestamps, regions and target quality matters more than the raw row count.”</p>
+<p><strong>Cross-question — Would adding noisy copies solve it?</strong> “No. Synthetic perturbations do not create independent real-world observations.”</p>
+<h3 id="heading_115">ML fundamentals and feature engineering: Q061–Q070</h3>
+<h3 class="question" id="heading_116">Q061. What exactly does your model predict?</h3>
+<p><strong>Say:</strong> “The XGBRegressor predicts <code>Severity_Score</code>, a continuous dataset target. The code clamps the result to zero through ten, then maps it to risk bands. It does not directly predict river height, exact flood arrival time or a scientifically calibrated flood probability.”</p>
+<p><strong>Cross-question — Is it regression or classification?</strong> “Regression first, followed by deterministic classification thresholds.”</p>
+<h3 class="question" id="heading_117">Q062. Explain XGBoost in simple words.</h3>
+<p><strong>Say:</strong> “It combines many decision trees. Each stage adds a tree that improves the current prediction according to an optimisation objective. Small contributions from multiple trees can capture nonlinear relationships. Complexity controls and sampling help manage overfitting, but they do not replace good validation.”</p>
+<p><strong>Cross-question — Does each tree predict the final score alone?</strong> “No. The final result combines the stages with their learning-rate-scaled contributions.”</p>
+<h3 class="question" id="heading_118">Q063. Why choose XGBoost?</h3>
+<p><strong>Say:</strong> “The inputs are structured numerical district attributes, where boosted trees are a reasonable candidate. They can model interactions without requiring a deep network. I would still compare against a mean predictor, linear regression and other tree models on the same leakage-safe split before claiming it is the best choice.”</p>
+<p><strong>Cross-question — Did you perform that comparison?</strong> “The inspected training script does not contain a baseline comparison report.”</p>
+<h3 class="question" id="heading_119">Q064. What are the 12 features?</h3>
+<p><strong>Say:</strong> “They are monsoon normal rain, annual normal rain, flood frequency, flooded-area percentage, average duration, DFSI, population, urban/rural ratio, current rain, 24-hour forecast rain, rainfall anomaly and consecutive-rain-day proxy. The first eight are district attributes and the last four represent weather or constructed proxies.”</p>
+<p><strong>Cross-question — Which is the most important?</strong> “I would need measured feature importance or an appropriate analysis; I should not guess from the list.”</p>
+<h3 class="question" id="heading_120">Q065. How are weather features created for training?</h3>
+<p><strong>Say:</strong> “Current rainfall starts from historical monsoon daily average. Forecast rainfall is 70% of historical maximum daily rain. Anomaly is derived from the annual daily average, and consecutive days is five times flood frequency. Gaussian multiplicative noise is applied to three weather columns. These are synthetic proxies, not historical observed forecast records.”</p>
+<p><strong>Cross-question — Why is that a limitation?</strong> “The model may learn the construction rules rather than generalise to real evolving weather.”</p>
+<h3 class="question" id="heading_121">Q066. What is rainfall anomaly?</h3>
+<p><strong>Say:</strong> “It compares rainfall with a normal reference. In the prediction function it is current rainfall divided by annual average daily rainfall. A ratio above one indicates more rainfall than that reference only if the units and accumulation windows match.”</p>
+<p><strong>Cross-question — Do they match in this code?</strong> “Not consistently. Some current fields are named hourly while reference values are daily, so I would fix that before interpreting the ratio physically.”</p>
+<h3 class="question" id="heading_122">Q067. How do you calculate consecutive rain days?</h3>
+<p><strong>Say:</strong> “The current implementation does not calculate a real consecutive-day sequence. Training uses flood frequency times five. Inference derives an integer from forecast divided by current rainfall. I would replace both with a consistently defined rolling count from timestamped daily rainfall.”</p>
+<p><strong>Cross-question — Why not defend it as feature engineering?</strong> “A proxy is allowed if labelled and validated, but its name should not imply an observation it does not measure.”</p>
+<h3 class="question" id="heading_123">Q068. Why use StandardScaler?</h3>
+<p><strong>Say:</strong> “It is included in the pipeline to transform inputs consistently. It standardises each feature using training means and scales. For tree splits it is usually unnecessary, so I would evaluate removing it and keep only preprocessing that has a clear role.”</p>
+<p><strong>Cross-question — Does scaling population fix exposure bias?</strong> “No. Numerical scaling and the model's policy or dataset biases are different issues.”</p>
+<h3 class="question" id="heading_124">Q069. Why put transformations in a pipeline?</h3>
+<p><strong>Say:</strong> “A pipeline packages fitted preprocessing and the estimator into one object. At inference the same fitted scaler is applied before prediction, and joblib saves both together. It reduces inconsistent preprocessing, but this implementation still computes imputation before the split, which needs correction.”</p>
+<p><strong>Cross-question — Does a pipeline automatically prevent leakage?</strong> “Only for the learned transformations actually fitted inside it on the training split.”</p>
+<h3 class="question" id="heading_125">Q070. What happens during inference?</h3>
+<p><strong>Say:</strong> “The handler looks up district history and selects rainfall inputs. The predictor derives the remaining features and creates a one-row dataframe in the fixed feature order. The saved pipeline predicts severity, clamps it, and attaches risk bands, historical delta, heuristic advisory fields and a recommendation.”</p>
+<p><strong>Cross-question — Does inference retrain the model?</strong> “Normally no. Retraining only occurs through the current load path if no saved model exists.”</p>
+<h3 id="heading_126">Model settings and evaluation: Q071–Q080</h3>
+<h3 class="question" id="heading_127">Q071. Explain your hyperparameters.</h3>
+<p><strong>Say:</strong> “There are 200 boosting stages, maximum depth six and learning rate 0.05. Each stage samples 80% of rows and 80% of features under the configured sampling controls. These affect capacity, randomness and how strongly each new tree changes the prediction.”</p>
+<p><strong>Cross-question — Why those exact numbers?</strong> “They are configured starting choices; there is no documented tuning experiment in this script to justify them as optimal.”</p>
+<h3 class="question" id="heading_128">Q072. What is overfitting?</h3>
+<p><strong>Say:</strong> “It is fitting patterns specific to training examples so performance does not transfer to independent data. A deep, flexible model on a small, duplicated dataset is vulnerable. I would monitor train-versus-validation behaviour, use appropriate complexity controls and test on independent districts or flood events.”</p>
+<p><strong>Cross-question — Is lower training error always good?</strong> “Only if the model also performs well on a relevant independent evaluation.”</p>
+<h3 class="question" id="heading_129">Q073. What is your train/test split?</h3>
+<p><strong>Say:</strong> “The script uses a random 80/20 split with seed 42. On the checked 816-row input that is 652 training and 164 test rows. It splits the raw prepared rows rather than the deduplicated runtime dataset.”</p>
+<p><strong>Cross-question — Why can that be misleading?</strong> “Duplicate or highly related rows may land in both partitions, making the test set less independent.”</p>
+<h3 class="question" id="heading_130">Q074. Is the training fully reproducible?</h3>
+<p><strong>Say:</strong> “Not yet. The split and XGBoost use seed 42, but the Gaussian feature noise uses NumPy randomness without an explicit seed. Results can differ between training runs. I would also record input and code versions, dependencies, feature definitions and the fitted artefact identity.”</p>
+<p><strong>Cross-question — Is setting one global seed enough?</strong> “It is a start, but reproducibility also depends on the data, environment and training operations.”</p>
+<h3 class="question" id="heading_131">Q075. What accuracy did you achieve?</h3>
+<p><strong>Say:</strong> “For regression I would report metrics such as MAE, RMSE and R² rather than a generic accuracy percentage. The training function prints test R², but I do not have a verified saved evaluation report to quote. I prefer to state that limitation and show the evaluation method.”</p>
+<p><strong>Cross-question — Can you say 95% because confidence is 0.95?</strong> “No. That response field is heuristic and is unrelated to measured predictive accuracy.”</p>
+<h3 class="question" id="heading_132">Q076. What is R²?</h3>
+<p><strong>Say:</strong> “R² compares squared prediction error with the error of predicting the test target mean. One is perfect on that set, zero is equivalent to that baseline and negative values are possible when predictions are worse. It is not a percentage of flood events correctly detected.”</p>
+<p><strong>Cross-question — Can high R² still be misleading?</strong> “Yes, especially with leakage, related train/test rows or a target that does not match the deployment task.”</p>
+<h3 class="question" id="heading_133">Q077. Explain MAE and RMSE.</h3>
+<p><strong>Say:</strong> “MAE is the average absolute severity-score error, so it is easy to interpret in score units. RMSE takes the square root of mean squared error and penalises large mistakes more strongly. I would report both and inspect performance in high-severity cases.”</p>
+<p><strong>Cross-question — Which matters most?</strong> “It depends on decision costs; missing critical cases deserves explicit analysis beyond one average metric.”</p>
+<h3 class="question" id="heading_134">Q078. What leakage risks do you see?</h3>
+<p><strong>Say:</strong> “Medians are learned before the split, duplicates remain during training, and some historical features may overlap with how the severity target was constructed. I would audit source formulas and what information is available at the intended prediction time. Leakage is a risk to investigate, not something fixed merely by using seed 42.”</p>
+<p><strong>Cross-question — How would you prevent duplicate leakage?</strong> “Deduplicate or group related records before partitioning and keep those groups on one side.”</p>
+<h3 class="question" id="heading_135">Q079. How would you evaluate a real flood forecast?</h3>
+<p><strong>Say:</strong> “I would build timestamped prediction cases with information available at issuance time and observed future outcomes. I would use held-out time periods or events, assess spatial transfer when needed, and compare baselines. I would report severity error and operational threshold metrics, with uncertainty and breakdowns across regions.”</p>
+<p><strong>Cross-question — Why not only a random split?</strong> “It may mix the same event or closely related districts across training and evaluation.”</p>
+<h3 class="question" id="heading_136">Q080. What is train-serving skew?</h3>
+<p><strong>Say:</strong> “It means inputs at serving time differ in definition or processing from the inputs used for training. This project uses different consecutive-rain-day formulas and inconsistent weather time windows. I would centralise feature construction, validate units and test the same feature contract for historical and live cases.”</p>
+<p><strong>Cross-question — Will more trees fix it?</strong> “No. The feature semantics need to be corrected first.”</p>
+<h3 id="heading_137">Predictions, uncertainty and explanations: Q081–Q090</h3>
+<h3 class="question" id="heading_138">Q081. How does severity become a risk category?</h3>
+<p><strong>Say:</strong> “The backend uses score thresholds: critical at eight, high at six, medium at four, low at two and minimal below two. These are manually configured rules after regression. They should be reviewed against the intended operational meaning and cost of mistakes.”</p>
+<p><strong>Cross-question — Are all screens consistent?</strong> “No. The map colour utilities and some alert rules use other cutoffs, which is a current limitation.”</p>
+<h3 class="question" id="heading_139">Q082. What is flood_probability in the response?</h3>
+<p><strong>Say:</strong> “It is a sigmoid transformation of severity around a midpoint of 4.5, with a slope factor of 0.8. It produces a number between zero and one, but it has not been calibrated against observed flood outcomes. I would present it as a risk indicator or rename it until validation supports probability language.”</p>
+<p><strong>Cross-question — Why does the range not prove probability?</strong> “Any formula can output zero to one; calibration requires agreement with real event frequencies.”</p>
+<h3 class="question" id="heading_140">Q083. How do you compute confidence?</h3>
+<p><strong>Say:</strong> “The current field is a fixed function of severity, <code>min(0.95, 0.6 + severity*0.04)</code>. It does not measure prediction uncertainty. A high-severity input can still be unfamiliar or uncertain. I would replace or remove that field rather than describe it as statistical confidence.”</p>
+<p><strong>Cross-question — What could estimate uncertainty?</strong> “Depending on the task, validated prediction intervals, ensembles or conformal methods could be investigated.”</p>
+<h3 class="question" id="heading_141">Q084. Are the prediction explanations SHAP explanations?</h3>
+<p><strong>Say:</strong> “No. The code creates readable statements from rainfall, historical frequency, flooded-area percentage, severity, gap and forecast thresholds. Those are rule-based descriptions, not measured feature contributions from the fitted model.”</p>
+<p><strong>Cross-question — Why does the detail text say XGBoost?</strong> “That text is misleading because the detail handler uses a heuristic score. I would correct the wording and attach actual scoring-source metadata.”</p>
+<h3 class="question" id="heading_142">Q085. Does a contributing factor establish causation?</h3>
+<p><strong>Say:</strong> “No. A model can find predictive associations, and this project's explanation rules describe selected input conditions. Neither proves that a factor caused a specific flood or the model's numerical prediction. I would use careful language such as associated risk indicator.”</p>
+<p><strong>Cross-question — Is population a flood cause?</strong> “It represents exposure in this context, not the physical mechanism causing rainfall or inundation.”</p>
+<h3 class="question" id="heading_143">Q086. Why clamp predictions to zero through ten?</h3>
+<p><strong>Say:</strong> “The interface expects a bounded severity scale, so clamping prevents outputs outside that display range. It is an output constraint, not proof that the model is accurate or that the scale is scientifically valid. I would inspect out-of-range raw predictions during evaluation.”</p>
+<p><strong>Cross-question — Can clamping hide a problem?</strong> “Yes. It can mask poor extrapolation, which is why diagnostics should retain raw predictions.”</p>
+<h3 class="question" id="heading_144">Q087. Why do dashboard and prediction endpoint disagree?</h3>
+<p><strong>Say:</strong> “They use different scoring methods and may receive different weather inputs. The dashboard adjusts historical severity with simulation; the prediction route runs the fitted model. An independent detail or report request may also regenerate random conditions.”</p>
+<p><strong>Cross-question — How would you make them agree?</strong> “Use one timestamped input snapshot and a shared scoring method, and clearly label any intentionally separate scenario model.”</p>
+<h3 class="question" id="heading_145">Q088. What happens with an unseen district?</h3>
+<p><strong>Say:</strong> “The current prediction route requires a district row in the loaded dataset and returns 404 when it cannot find one. It is not an arbitrary-feature inference API. Supporting new districts would require validated historical inputs and a defined feature schema, plus an evaluation of transfer.”</p>
+<p><strong>Cross-question — Can it infer only from coordinates?</strong> “Not in the current implementation.”</p>
+<h3 class="question" id="heading_146">Q089. What if rainfall is missing or negative?</h3>
+<p><strong>Say:</strong> “Missing rainfall values trigger simulation for the missing fields. Negative inputs are not explicitly rejected by the current request schema, which is a validation gap. I would reject impossible values and define whether an unavailable observation should yield an unavailable result, a labelled fallback or a scenario.”</p>
+<p><strong>Cross-question — Should missing mean zero?</strong> “No. Zero rainfall and unknown rainfall have different meanings.”</p>
+<h3 class="question" id="heading_147">Q090. How would you retrain and monitor the model?</h3>
+<p><strong>Say:</strong> “I would create an offline training workflow using versioned data and feature code, compare against an approved evaluation, then promote a versioned artefact. Monitoring would cover input drift, missing data, latency and eventual prediction error where outcomes arrive. The current repository does not implement that lifecycle.”</p>
+<p><strong>Cross-question — What is drift?</strong> “A change in input distributions or the relationship between inputs and outcomes that can reduce model reliability.”</p>
+<h3 id="heading_148">Priority and resource allocation: Q091–Q100</h3>
+<h3 class="question" id="heading_149">Q091. How do you rank districts?</h3>
+<p><strong>Say:</strong> “I combine normalised severity, population, resource gap, rainfall and flood frequency with weights 35%, 25%, 20%, 12% and 8%. I multiply the weighted sum by 100 and sort descending. This is a transparent policy score rather than a second trained model.”</p>
+<p><strong>Cross-question — Are the weights scientifically proven?</strong> “No. They are prototype choices requiring stakeholder review and sensitivity testing.”</p>
+<h3 class="question" id="heading_150">Q092. Why normalise the inputs?</h3>
+<p><strong>Say:</strong> “The values have different units and magnitudes. Without normalisation, population could dominate severity simply because its numeric values are larger. The code uses divisors or a state maximum to put the terms on comparable scales before applying policy weights.”</p>
+<p><strong>Cross-question — Is every score comparable across states?</strong> “Not exactly, because population is normalised by each state's maximum, so the reference changes.”</p>
+<h3 class="question" id="heading_151">Q093. What is state emergency level?</h3>
+<p><strong>Say:</strong> “It is derived from the counts of critical and high-severity districts. Three or more critical districts yield RED; at least one critical or five high yields ORANGE; at least two high yields YELLOW; otherwise GREEN. It is another rule-based summary.”</p>
+<p><strong>Cross-question — Is this an official government alert classification?</strong> “No. I would describe it as the application's configured planning label.”</p>
+<h3 class="question" id="heading_152">Q094. Explain the resource-allocation algorithm.</h3>
+<p><strong>Say:</strong> “It estimates supply and need for five resource types, builds a modelled state reserve, sorts districts by severity and allocates available reserve to each shortfall in that order. Each allocation is limited by both remaining supply and the district gap. It then reports remaining gaps and planning estimates.”</p>
+<p><strong>Cross-question — Is it sorted by the weighted priority score?</strong> “No. The current allocation function sorts by predicted severity.”</p>
+<h3 class="question" id="heading_153">Q095. Why choose greedy allocation?</h3>
+<p><strong>Say:</strong> “It is simple, fast and easy to explain for a small prototype. It provides a deterministic allocation given the inputs and reserves. The tradeoff is that a local early choice can prevent a better overall plan, particularly if costs, coverage guarantees or transport constraints matter.”</p>
+<p><strong>Cross-question — Is it globally optimal?</strong> “No. I make no optimality claim.”</p>
+<h3 class="question" id="heading_154">Q096. Did you use PuLP?</h3>
+<p><strong>Say:</strong> “PuLP is listed in requirements, but the current allocator does not import it or build an optimisation model. I would describe the implementation as greedy allocation. If I added PuLP, I would define an objective, decision variables and operational constraints explicitly.”</p>
+<p><strong>Cross-question — What variables?</strong> “For example, integer units of each resource dispatched from each centre to each district.”</p>
+<h3 class="question" id="heading_155">Q097. How do you estimate required resources?</h3>
+<p><strong>Say:</strong> “The code multiplies impact population by severity divided by ten, then applies divisors for teams, boats, medical units, camps and helicopters, with minimum counts. Those are planning assumptions. They are not measured demand or field-approved capacity ratios.”</p>
+<p><strong>Cross-question — Why can minimum helicopters be questionable?</strong> “The formula requires at least two even at very low demand, so the rule needs operational review.”</p>
+<h3 class="question" id="heading_156">Q098. What does coverage percentage mean?</h3>
+<p><strong>Say:</strong> “It is the percentage of districts whose remaining aggregate resource gap is below 50% after allocation. It does not mean all needs are met in those districts and does not measure the percentage of people rescued.”</p>
+<p><strong>Cross-question — What is a better report?</strong> “Separate full, partial and unmet demand, report each resource type and include people served only with a defensible capacity model.”</p>
+<h3 class="question" id="heading_157">Q099. Can your pool double-count resources?</h3>
+<p><strong>Say:</strong> “It can overstate capacity because local availability reduces local demand while a pool derived from those same available assets is also used for transfers. I would model local committed stock, genuinely transferable stock and central reserves separately, then enforce conservation of each resource type.”</p>
+<p><strong>Cross-question — What invariant would you check?</strong> “Total dispatched from a source must never exceed that source's deployable stock.”</p>
+<h3 class="question" id="heading_158">Q100. What is the complexity of allocation?</h3>
+<p><strong>Say:</strong> “Sorting n districts is O(n log n). Allocation loops across a fixed five resource types, and nearest-centre search costs O(n times c) for c centres. With c small, sorting is a main term. I would still profile actual runtime rather than equate complexity with measured response time.”</p>
+<p><strong>Cross-question — Is a priority queue used?</strong> “The docstring says that, but the implementation uses a sorted list.”</p>
+<h3 id="heading_159">Weather, alerts and reliability: Q101–Q110</h3>
+<h3 class="question" id="heading_160">Q101. How does OpenWeather integration work?</h3>
+<p><strong>Say:</strong> “The service reads the API key from environment configuration and verifies it in a background startup task. Current-weather and forecast functions call OpenWeather when active and return simulated values on failure. They include source fields so a caller can distinguish provider data from fallback.”</p>
+<p><strong>Cross-question — Is every displayed value live after verification?</strong> “No. The dashboard directly simulates weather, and bulk weather only attempts live calls for a subset.”</p>
+<h3 class="question" id="heading_161">Q102. Why simulate weather?</h3>
+<p><strong>Say:</strong> “Simulation lets the prototype demonstrate its workflow without a configured or available provider. It can also support clearly labelled what-if scenarios. It must not silently replace unavailable observations in an operational decision without an explicit provenance and freshness warning.”</p>
+<p><strong>Cross-question — Does this prove resilience?</strong> “It keeps a demo responsive, but operational resilience also requires trustworthy handling of missing and stale information.”</p>
+<h3 class="question" id="heading_162">Q103. Why only eight live districts in bulk weather?</h3>
+<p><strong>Say:</strong> “The implementation caps live attempts to keep the response responsive and limit provider calls. It concurrently requests current conditions and forecast for those districts and simulates the rest. The first eight are based on dataframe order, not a designed sampling strategy.”</p>
+<p><strong>Cross-question — How would you scale it?</strong> “Use shared provider caching, bounded concurrency, rate-aware refresh scheduling and explicit per-district source metadata.”</p>
+<h3 class="question" id="heading_163">Q104. How is the forecast aggregated?</h3>
+<p><strong>Say:</strong> “The provider supplies three-hour entries. The code sums two entries for six hours, four for twelve and eight for twenty-four, using up to twenty-four entries for the returned 72-hour series. I would verify issue time, horizon alignment and missing intervals when making a true time-window claim.”</p>
+<p><strong>Cross-question — Does the model predict 72 hours?</strong> “No. It uses the 24-hour rainfall feature; the longer weather series is separate.”</p>
+<h3 class="question" id="heading_164">Q105. How are alerts generated?</h3>
+<p><strong>Say:</strong> “The service evaluates five conditions per district involving severity, rain anomaly, shortage and forecast. Every matching rule adds an alert, so one district may have multiple alerts. The result is sorted by level and includes timestamps and advisory actions.”</p>
+<p><strong>Cross-question — Is this an ML classifier?</strong> “No. These are explicitly coded rules using the supplied scores and inputs.”</p>
+<h3 class="question" id="heading_165">Q106. How do alert IDs work?</h3>
+<p><strong>Say:</strong> “The code hashes district name, rule ID and current date, then uses a short prefix for display identity. That makes a given rule and district stable within a day. The hash is not used for password security or authentication.”</p>
+<p><strong>Cross-question — What is missing from the key?</strong> “State is omitted, so identically named districts in different states can collide semantically; I would include a stable district ID.”</p>
+<h3 class="question" id="heading_166">Q107. Is alert acknowledgement persisted?</h3>
+<p><strong>Say:</strong> “No. <code>AlertsPage</code> keeps acknowledged IDs in a local React Set. There is no backend acknowledgement operation or database record, so another user or a refreshed page does not share that acknowledgement.”</p>
+<p><strong>Cross-question — How would you add persistence?</strong> “An authorised acknowledgement endpoint would record alert ID, actor, timestamp and action in durable storage.”</p>
+<h3 class="question" id="heading_167">Q108. Does the app send emergency messages?</h3>
+<p><strong>Say:</strong> “It displays advisory messages in the dashboard. I do not see an implemented SMS, email or agency-dispatch integration. The report scheduling cards explicitly describe a future email feature. Displaying a recommendation is different from delivering and tracking a notification.”</p>
+<p><strong>Cross-question — What would a real notification system need?</strong> “A queue, idempotent delivery, recipient rules, retries, delivery status and escalation ownership.”</p>
+<h3 class="question" id="heading_168">Q109. What if an external API fails?</h3>
+<p><strong>Say:</strong> “The weather and routing services use timeouts and fallback paths. A useful next step is to return a consistent source, timestamp, quality and failure-reason schema. I would distinguish live, stale-but-valid cached, simulated and unavailable responses.”</p>
+<p><strong>Cross-question — Should you retry everything forever?</strong> “No. Retries need limits and should respect provider status, rate limits and the user's latency budget.”</p>
+<h3 class="question" id="heading_169">Q110. Does a ten-minute refresh make it real-time?</h3>
+<p><strong>Say:</strong> “It is periodic polling, not a streaming real-time system. It refreshes dashboard calculations every ten minutes while a state is selected. Provider freshness is separate, and the dashboard's rainfall is simulated regardless of polling frequency.”</p>
+<p><strong>Cross-question — How would you add push updates?</strong> “I would first add a persistent update pipeline, then consider server-sent events or WebSockets according to the required interaction.”</p>
+<h3 id="heading_170">Maps and routing: Q111–Q120</h3>
+<h3 class="question" id="heading_171">Q111. What is GeoJSON?</h3>
+<p><strong>Say:</strong> “It is a JSON format for geographic objects. A feature has geometry and properties, and a FeatureCollection groups features. Districts can be polygons or multipolygons. I join their names with the district attributes to colour areas and show information.”</p>
+<p><strong>Cross-question — Is it the same as map tiles?</strong> “No. Tiles form the background map; GeoJSON supplies structured vector features for our overlay.”</p>
+<h3 class="question" id="heading_172">Q112. What is the difference between Leaflet and react-leaflet?</h3>
+<p><strong>Say:</strong> “Leaflet is the mapping engine. React-leaflet provides React components and hooks around that engine, such as MapContainer, TileLayer and GeoJSON. I use those to declare map layers while Leaflet handles the geographical drawing and interactions.”</p>
+<p><strong>Cross-question — Does react-leaflet perform prediction?</strong> “No. The severity values come from the application's data or backend computations.”</p>
+<h3 class="question" id="heading_173">Q113. What is a choropleth map?</h3>
+<p><strong>Say:</strong> “It is a map where regions are filled with colours representing a value or category. Here district polygons are coloured by the district's severity score. The current map uses the historical score field, so it should not be described as a live model-prediction layer.”</p>
+<p><strong>Cross-question — Why do thresholds matter?</strong> “Different colours can imply different actions; map, legend and API meanings need a consistent documented policy.”</p>
+<h3 class="question" id="heading_174">Q114. Why do you use aliases for district names?</h3>
+<p><strong>Say:</strong> “Different sources can use different spellings, renamed districts or abbreviations. Aliases help join a known alternate name to the dataset record. I also show unmatched areas instead of inventing a score for them.”</p>
+<p><strong>Cross-question — What is the safest long-term solution?</strong> “Use versioned administrative codes with reviewed mappings, rather than increasingly permissive string matching.”</p>
+<h3 class="question" id="heading_175">Q115. What coordinate order do you use?</h3>
+<p><strong>Say:</strong> “GeoJSON coordinates and OpenRouteService input positions use longitude then latitude. Leaflet coordinate arrays commonly use latitude then longitude. I keep the conversion explicit at each boundary to avoid swapped positions.”</p>
+<p><strong>Cross-question — How would you catch an error?</strong> “Validate ranges and check known points and expected regional bounds, since a swapped pair may still pass basic numeric checks.”</p>
+<h3 class="question" id="heading_176">Q116. How do you simplify boundaries?</h3>
+<p><strong>Say:</strong> “The current preprocessing script reduces ring points by keeping every nth point and closes the ring. That reduces payload size but can damage geometry. I would use a validated geometry library and topology-aware simplification when accuracy and shared boundaries matter.”</p>
+<p><strong>Cross-question — Is this Douglas–Peucker?</strong> “No. The current implementation is point skipping, despite a comment comparing it to that method.”</p>
+<h3 class="question" id="heading_177">Q117. Explain the Haversine formula.</h3>
+<p><strong>Say:</strong> “It calculates great-circle distance from two latitude/longitude pairs on a spherical Earth approximation. The code uses Earth radius 6,371 kilometres. That gives geographical distance, which the fallback multiplies by a road factor before estimating travel time.”</p>
+<p><strong>Cross-question — Does it know roads or bridges?</strong> “No. It cannot determine connectivity or flood-related closures.”</p>
+<h3 class="question" id="heading_178">Q118. How does OpenRouteService work here?</h3>
+<p><strong>Say:</strong> “The backend posts origin and destination coordinates to its directions API using the configured key. The selected provider profile is always <code>driving-car</code>. A successful response supplies distance, duration and encoded route geometry; otherwise the service returns an approximate fallback.”</p>
+<p><strong>Cross-question — Does selecting truck change the profile?</strong> “Not in the current service implementation; vehicle_type is accepted but not applied to provider profile selection.”</p>
+<h3 class="question" id="heading_179">Q119. Are your routes safe during floods?</h3>
+<p><strong>Say:</strong> “I cannot guarantee that. The code does not integrate verified road-closure or flood-depth data into routing. A road-network route is more realistic than a straight-line estimate, but it still needs closure information and operational verification.”</p>
+<p><strong>Cross-question — How would you add flood avoidance?</strong> “I would obtain timestamped closures or hazard polygons, map them to the routing network or supported restrictions, and validate the resulting paths.”</p>
+<h3 class="question" id="heading_180">Q120. How accurate are the ETA and cost?</h3>
+<p><strong>Say:</strong> “The fallback ETA assumes forty kilometres per hour, and cost uses a fixed linear formula for distance, team size and affected population. Allocation transport and route fallback even use slightly different distance multipliers. These are scenario estimates, not validated logistics costs.”</p>
+<p><strong>Cross-question — How would you improve them?</strong> “Use a consistent transport model, real resource costs, vehicle constraints and observed journey data.”</p>
+<h3 id="heading_181">Reports, security and missing features: Q121–Q130</h3>
+<h3 class="question" id="heading_182">Q121. How do you generate CSV reports?</h3>
+<p><strong>Say:</strong> “The backend collects district planning values, writes 25 named columns using DictWriter into an in-memory text buffer, encodes it and returns it with a file-download header. The frontend fetches that response, creates a Blob URL and triggers a download.”</p>
+<p><strong>Cross-question — Is it incremental streaming?</strong> “Not really. It uses StreamingResponse, but the entire CSV is constructed in memory first.”</p>
+<h3 class="question" id="heading_183">Q122. Can I trust every CSV column?</h3>
+<p><strong>Say:</strong> “There is a known mapping issue: <code>Allocated_Teams</code> and <code>Est_Cost_INR</code> are currently assigned the priority score rather than real allocated-team and cost values. I would correct those mappings and verify them against the resource-planning output before presenting the CSV as operationally accurate.”</p>
+<p><strong>Cross-question — Is the frontend preview the same export?</strong> “No. The preview uses local district values and the export recomputes its own data.”</p>
+<h3 class="question" id="heading_184">Q123. Do you have authentication?</h3>
+<p><strong>Say:</strong> “Not in this version. There are no implemented user registration, login, JWT verification or role checks. Selecting a state controls the UI flow; it does not prove identity or authorisation.”</p>
+<p><strong>Cross-question — What operations would need protection?</strong> “Any real inventory updates, dispatch approval, acknowledgement or restricted operational data would need backend-enforced access rules.”</p>
+<h3 class="question" id="heading_185">Q124. How would you add authentication?</h3>
+<p><strong>Say:</strong> “I would choose an identity approach appropriate to the users, establish a verified session or access-token contract, and enforce identity and roles on the backend. I would protect sensitive writes and audit actions. The frontend could guide navigation, but it would not be the security boundary.”</p>
+<p><strong>Cross-question — JWT or sessions?</strong> “Either can work. I would decide based on clients, revocation, deployment and threat model rather than treating JWT as mandatory.”</p>
+<h3 class="question" id="heading_186">Q125. Where are API keys stored?</h3>
+<p><strong>Say:</strong> “The backend reads OpenWeather and routing keys from environment variables, with python-dotenv available for local development. I would keep real keys outside committed source, restrict their scope and rotate them if exposed. The frontend should never need a server's provider secret.”</p>
+<p><strong>Cross-question — Does <code>.env</code> encrypt a key?</strong> “No. It is a configuration file, so access controls and secret handling still matter.”</p>
+<h3 class="question" id="heading_187">Q126. How would you prevent injection attacks?</h3>
+<p><strong>Say:</strong> “The response depends on the sink. I would validate request schemas, use parameterised database queries if adding persistence, avoid constructing shell commands from user input and safely encode values inserted into HTML. The map builds tooltip HTML strings, so dataset-derived text deserves escaping.”</p>
+<p><strong>Cross-question — Does React escape all of that automatically?</strong> “React escapes ordinary text rendering, but Leaflet HTML tooltip strings are a separate HTML sink.”</p>
+<h3 class="question" id="heading_188">Q127. What is CSV formula injection?</h3>
+<p><strong>Say:</strong> “A spreadsheet can interpret a cell beginning with certain characters as a formula. If untrusted text is exported, opening it may execute spreadsheet formulas. I would define and test a spreadsheet-safe export policy for text fields rather than assume CSV quoting neutralises formulas.”</p>
+<p><strong>Cross-question — Is it currently exploited here?</strong> “I have not established exploitation; it is a relevant consideration if source text can become untrusted.”</p>
+<h3 class="question" id="heading_189">Q128. Does frontend routing protect data?</h3>
+<p><strong>Say:</strong> “No. A route guard can improve navigation, but callers can send direct API requests. Backend authentication and authorisation must enforce permissions independently. The current project has neither a login flow nor protected data routes.”</p>
+<p><strong>Cross-question — Is checking for selectedState a guard?</strong> “It is a UI condition for choosing context, not a security guard.”</p>
+<h3 class="question" id="heading_190">Q129. Is joblib safe for arbitrary uploads?</h3>
+<p><strong>Say:</strong> “No. Loading pickle-based artefacts can execute code, so I would load only trusted, controlled model files. If model updates were supported, I would restrict the pipeline, verify provenance and use a secure promotion process rather than accepting arbitrary user uploads.”</p>
+<p><strong>Cross-question — Does a <code>.joblib</code> extension guarantee safety?</strong> “No. The extension is not an authenticity or security check.”</p>
+<h3 class="question" id="heading_191">Q130. What sensitive information would you log?</h3>
+<p><strong>Say:</strong> “I would log request identifiers, operation names, timing, source quality and sanitised error details. I would avoid provider keys, tokens and unnecessary personal data. The current print statements are basic diagnostics rather than a structured observability system.”</p>
+<p><strong>Cross-question — How do you debug without secrets?</strong> “Use safe identifiers, provider status codes and redacted metadata.”</p>
+<h3 id="heading_192">Testing, debugging and performance: Q131–Q140</h3>
+<h3 class="question" id="heading_193">Q131. How did you test the project?</h3>
+<p><strong>Say:</strong> “My actual validation was [your real checks]. The repository has API documentation and a sample CSV, but I do not see a comprehensive automated test suite. I would distinguish manual demonstrations from repeatable tests and avoid calling a report file a test suite.”</p>
+<p><strong>Cross-question — What would you test first?</strong> “Scoring-source consistency, resource conservation, export mappings and request validation.”</p>
+<h3 class="question" id="heading_194">Q132. What would unit tests cover?</h3>
+<p><strong>Say:</strong> “Pure calculations are good candidates: severity boundaries, priority weights, distance behaviour, gap calculations and allocation invariants. I would choose checks for meaningful domain behaviour rather than simply repeat the implementation in test code.”</p>
+<p><strong>Cross-question — Give an invariant.</strong> “Allocated units must be nonnegative and cannot exceed the remaining reserve for their resource type.”</p>
+<h3 class="question" id="heading_195">Q133. What would integration tests cover?</h3>
+<p><strong>Say:</strong> “I would exercise actual API request parsing, district lookup and response contracts with controlled data. I would also verify frontend-to-backend flows such as state selection, detail failure and report download. Provider clients should be replaced with controlled responses for routine checks.”</p>
+<p><strong>Cross-question — Why not always call live providers?</strong> “Live calls are variable, rate-limited and unsuitable for deterministic failure testing.”</p>
+<h3 class="question" id="heading_196">Q134. How would you debug a blank map?</h3>
+<p><strong>Say:</strong> “I would check whether the state data and GeoJSON requests succeed, whether features exist, whether the map container has size, and whether coordinate order and names match. Then I would inspect unmatched-name logs and layer styles. I would separate data absence from rendering or network failures.”</p>
+<p><strong>Cross-question — What if only some districts are grey?</strong> “Investigate unmatched names or missing data for those features rather than the whole map engine.”</p>
+<h3 class="question" id="heading_197">Q135. How would you debug an API failure?</h3>
+<p><strong>Say:</strong> “I would inspect the method, URL, status and safe response body in browser tools, then reproduce the request against the backend. I would check router mounting, input schema, data presence and provider status. For intermittent issues I would add request-correlated logging.”</p>
+<p><strong>Cross-question — What is a 422 likely to mean?</strong> “The request did not satisfy the declared schema or parameter requirements.”</p>
+<h3 class="question" id="heading_198">Q136. Describe a difficult bug you solved.</h3>
+<p><strong>Say:</strong> “One actual issue was [your real symptom]. I reproduced it with [case], narrowed it to [cause], changed [specific code] and verified [observable result]. I learned [lesson].”</p>
+<p><strong>Cross-question — Can I use name mismatches as my story?</strong> “Only if you personally worked on them. The repository has matching logic, but that does not prove your personal debugging history.”</p>
+<h3 class="question" id="heading_199">Q137. How would you improve backend speed?</h3>
+<p><strong>Say:</strong> “I would measure a representative state request, separate I/O from CPU time and identify repeated work. Candidate improvements include shared scoring, batch model inference, precomputed static features and versioned caches. I would compare latency before and after rather than quote a speedup without data.”</p>
+<p><strong>Cross-question — Why batch predictions?</strong> “It avoids repeated one-row dataframe construction and per-call pipeline overhead.”</p>
+<h3 class="question" id="heading_200">Q138. How would you improve frontend speed?</h3>
+<p><strong>Say:</strong> “I would profile renders and network payloads, use focused store subscriptions and avoid unnecessarily rebuilding large GeoJSON layers. I would cache or simplify stable geometry appropriately, and only memoise calculations or components where profiling shows value.”</p>
+<p><strong>Cross-question — Would useMemo on everything help?</strong> “No. Memoisation has overhead and can complicate dependencies without solving the actual bottleneck.”</p>
+<h3 class="question" id="heading_201">Q139. How would you handle a million records?</h3>
+<p><strong>Say:</strong> “I would not return all records to the browser or scan the full dataframe for every request. I would define query patterns, use indexed persistent storage and server-side filtering, batch or precompute analytical outputs, and serve map tiles or appropriately partitioned geometry.”</p>
+<p><strong>Cross-question — What is the first step?</strong> “Measure the expected access pattern, response size and freshness requirement before choosing the storage and caching architecture.”</p>
+<h3 class="question" id="heading_202">Q140. What does <code>/health</code> prove?</h3>
+<p><strong>Say:</strong> “It proves the handler can return an OK status from the running process. It does not inspect provider freshness, model quality, dataset completeness or every dependency. I would distinguish a lightweight liveness check from readiness and deeper dependency checks.”</p>
+<p><strong>Cross-question — Should a provider outage always kill the app?</strong> “No. Readiness and degradation policy should match which operations can still produce valid results.”</p>
+<h3 id="heading_203">Deployment, scale and system design: Q141–Q150</h3>
+<h3 class="question" id="heading_204">Q141. How do you run the project locally?</h3>
+<p><strong>Say:</strong> “I install backend requirements and start Uvicorn on port 8000 from the backend folder. I install frontend packages and run the Vite dev server on port 5173. The Vite proxy forwards API requests. I configure provider keys only if I want to exercise the live-capable integrations.”</p>
+<p><strong>Cross-question — Must you retrain every time?</strong> “No. A saved model exists; the loader uses it when present.”</p>
+<h3 class="question" id="heading_205">Q142. What does Vite do in production?</h3>
+<p><strong>Say:</strong> “Vite builds the frontend into static assets. Those assets need a production host with correct client-route fallback and API forwarding. The development proxy configuration does not automatically configure a production reverse proxy.”</p>
+<p><strong>Cross-question — Is <code>vite preview</code> a complete production architecture?</strong> “It is a local preview tool; I would use an appropriate static host or web server for the deployment.”</p>
+<h3 class="question" id="heading_206">Q143. Have you deployed with Docker or Render?</h3>
+<p><strong>Say:</strong> “The repository includes Compose and Render configuration, but the referenced Dockerfile is absent in the inspected tree. I can explain the intended deployment, but I would only claim a completed deployment if I can show the working URL, build and runtime evidence.”</p>
+<p><strong>Cross-question — Does <code>SERVE_FRONTEND=true</code> solve hosting?</strong> “Not by itself. I do not see corresponding static-frontend serving logic in the inspected FastAPI app.”</p>
+<h3 class="question" id="heading_207">Q144. What would a Dockerfile need?</h3>
+<p><strong>Say:</strong> “It would need compatible runtimes and dependencies, application files, required CSV/GeoJSON and model artefacts, a defined startup command and port. A combined deployment could use a frontend build stage and a configured static-serving layer, or host the frontend separately.”</p>
+<p><strong>Cross-question — What about secrets?</strong> “Supply them at runtime through the host environment or secret manager rather than baking them into the image.”</p>
+<h3 class="question" id="heading_208">Q145. What changes with multiple backend workers?</h3>
+<p><strong>Say:</strong> “Each worker has separate module globals, so each loads its own dataframe, model, GeoJSON and provider state. Memory usage increases and caches or verification status can differ. Shared operational data and caches would need a suitable external store.”</p>
+<p><strong>Cross-question — Can one worker update a Python dictionary for all others?</strong> “No. Ordinary process memory is not shared that way.”</p>
+<h3 class="question" id="heading_209">Q146. What database would you add?</h3>
+<p><strong>Say:</strong> “I would choose based on access patterns. A relational database with geospatial support could fit districts, inventory, dispatch records and audit trails well. MongoDB can also support document and geospatial workloads. The current project does not use either, so this is a design proposal.”</p>
+<p><strong>Cross-question — What tables or collections?</strong> “Districts, weather snapshots, predictions, inventory sources, allocation plans, alerts, acknowledgements and users or identity links.”</p>
+<h3 class="question" id="heading_210">Q147. How would you prevent double allocation?</h3>
+<p><strong>Say:</strong> “I would persist inventory and reservations and use transactions or conditional updates so concurrent requests cannot commit the same stock twice. Allocation proposals should be separate from approved reservations and physical dispatch. I would also add idempotency for repeated commit requests.”</p>
+<p><strong>Cross-question — Does the current greedy function do that?</strong> “No. It computes a plan within one request without durable reservations.”</p>
+<h3 class="question" id="heading_211">Q148. What would you cache?</h3>
+<p><strong>Say:</strong> “Static boundaries, cleaned reference data and provider responses for a defined freshness interval are candidates. The cache key should include location, observation or forecast time, parameters and relevant version. Prediction caches also need model and feature versions.”</p>
+<p><strong>Cross-question — What is TTL?</strong> “A time-to-live limits how long a cached item is considered valid; it should reflect the data's freshness requirement.”</p>
+<h3 class="question" id="heading_212">Q149. What would a reliable alert pipeline look like?</h3>
+<p><strong>Say:</strong> “A scheduled ingestion process would store timestamped inputs, evaluate consistent rules, persist alert transitions and enqueue notifications. Workers would deliver with retries and idempotency, while acknowledgements and escalation are audited. The UI would show the latest stored state rather than regenerate alerts independently.”</p>
+<p><strong>Cross-question — Why a queue?</strong> “It separates delivery work from interactive requests and supports controlled retries and status tracking.”</p>
+<h3 class="question" id="heading_213">Q150. How would you monitor production?</h3>
+<p><strong>Say:</strong> “I would monitor request rate, error rate and latency, plus provider failures, snapshot age, model version and data-quality checks. Domain metrics include alert duplication, unmet demand and allocation conservation. I would create alerts for stale inputs or inconsistent outputs, not just a process crash.”</p>
+<p><strong>Cross-question — Does a dashboard being reachable mean its data is healthy?</strong> “No. Availability and data validity need separate signals.”</p>
+<h3 id="heading_214">Pressure questions and professional judgement: Q151–Q160</h3>
+<h3 class="question" id="heading_215">Q151. Is this actually predicting floods?</h3>
+<p><strong>Say:</strong> “The repository implements severity regression from district attributes and constructed weather inputs, plus a planning dashboard. It does not yet demonstrate validated future flood-event forecasting. I would describe the prototype accurately and explain what timestamped data and evaluation are needed for that stronger claim.”</p>
+<p><strong>Cross-question — Why did the README say real-time forecasting?</strong> “The title is broader than the verified behaviour. I would align the documentation with the implemented paths.”</p>
+<h3 class="question" id="heading_216">Q152. Why should an interviewer trust you after a resume discrepancy?</h3>
+<p><strong>Say:</strong> “I would correct the count directly, show the code evidence and explain the actual work. The implementation is worth discussing without inflated numbers. I want the interviewer to see that I can audit my own system and communicate a limitation precisely.”</p>
+<p><strong>Cross-question — Are the other numbers checked?</strong> “Yes: the data and feature counts can be reproduced, while personal ownership and measured outcomes need their own evidence.”</p>
+<h3 class="question" id="heading_217">Q153. What is the biggest technical weakness?</h3>
+<p><strong>Say:</strong> “Consistency is the largest weakness: different paths use different scoring methods, inputs and thresholds, while some text implies a single ML source. I would centralise feature and scoring contracts and attach provenance before building operational confidence.”</p>
+<p><strong>Cross-question — Why is that more important than a UI issue?</strong> “A consistent-looking screen can still convey contradictory or misleading decisions if the underlying meanings differ.”</p>
+<h3 class="question" id="heading_218">Q154. Can you guarantee an optimal emergency plan?</h3>
+<p><strong>Say:</strong> “No. The greedy method uses modelled demand, supply and transport assumptions and has no global optimality guarantee. Even a mathematically optimal plan would only be optimal under its specified objective and valid inputs. Human planners would still need to review feasibility.”</p>
+<p><strong>Cross-question — What would you optimise?</strong> “Potential objectives include weighted unmet demand, travel cost or time, subject to explicit supply, capacity and minimum-coverage constraints.”</p>
+<h3 class="question" id="heading_219">Q155. Can the system decide who gets rescued first?</h3>
+<p><strong>Say:</strong> “It provides estimated priorities for review; it should not be presented as an autonomous authority for rescue decisions. The weights and data can encode biases, and actual urgency includes information outside this dataset. I would support human review, explanation and override with an audit trail.”</p>
+<p><strong>Cross-question — Could population weighting hurt small districts?</strong> “Yes. I would analyse that tradeoff and consider minimum-service constraints or different vulnerability measures.”</p>
+<h3 class="question" id="heading_220">Q156. Why not use deep learning or an LLM?</h3>
+<p><strong>Say:</strong> “The current task uses a small structured dataset. A more complex model is not justified just by popularity. I would improve data quality, baselines and evaluation first. An LLM could assist with language interfaces, but it would not solve missing hydrological observations or validation.”</p>
+<p><strong>Cross-question — Would adding AI explanations make it reliable?</strong> “No. Explanations must reflect the actual calculation and verified input sources.”</p>
+<h3 class="question" id="heading_221">Q157. What did you learn?</h3>
+<p><strong>Say:</strong> “I learned that connecting a UI to an API is only one part of the system. Names, units, timestamps and risk definitions must agree across data, model and display. I also learned to separate a useful prototype from a validated operational claim and to identify the evidence needed for the next stage.”</p>
+<p><strong>Cross-question — Give a concrete example.</strong> “Hourly rainfall cannot be interpreted against a daily normal without a deliberate time-window conversion.”</p>
+<h3 class="question" id="heading_222">Q158. If you had one more week, what would you do?</h3>
+<p><strong>Say:</strong> “I would choose a focused quality milestone: one shared scoring and weather snapshot contract across dashboard, detail and export. I would unify risk definitions, fix export mappings and add checks for those behaviours. I would document the remaining model-data limitations instead of rushing to add more screens.”</p>
+<p><strong>Cross-question — What would be the acceptance criterion?</strong> “The same district, snapshot and scoring mode produces consistent labelled results across all those views.”</p>
+<h3 class="question" id="heading_223">Q159. Can you implement or explain a piece on the whiteboard?</h3>
+<p><strong>Say:</strong> “Yes. I can derive the weighted priority calculation, explain greedy allocation and write the gap/reserve update with invariants. I can also trace state selection through the store and dashboard handler, or explain the model's feature order and inference path.”</p>
+<p><strong>Cross-question — What if you forget exact syntax?</strong> “I would explain the algorithm and constraints clearly, then verify library-specific syntax rather than guess.”</p>
+<h3 class="question" id="heading_224">Q160. What should the interviewer remember about your project?</h3>
+<p><strong>Say:</strong> “I built or contributed to [actual ownership] in a coherent full-stack planning prototype, and I can trace its data and decisions through code. I understand the stack, distinguish model inference from heuristics and know what must change before operational use. The strongest part of my explanation is concrete implementation and honest engineering judgement.”</p>
+<p><strong>Cross-question — What can you demonstrate now?</strong> “The state-selection workflow, the separate prediction API, map interaction, resource estimates and CSV download, with their current limitations clearly identified.”</p>
+<h2 class="chapter" id="heading_225">11. Twelve realistic cross-question conversations</h2>
+<p>Read these as short mock interviews. After each answer, pause and explain the reason in your own words.</p>
+<h3 id="heading_226">Chain 1. “Explain your project” → “What did YOU do?”</h3>
+<p><strong>Interviewer:</strong> “Explain your project.”</p>
+<p><strong>You:</strong> “It is a React and FastAPI flood-risk planning dashboard with district maps, alerts, resource estimates and routing. There is also a separate XGBoost severity-prediction API.”</p>
+<p><strong>Interviewer:</strong> “That is the product. What did you personally do?”</p>
+<p><strong>You:</strong> “I owned [actual modules]. For example, I implemented [specific function] that transforms [input] into [output]. I checked it with [actual validation].”</p>
+<p><strong>Interviewer:</strong> “Show one end-to-end flow.”</p>
+<p><strong>You:</strong> “State selection calls the Zustand action, which requests the dashboard route. The backend filters the dataframe and builds planning results. The response updates the store and renders panels; GeoJSON arrives separately for the map.”</p>
+<p><strong>Interviewer:</strong> “Did you build the model too?”</p>
+<p><strong>You:</strong> “[Yes, my work included these exact model steps / No, that module was built by a teammate and my role was integrating its contract].”</p>
+<h3 id="heading_227">Chain 2. “816 districts?” → “37 states?” → “17 APIs?”</h3>
+<p><strong>Interviewer:</strong> “You have 816 districts?”</p>
+<p><strong>You:</strong> “816 is the raw row count. Runtime deduplication leaves 732 district/state entries.”</p>
+<p><strong>Interviewer:</strong> “And 37 states?”</p>
+<p><strong>You:</strong> “37 source labels, including union territories and legacy labels. I would change the wording to source state/UT labels.”</p>
+<p><strong>Interviewer:</strong> “Show all 17 endpoints.”</p>
+<p><strong>You:</strong> “The current code has 16 domain API operations plus service information and health. I would correct the resume count and can show the complete mounted-path inventory.”</p>
+<p><strong>Interviewer:</strong> “Why should I accept the rest?”</p>
+<p><strong>You:</strong> “Each implementation claim should be backed by code or a reproducible check. I can demonstrate the feature list and data pipeline; I will not invent a justification for an incorrect count.”</p>
+<h3 id="heading_228">Chain 3. “Why XGBoost?” → “What is boosting?” → “Is it best?”</h3>
+<p><strong>Interviewer:</strong> “Why XGBoost?”</p>
+<p><strong>You:</strong> “It is a reasonable candidate for structured numerical features and nonlinear interactions.”</p>
+<p><strong>Interviewer:</strong> “Explain boosting.”</p>
+<p><strong>You:</strong> “The model adds trees in stages so each stage improves the current prediction under an objective.”</p>
+<p><strong>Interviewer:</strong> “How do you know it beats linear regression?”</p>
+<p><strong>You:</strong> “I do not have a verified baseline comparison in this repository. I would compare them on the same leakage-safe split and report the metrics.”</p>
+<p><strong>Interviewer:</strong> “Then why did you choose it?”</p>
+<p><strong>You:</strong> “As a prototype modelling choice based on the data type. That is different from a proven superiority claim.”</p>
+<h3 id="heading_229">Chain 4. “What is your accuracy?” → “R²?” → “Leakage?”</h3>
+<p><strong>Interviewer:</strong> “What accuracy did you get?”</p>
+<p><strong>You:</strong> “This is severity regression. The script calculates R², but I do not have a verified saved result to quote.”</p>
+<p><strong>Interviewer:</strong> “What would you report?”</p>
+<p><strong>You:</strong> “MAE, RMSE and R², plus threshold detection metrics for high-risk decisions.”</p>
+<p><strong>Interviewer:</strong> “Is the test independent?”</p>
+<p><strong>You:</strong> “The current random split can separate duplicate rows into train and test, and imputation occurs before splitting. I would fix those and use independent events or times.”</p>
+<p><strong>Interviewer:</strong> “Would a high R² then prove forecasting?”</p>
+<p><strong>You:</strong> “Only if the target, inputs and held-out cases represent the future forecasting task. A reconstructed historical index is not the same task.”</p>
+<h3 id="heading_230">Chain 5. “Is the dashboard ML-powered?” → “Which function?”</h3>
+<p><strong>Interviewer:</strong> “Does every map update run XGBoost?”</p>
+<p><strong>You:</strong> “No. The dashboard handler uses historical severity adjusted by simulated rainfall. The map colours use the district historical severity field.”</p>
+<p><strong>Interviewer:</strong> “Where does XGBoost run?”</p>
+<p><strong>You:</strong> “<code>POST /api/predict</code> calls the predictor, builds the 12-feature dataframe and runs the saved pipeline.”</p>
+<p><strong>Interviewer:</strong> “Why does detail text mention XGBoost?”</p>
+<p><strong>You:</strong> “That text does not reflect the current heuristic detail path and should be corrected.”</p>
+<p><strong>Interviewer:</strong> “How would you fix the architecture?”</p>
+<p><strong>You:</strong> “Share a scoring service and input snapshot and return an explicit scoring-source field, so the UI describes the computation actually used.”</p>
+<h3 id="heading_231">Chain 6. “Is 0.9 probability a 90% chance?”</h3>
+<p><strong>Interviewer:</strong> “A flood_probability of 0.9 means a 90% chance?”</p>
+<p><strong>You:</strong> “Not with the present formula. It is a sigmoid of severity, not an event-probability model calibrated against outcomes.”</p>
+<p><strong>Interviewer:</strong> “But it is between zero and one.”</p>
+<p><strong>You:</strong> “That range is necessary for a probability value but does not establish calibration.”</p>
+<p><strong>Interviewer:</strong> “What about the confidence score?”</p>
+<p><strong>You:</strong> “It also follows a hand-defined formula tied to severity. I would not present it as uncertainty.”</p>
+<p><strong>Interviewer:</strong> “What would you display?”</p>
+<p><strong>You:</strong> “A clearly labelled severity or risk indicator until there is appropriate event data and calibration evidence.”</p>
+<h3 id="heading_232">Chain 7. “Why Zustand?” → “Race conditions?”</h3>
+<p><strong>Interviewer:</strong> “Why Zustand?”</p>
+<p><strong>You:</strong> “Several pages share the state selection and district results, so a small store avoids prop drilling.”</p>
+<p><strong>Interviewer:</strong> “What if Bihar responds after I selected Assam?”</p>
+<p><strong>You:</strong> “The current action can commit the stale response. I would use cancellation or a latest-request check for both dashboard and boundaries.”</p>
+<p><strong>Interviewer:</strong> “Would memoisation fix that?”</p>
+<p><strong>You:</strong> “No. It is an asynchronous ordering issue, not a repeated-calculation issue.”</p>
+<p><strong>Interviewer:</strong> “What would you test?”</p>
+<p><strong>You:</strong> “Delay the first state's response, select a second state and verify that only the second result can populate the visible selection.”</p>
+<h3 id="heading_233">Chain 8. “Optimal allocation?” → “PuLP?” → “Conservation?”</h3>
+<p><strong>Interviewer:</strong> “How is the allocation optimal?”</p>
+<p><strong>You:</strong> “It is a greedy plan, not a proven optimum. Districts are sorted by severity and receive reserve units up to their estimated gaps.”</p>
+<p><strong>Interviewer:</strong> “You list PuLP.”</p>
+<p><strong>You:</strong> “It is an unused dependency in the active path. No LP variables or solver are invoked.”</p>
+<p><strong>Interviewer:</strong> “What about scarce helicopters?”</p>
+<p><strong>You:</strong> “I would model helicopter-specific capacity and availability instead of aggregating unrelated units, and verify that allocations cannot exceed deployable stock.”</p>
+<p><strong>Interviewer:</strong> “Is your pool real stock?”</p>
+<p><strong>You:</strong> “No. It is a population-based estimate and may double-count capacity, so it needs replacement with verified inventory.”</p>
+<h3 id="heading_234">Chain 9. “Live data?” → “Fallback?” → “Freshness?”</h3>
+<p><strong>Interviewer:</strong> “Is all weather live?”</p>
+<p><strong>You:</strong> “No. Weather endpoints are live-capable, but the dashboard directly simulates. Bulk weather also mixes live attempts with simulated districts.”</p>
+<p><strong>Interviewer:</strong> “What if the key is active?”</p>
+<p><strong>You:</strong> “That says the provider key was accepted; it does not prove each returned value came from that provider.”</p>
+<p><strong>Interviewer:</strong> “What should the contract include?”</p>
+<p><strong>You:</strong> “Per-result source, observation time, forecast issue time and horizon, retrieval time, and whether the value is simulated or stale.”</p>
+<p><strong>Interviewer:</strong> “Why not always generate fallback?”</p>
+<p><strong>You:</strong> “That is useful in a labelled demo, but an operational system may need to say data unavailable rather than provide a plausible invented observation.”</p>
+<h3 id="heading_235">Chain 10. “Routing?” → “Truck?” → “Flood safety?”</h3>
+<p><strong>Interviewer:</strong> “How do you find the route?”</p>
+<p><strong>You:</strong> “The backend tries OpenRouteService directions, then falls back to adjusted Haversine distance and an interpolated line.”</p>
+<p><strong>Interviewer:</strong> “Does truck selection use a truck profile?”</p>
+<p><strong>You:</strong> “Not in the current implementation; the provider profile is driving-car.”</p>
+<p><strong>Interviewer:</strong> “Does it avoid flooded roads?”</p>
+<p><strong>You:</strong> “No verified closure or flood-depth information is supplied, so I cannot claim that.”</p>
+<p><strong>Interviewer:</strong> “What is the honest demo?”</p>
+<p><strong>You:</strong> “A route estimate with a clear source and limitations, reviewed against current operational road information.”</p>
+<h3 id="heading_236">Chain 11. “JWT, OAuth, OTP?” → “What is implemented?”</h3>
+<p><strong>Interviewer:</strong> “Where is JWT authentication?”</p>
+<p><strong>You:</strong> “It is not part of this flood-dashboard implementation.”</p>
+<p><strong>Interviewer:</strong> “Then explain JWT.”</p>
+<p><strong>You:</strong> “It is a token format for claims. A signed token can prove its issuer and integrity after proper verification; ordinary signed payloads are readable.”</p>
+<p><strong>Interviewer:</strong> “OAuth is the same?”</p>
+<p><strong>You:</strong> “No. OAuth is an authorisation framework; OpenID Connect adds an authentication layer. JWT is a format they may use.”</p>
+<p><strong>Interviewer:</strong> “And OTP?”</p>
+<p><strong>You:</strong> “A one-time verification code. It needs secure generation, short validity, rate limits and single-use enforcement. I would describe that as proposed design here.”</p>
+<h3 id="heading_237">Chain 12. “Could you deploy this tomorrow?” → “What must change?”</h3>
+<p><strong>Interviewer:</strong> “Could this be used by an actual relief team tomorrow?”</p>
+<p><strong>You:</strong> “I can demonstrate the prototype, but I would not present it as operationally validated.”</p>
+<p><strong>Interviewer:</strong> “What specifically blocks that?”</p>
+<p><strong>You:</strong> “Reliable timestamped inputs, consistent scoring, validated model performance, real inventory, verified routing constraints, access control and durable audited actions.”</p>
+<p><strong>Interviewer:</strong> “Is the Docker deployment ready?”</p>
+<p><strong>You:</strong> “The YAML files exist, but their Dockerfile is missing in the inspected source and static hosting is not implemented in the app shown.”</p>
+<p><strong>Interviewer:</strong> “What would your first release promise?”</p>
+<p><strong>You:</strong> “A clearly labelled planning demonstration with reproducible inputs and consistent reports, with operational claims limited to validated capabilities.”</p>
+<h2 class="chapter" id="heading_238">12. Current limitations: what to acknowledge and how to answer</h2>
+<p>This is a preparation audit, not a claim that the following issues were fixed while writing the guide. The application source was not modified for this task.</p>
+<table><thead><tr><th>Finding</th><th>Concrete evidence / effect</th><th>Professional interview answer</th></tr></thead><tbody>
+<tr><td>Raw versus unique count</td><td>816 CSV rows; runtime 732 unique pairs</td><td>“I distinguish source rows from cleaned district entries.”</td></tr>
+<tr><td>Source geographic vintage</td><td>37 labels include territories and legacy names</td><td>“Coverage needs administrative-vintage validation.”</td></tr>
+<tr><td>Endpoint mismatch</td><td>16 domain operations rather than resume's 17</td><td>“I would correct the count and show the actual inventory.”</td></tr>
+<tr><td>Training uses raw duplicates</td><td>Training bypasses runtime deduplication</td><td>“I would deduplicate or group before evaluating.”</td></tr>
+<tr><td>Medians before split</td><td>Test distribution can influence preparation</td><td>“I would fit imputation only on training data.”</td></tr>
+<tr><td>Synthetic weather training</td><td>Weather proxies derived from historical fields</td><td>“This is not proof of temporal forecast skill.”</td></tr>
+<tr><td>Different feature semantics</td><td>Consecutive-day formulas differ at serving</td><td>“I would use one feature-building contract.”</td></tr>
+<tr><td>Hour/day ambiguity</td><td>Hourly field names and daily normal references</td><td>“I would make units and accumulation windows explicit.”</td></tr>
+<tr><td>Unseeded training noise</td><td>NumPy noise seed not fixed</td><td>“The current pipeline is not fully reproducible.”</td></tr>
+<tr><td>Target provenance unknown</td><td>Severity and DFSI source formulas not established here</td><td>“I would audit label construction and leakage.”</td></tr>
+<tr><td>Separate scoring paths</td><td>Dashboard/detail/export use heuristic adjustments</td><td>“The ML endpoint exists, but not all scores use it.”</td></tr>
+<tr><td>Model wording in detail</td><td>Explanations say XGBoost despite heuristic path</td><td>“I would make text describe the actual computation.”</td></tr>
+<tr><td>Heuristic uncertainty fields</td><td>Probability and confidence are score formulas</td><td>“I do not claim calibrated likelihood or certainty.”</td></tr>
+<tr><td>Inconsistent risk cutoffs</td><td>API 8/6/4/2; UI 7/5/3/1; alert high rule 6.5</td><td>“I would centralise or explicitly distinguish policies.”</td></tr>
+<tr><td>Random recomputation</td><td>Detail/report generate separate conditions</td><td>“I would use snapshot identifiers across views.”</td></tr>
+<tr><td>Estimated resources</td><td>Population-based supply and need</td><td>“I need verified inventory and operational capacity rules.”</td></tr>
+<tr><td>Potential double counting</td><td>Local capacity also underpins modelled state pool</td><td>“I would separate source reserves and committed stock.”</td></tr>
+<tr><td>Greedy rather than LP</td><td>No PuLP variables, objective or solver</td><td>“There is no global optimality guarantee.”</td></tr>
+<tr><td>Coverage label</td><td>Gap below 50% counts as met</td><td>“It measures a thresholded district metric, not full demand satisfaction.”</td></tr>
+<tr><td>CSV wrong fields</td><td>Team allocation and estimated cost use priority score</td><td>“I would fix mappings and verify export-domain consistency.”</td></tr>
+<tr><td>Route parameter ignored</td><td>Provider profile remains driving-car</td><td>“Vehicle-specific routing is not implemented.”</td></tr>
+<tr><td>Route safety absent</td><td>No closure or flood-depth restrictions</td><td>“Road directions are not verified safe rescue paths.”</td></tr>
+<tr><td>No durable acknowledgements</td><td>React Set only</td><td>“Acknowledgement does not survive as a server record.”</td></tr>
+<tr><td>No notifications or schedule</td><td>UI-only future report scheduling</td><td>“I do not claim automated delivery.”</td></tr>
+<tr><td>Static water references</td><td>Hard-coded entries; default coordinates offset from district</td><td>“They are reference/demo features, not verified live infrastructure.”</td></tr>
+<tr><td>Incomplete coordinate checks</td><td>Focus on longitude; manual fixes not independently verified</td><td>“I would validate both axes and district containment.”</td></tr>
+<tr><td>Client stale-response risk</td><td>No request cancellation/latest-selection guard</td><td>“I would prevent older responses replacing current data.”</td></tr>
+<tr><td>Weak domain bounds</td><td>Request floats not constrained to valid operational ranges</td><td>“I would enforce semantic limits at the API boundary.”</td></tr>
+<tr><td>No authentication/database</td><td>No login, token checks or persistent operational storage</td><td>“These are extension designs, not implemented features.”</td></tr>
+<tr><td>Deployment incomplete</td><td>YAML references missing Dockerfile; static serving absent</td><td>“I would verify a complete build before claiming deployment.”</td></tr>
+<tr><td>Basemap attribution hidden</td><td>Map disables attributionControl</td><td>“I would restore required visible attribution and review provider terms.”</td></tr>
+</tbody></table>
+<h3 id="heading_239">12.1 How to discuss a bug without sounding evasive</h3>
+<p><strong>Say:</strong> “That is a valid issue in the current prototype. Here is where it happens, why it matters and how I would fix it. I would verify the change by checking [specific behaviour]. I would not describe the fix as completed until the code and checks show it.”</p>
+<p>Avoid turning a proposed improvement into a false past-tense achievement. A strong interview answer can show accurate diagnosis, prioritisation and a concrete verification plan even when the feature remains incomplete.</p>
+<h2 class="chapter" id="heading_240">13. Node, Express, MongoDB, JWT, bcrypt, OAuth and OTP</h2>
+<p>These were specifically requested as preparation topics. Apart from Node/npm as frontend tooling, they are not part of the flood application's implemented backend. Use these explanations if asked about alternatives or future design. The separate donation guide concerns another project and must not be treated as evidence that this dashboard has those features.</p>
+<h3 id="heading_241">13.1 Node.js: runtime versus framework</h3>
+<p><strong>Say:</strong> “Node.js runs JavaScript outside the browser. In this project it runs frontend development and build tools such as Vite. The application's API server is Python/FastAPI. If I built a Node backend, I could use Express as its web framework.”</p>
+<p><strong>Simple explanation:</strong> JavaScript is the language; Node is an environment in which the language runs. A framework adds application structure and HTTP routing. The event loop coordinates asynchronous work; long CPU work can still block the main JavaScript thread. Worker threads and the underlying runtime's I/O mechanisms mean ‘Node is single threaded’ is an incomplete description.</p>
+<p><strong>Cross-question — What is npm?</strong> “It is a package manager and registry ecosystem. <code>package.json</code> declares packages and scripts; the lockfile records resolved dependency versions for more reproducible installation.”</p>
+<p><strong>Cross-question — Why not run XGBoost in Express?</strong> “I would need an explicit model-serving integration, such as a Python service or compatible model format/runtime. This project avoids that extra backend boundary by using FastAPI.” <a href="https://nodejs.org/learn/getting-started/introduction-to-nodejs">Node introduction</a>.</p>
+<h3 id="heading_242">13.2 Express: middleware and request flow</h3>
+<p><strong>Say:</strong> “Express is a web framework for Node. It matches HTTP requests to handlers and uses middleware to process requests along the way. A typical proposed flow is JSON parsing, authentication if required, validation, handler logic and central error handling. This dashboard uses FastAPI instead.”</p>
+<p><strong>Simple explanation:</strong> Middleware is a function in a request-processing chain. It can inspect or modify request/response objects, send a response or pass control onward. Order matters. A handler that sends a response should not accidentally continue and send another one. Express error-handling middleware has its own error argument and registration conventions.</p>
+<p><strong>Cross-question — Router versus controller?</strong> “A router maps method/path to behaviour. A controller is a code-organisation convention for the handler logic; it is not a separate runtime.”</p>
+<p><strong>Cross-question — What is <code>next</code>?</strong> “It passes control to the next matching middleware, or forwards an error under the framework's conventions.” <a href="https://expressjs.com/en/guide/using-middleware/">Express middleware guide</a>.</p>
+<h3 id="heading_243">13.3 MongoDB: documents, collections, queries and design</h3>
+<p><strong>Say:</strong> “MongoDB is a document database. A collection holds documents with fields and nested structures. It could store snapshots or alerts, but this project currently uses files and memory. Flexible document structure does not remove the need for validation, indexes and a deliberate data model.”</p>
+<p><strong>Simple explanation:</strong> A document resembles a structured object; a collection groups similar documents. Queries retrieve documents based on conditions. An index helps relevant queries avoid scanning every document, but uses storage and adds write work. A unique index can enforce identity rules. Mongoose is an optional Node ODM, not the database itself, and it is not used here.</p>
+<p><strong>Cross-question — Embed or reference?</strong> “I would embed bounded data normally read together, and reference independently changing or potentially unbounded entities. For example, avoid embedding an indefinitely growing weather history in one district document.”</p>
+<p><strong>Cross-question — Is MongoDB incapable of relationships or transactions?</strong> “No. I would compare its actual capabilities against the application's consistency and query needs rather than make that blanket claim.” <a href="https://www.mongodb.com/docs/manual/data-modeling/">MongoDB data modelling</a>.</p>
+<h3 id="heading_244">13.4 Authentication versus authorisation</h3>
+<p><strong>Say:</strong> “Authentication establishes who the caller is. Authorisation decides what that caller may do. A verified user may still lack permission to approve a dispatch. I would enforce both on the backend and audit sensitive actions.”</p>
+<p><strong>Proposed roles, not existing implementation:</strong> Viewer reads permitted planning data; operator acknowledges alerts or proposes plans; authorised administrator manages accounts or inventory rules. Actual permissions should be operation-specific and constrained by jurisdiction where relevant.</p>
+<p><strong>Cross-question — Is hiding an admin button enough?</strong> “No. The API must check permission on every protected operation.”</p>
+<p><strong>Cross-question — Can I trust a role in the request body?</strong> “No. I would derive identity from a verified session/token and resolve allowed actions through server-controlled policy.”</p>
+<h3 id="heading_245">13.5 JWT: format, signing, verification and lifecycle</h3>
+<p><strong>Say:</strong> “JWT is a format for transmitting claims. A common signed compact token has a header, payload and signature. The signature protects integrity when properly verified; an ordinary signed payload is readable and should not contain secrets. JWT itself does not perform login or choose my authorisation rules.”</p>
+<p><strong>Simple proposed flow:</strong> Authenticate through the chosen identity system; issue a limited-lived credential if appropriate; send it through the chosen secure transport; verify signature and permitted algorithm/key, expiry, issuer and audience as required; then check authorisation for the requested resource. Signing and verification are different from simply decoding the payload.</p>
+<p><strong>Cross-question — Where would you store a browser token?</strong> “I would evaluate a server session or appropriately secured cookie approach. HttpOnly limits JavaScript access to cookies, but cookie-based authentication still needs a CSRF strategy. JavaScript-readable storage has different XSS exposure.”</p>
+<p><strong>Cross-question — Does deleting a token in the browser revoke it?</strong> “No. The server needs a deliberate lifetime or revocation design. Refresh-token rotation and revocation are separate mechanisms if that architecture is chosen.” <a href="https://www.rfc-editor.org/rfc/rfc7519.html">JWT specification</a>.</p>
+<h3 id="heading_246">13.6 bcrypt: what it protects and what it does not</h3>
+<p><strong>Say:</strong> “bcrypt is a password-hashing function. It combines a salt and a configurable work factor so checking password guesses is deliberately expensive. At login I would verify the entered password with the library's compare function; I would not decrypt a stored password.”</p>
+<p><strong>Simple explanation:</strong> A salt makes equal passwords produce distinct hashes across accounts. The work factor controls cost. A hash is not encryption and should not be reversible. I would use an asynchronous library API in a Node service to avoid blocking request handling, while still managing capacity.</p>
+<p><strong>Cross-question — Should I choose bcrypt for a new system automatically?</strong> “I would check the current platform and password-storage guidance. Argon2id is generally the preferred modern choice where supported; bcrypt remains relevant for existing systems. I would check library limits rather than silently truncate long or multibyte passwords.”</p>
+<p><strong>Cross-question — What is bcrypt's length concern?</strong> “Common implementations have a 72-byte input limit. Bytes and user-perceived characters differ, so handling needs an explicit tested policy.” <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP password storage</a>.</p>
+<h3 id="heading_247">13.7 OAuth and OpenID Connect</h3>
+<p><strong>Say:</strong> “OAuth is a framework for delegated authorisation: a client obtains limited access to a protected resource. OpenID Connect builds an identity layer on top for sign-in. JWT is a token format, so it is a different concept from OAuth or OIDC. None of these flows is implemented in this dashboard.”</p>
+<p><strong>Simple proposed sign-in flow:</strong> The client redirects to an identity provider; the provider authenticates the user and returns an authorisation code; the client exchanges it using the appropriate secure flow; the application validates the identity result and establishes its session. Authorization Code with PKCE is the usual modern starting point for relevant client types; exact design depends on the application.</p>
+<p><strong>Cross-question — Why PKCE?</strong> “It binds code redemption to the client instance that initiated the flow, reducing intercepted-code abuse.”</p>
+<p><strong>Cross-question — Access token versus ID token?</strong> “An access token is for resource access. An ID token conveys an authentication result to its intended client. They are not interchangeable.”</p>
+<p><strong>Cross-question — What must be checked on redirect?</strong> “Registered redirect URIs and appropriate state/nonce and token validation under the chosen flow and library.” <a href="https://www.rfc-editor.org/rfc/rfc9700.html">OAuth security best practice</a>.</p>
+<h3 id="heading_248">13.8 OTP: one-time verification codes</h3>
+<p><strong>Say:</strong> “An OTP is a code intended to be valid for one verification event. For proposed email verification I would generate it securely, bind it to an account and purpose, set a short expiry, limit guesses and resends, and consume it atomically on success. Email verification is not the same as strong multifactor authentication.”</p>
+<p><strong>Simple explanation:</strong> Expiry reduces the time window, rate limits reduce guessing and single-use consumption prevents replay. A short numeric code has low entropy, so plain hashing alone does not stop an attacker who obtains the stored values from cheaply guessing every possibility; storage design and a server-held secret may matter. TOTP authenticator codes are generated from a shared secret and time, which is a different design from a server-generated email code.</p>
+<p><strong>Cross-question — Can I use Math.random?</strong> “I would use a cryptographically secure random generator for a security code.”</p>
+<p><strong>Cross-question — What happens on resend?</strong> “I would define whether the prior code is invalidated, apply cooldowns and attempt limits, and avoid revealing whether an account exists.” <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP authentication guidance</a>.</p>
+<h3 id="heading_249">13.9 A proposed secure authentication architecture</h3>
+<pre><code>Browser -&gt; established identity/session flow -&gt; Backend
+Backend verifies identity -&gt; checks operation permission -&gt; validates input
+         -&gt; commits authorised action in durable storage -&gt; records audit event</code></pre>
+<p><strong>Say:</strong> “I would add authentication as a complete lifecycle rather than just install JWT or bcrypt. That includes account recovery, revocation, rate limits, authorisation and audited sensitive actions. I would choose established libraries and provider flows instead of inventing cryptography.”</p>
+<h2 class="chapter" id="heading_250">14. Whiteboard, code-reading and scenario exercises</h2>
+<h3 id="heading_251">Exercise 1. Draw the architecture in 60 seconds</h3>
+<p>Draw browser → FastAPI → data/domain modules. Add React/Zustand/Leaflet inside browser; CSV/GeoJSON/joblib below backend; weather and routing providers to the side. Draw <strong>two labelled scoring branches</strong>: dashboard heuristic and prediction endpoint XGBoost. Mark absence of database/authentication rather than drawing features that are not implemented.</p>
+<p><strong>Say while drawing:</strong> “This branch is the interactive planning workflow. This separate branch runs the fitted model. The provider integration is a service dependency, and each result needs its own provenance.”</p>
+<h3 id="heading_252">Exercise 2. Calculate a priority score</h3>
+<p>Given normalised severity 0.8, population 0.5, gap 0.7, rain 0.25 and frequency 0.5, calculate:</p>
+<pre><code>0.35*0.8 + 0.25*0.5 + 0.20*0.7 + 0.12*0.25 + 0.08*0.5
+= 0.28 + 0.125 + 0.14 + 0.03 + 0.04
+= 0.615 -&gt; 61.5 out of 100</code></pre>
+<p><strong>Follow-up:</strong> If population normalisation uses the state maximum, can the same raw population get a different normalised value in another state? <strong>Answer:</strong> Yes, because the denominator changes. Cross-state comparability needs a consistent reference.</p>
+<h3 id="heading_253">Exercise 3. Explain greedy allocation with actual numbers</h3>
+<p>Illustrative resource: boats. District A requires 10 and has 2; B requires 8 and has 3. State deployable reserve is 9. Assume A is processed first.</p>
+<pre><code>A gap = 10 - 2 = 8; allocate min(8,9) = 8; reserve becomes 1
+B gap = 8 - 3 = 5; allocate min(5,1) = 1; reserve becomes 0
+B remaining shortfall = 4</code></pre>
+<p><strong>Say:</strong> “The result honours the reserve cap, but the order favours A. A fairness constraint or different objective could produce a different plan.”</p>
+<h3 id="heading_254">Exercise 4. Write a clean allocation core</h3>
+<p>This is illustrative Python pseudocode, not a patch to the application.</p>
+<pre><code>def allocate_one(required, local_available, reserve):
+    gap = max(0, required - local_available)
+    dispatched = min(gap, max(0, reserve))
+    remaining_reserve = reserve - dispatched
+    unmet = gap - dispatched
+    return dispatched, remaining_reserve, unmet</code></pre>
+<p><strong>Follow-up:</strong> What should you validate first? <strong>Answer:</strong> Counts are finite nonnegative integers, reserve means genuinely transferable supply, and concurrent committed allocations need durable conservation rather than only local variables.</p>
+<h3 id="heading_255">Exercise 5. Prevent stale React responses</h3>
+<p><strong>Explain, not memorise:</strong> Assign a request sequence number or selection token before starting a request. On completion, commit the result only if the token still matches the active request. Alternatively cancel older work using an AbortController supported by the client. Guard both dashboard and geometry calls and handle cancellation separately from user-visible errors.</p>
+<p><strong>Follow-up:</strong> Why does merely checking that the component is mounted fail? <strong>Answer:</strong> The component can remain mounted while its selected state changes, so a mounted flag alone cannot identify which response is current.</p>
+<h3 id="heading_256">Exercise 6. Fix the ML preparation design on a whiteboard</h3>
+<pre><code>Versioned raw data -&gt; validated target and units -&gt; group/deduplicate
+-&gt; split independent events/time groups
+-&gt; fit imputation and any transformations on train only
+-&gt; train candidates -&gt; evaluate untouched relevant test cases
+-&gt; save pipeline + feature schema + versions + evaluation report</code></pre>
+<p><strong>Follow-up:</strong> Where does synthetic augmentation belong? <strong>Answer:</strong> If justified, create it within the training side only and keep related records grouped. It must not make the evaluation set look more independent than it is.</p>
+<h3 id="heading_257">Exercise 7. Define a trustworthy result contract</h3>
+<p>Proposed example, not an existing response schema:</p>
+<pre><code>{
+  "district_id": "stable-source-code",
+  "snapshot_id": "versioned-input-snapshot",
+  "scoring_method": "heuristic-or-xgboost",
+  "model_version": null,
+  "weather_source": "simulated",
+  "weather_observed_at": null,
+  "generated_at": "UTC timestamp",
+  "severity_score": 6.5,
+  "risk_policy_version": "policy-v1"
+}</code></pre>
+<p><strong>Say:</strong> “These fields make results traceable and tell the UI what it can honestly claim. The same snapshot and policy can be reused in detail and export.”</p>
+<h3 id="heading_258">Exercise 8. Design persistent allocation approval</h3>
+<p><strong>Proposed flow:</strong> Calculate proposal → reviewer inspects snapshot/version → authorised approval validates current stock → transaction reserves stock → queue dispatch instruction → record acknowledgement and audit trail.</p>
+<p><strong>Cross-question:</strong> What if the user clicks Approve twice? <strong>Answer:</strong> Use an idempotency key and a unique operation record so retrying the same intent cannot reserve inventory twice.</p>
+<h3 id="heading_259">Exercise 9. Review a CSV row</h3>
+<p>Open the report source and answer: Which column holds historical severity? Which holds adjusted severity? Do team allocation and cost come from the allocator? Does a probability field mean calibrated probability? Could the displayed preview have a different snapshot?</p>
+<p><strong>Expected answer:</strong> Distinguish historical and adjusted values; point out the two wrong mappings; explain heuristic probability; explain independent recomputation. Do not treat <code>test_report.csv</code> as model evaluation evidence.</p>
+<h3 id="heading_260">Exercise 10. Five boundary cases to discuss</h3>
+<ol><li>Severity just below and at a threshold: verify one documented classification policy.</li><li>District name shared by two states: require state-aware identity everywhere.</li><li>Provider succeeds but data is old: source success does not establish freshness.</li><li>Empty or zero-population data: avoid division by zero and do not imply valid planning.</li><li>Multiple simultaneous dispatch approvals: use persisted stock/version checks and atomic updates.</li></ol>
+<h2 class="chapter" id="heading_261">15. Demonstration plan and preparation schedule</h2>
+<h3 id="heading_262">15.1 A five-minute demonstration</h3>
+<table><thead><tr><th>Time</th><th>Action</th><th>What to say</th></tr></thead><tbody>
+<tr><td>0:00–0:30</td><td>Introduce problem and scope</td><td>“This is a planning prototype with explicitly separate heuristic and ML paths.”</td></tr>
+<tr><td>0:30–1:15</td><td>Select a state and inspect district map</td><td>“The backend cleans the source data and serves an aggregate dashboard payload.”</td></tr>
+<tr><td>1:15–2:00</td><td>Open an alert</td><td>“Rules identify advisory conditions; detail includes estimated needs and reference data.”</td></tr>
+<tr><td>2:00–2:45</td><td>Show resources</td><td>“Greedy allocation uses modelled demand and supply and has no global optimality guarantee.”</td></tr>
+<tr><td>2:45–3:30</td><td>Request a route</td><td>“This source label identifies road-provider output or the approximate fallback.”</td></tr>
+<tr><td>3:30–4:15</td><td>Show <code>/docs</code> and prediction request</td><td>“This separate endpoint invokes the 12-feature XGBoost pipeline.”</td></tr>
+<tr><td>4:15–5:00</td><td>Show export and next steps</td><td>“CSV exists; current field-mapping issues need correction. My next milestone is consistent snapshot-based results.”</td></tr>
+</tbody></table>
+<p>Do not expose <code>.env</code> values during screen sharing. Check the demo beforehand with your intended keys/network, but be ready to explain simulated paths truthfully. Do not promise a specific prediction value when simulation is random.</p>
+<h3 id="heading_263">15.2 If the interview is tomorrow</h3>
+<ol><li><strong>45 minutes:</strong> Memorise verified facts and rehearse the 30-second and 90-second introductions. Fill personal ownership details.</li><li><strong>45 minutes:</strong> Trace the state-selection path and separate prediction path in code. Draw the architecture without looking.</li><li><strong>60 minutes:</strong> Learn the 12 features, regression versus classification, heuristic probability and validation limitations.</li><li><strong>45 minutes:</strong> Practise priority arithmetic, greedy allocation, routing fallbacks and alert rules.</li><li><strong>45 minutes:</strong> Review React state/hooks and FastAPI request handling. Explain CORS versus authentication.</li><li><strong>45 minutes:</strong> Rehearse cross-question chains 2, 4, 5, 6 and 8, then run a short demo.</li></ol>
+<h3 id="heading_264">15.3 A seven-day deeper plan</h3>
+<table><thead><tr><th>Day</th><th>Focus</th><th>Output you should produce yourself</th></tr></thead><tbody>
+<tr><td>1</td><td>Project story and personal ownership</td><td>A recorded 90-second explanation and accurate contribution card</td></tr>
+<tr><td>2</td><td>Architecture and React</td><td>A hand-drawn diagram and click-to-response walkthrough</td></tr>
+<tr><td>3</td><td>Backend and data</td><td>Endpoint explanations and a cleaning walkthrough</td></tr>
+<tr><td>4</td><td>ML and evaluation</td><td>Feature list, training/inference explanation, leakage-safe evaluation design</td></tr>
+<tr><td>5</td><td>Decisions and geography</td><td>Priority worked example, allocation example, route/map limitations</td></tr>
+<tr><td>6</td><td>Security and system design</td><td>Proposed auth/data architecture clearly labelled as future work</td></tr>
+<tr><td>7</td><td>Mock interview</td><td>Thirty random questions, five cross-chains and a five-minute demonstration</td></tr>
+</tbody></table>
+<h3 id="heading_265">15.4 How to score your own answer</h3>
+<p>Give yourself one point each for: correct main point; concrete file/function example; rationale; limitation/tradeoff; concise spoken delivery. A five-point answer usually starts direct, then gives evidence, rather than reciting every technology.</p>
+<p>If you only know a definition, ask yourself: Where is it used? What input does it take? What does it return? What could fail? How would I verify that? If you can answer those five questions, you are ready for many follow-ups even when the exact question is unfamiliar.</p>
+<h3 id="heading_266">15.5 Last-minute memory card</h3>
+<pre><code>PROJECT: flood-risk and relief-planning prototype
+STACK: React 19 / Vite / Zustand / Leaflet / Recharts / Tailwind
+BACKEND: FastAPI / Uvicorn / Python / pandas / NumPy
+ML: 12 inputs -&gt; StandardScaler -&gt; XGBRegressor -&gt; Severity_Score
+DATA: 816 raw rows -&gt; 732 unique district/state pairs; 37 source labels
+API: 16 domain operations + root + health
+ML SPLIT: raw 80/20; 652/164; seed 42; duplicate/leakage concerns
+MODEL: 200 trees, depth 6, rate .05, row/features .8/.8
+DASHBOARD: heuristic severity + simulated weather, not XGBoost
+PRIORITY: 35 severity + 25 population + 20 gap + 12 rain + 8 frequency
+ALLOCATION: greedy by severity; estimated inventory; no active PuLP
+ROUTING: ORS driving-car or Haversine approximation; no flood closures
+NOT IMPLEMENTED: DB, login, JWT, bcrypt, OAuth, OTP, real dispatch
+DO NOT QUOTE: invented accuracy, calibrated probability, production impact</code></pre>
+<h2 class="chapter" id="heading_267">16. References, verification scope and rebuilding the document</h2>
+<h3 id="heading_268">16.1 What was verified for this guide</h3>
+<p>The guide was prepared by reading the frontend dependency declarations and source, all backend router registrations, startup/configuration, model and decision modules, weather/routing/alert services, data files and deployment configuration. The raw CSV counts and runtime-cleaned counts were checked with pandas and the actual loader. Importing the FastAPI application and inspecting its registered routes established the 16 domain API operations; this inspection did not run external-provider startup verification.</p>
+<p>A saved joblib artefact exists. Its presence proves an artefact is available, not which dataset/version trained it or its accuracy. The model was not retrained to manufacture an interview score. Provider availability, actual cloud deployment, personal authorship, dataset licence and original target definitions are outside what this source inspection establishes.</p>
+<p><code>project_evidence.json</code> and <code>verify_project.py</code> beside this guide record reproducible project counts and checks. The verification script does not read secret <code>.env</code> values, run provider requests or retrain the model.</p>
+<h3 id="heading_269">16.2 Primary references for further study</h3>
+<p>Use project files for implementation claims. The linked documentation supports general concepts and may describe newer versions than this repository uses.</p>
+<ul><li>React component and state fundamentals: <a href="https://react.dev/learn">React quick start</a>.</li><li>Python API framework roles: <a href="https://fastapi.tiangolo.com/features/">FastAPI features</a>.</li><li>Boosted-tree concepts: <a href="https://xgboost.readthedocs.io/en/stable/tutorials/model.html">XGBoost model introduction</a>.</li><li>Leakage and preprocessing: <a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn common pitfalls</a>.</li><li>GeoJSON layer handling: <a href="https://leafletjs.com/examples/geojson/">Leaflet GeoJSON guide</a>.</li><li>Runtime concepts: <a href="https://nodejs.org/learn/getting-started/introduction-to-nodejs">Node.js introduction</a>.</li><li>Middleware: <a href="https://expressjs.com/en/guide/using-middleware/">Express guide</a>.</li><li>Document data modelling: <a href="https://www.mongodb.com/docs/manual/data-modeling/">MongoDB documentation</a>.</li><li>Token claims format: <a href="https://www.rfc-editor.org/rfc/rfc7519.html">JWT RFC 7519</a>.</li><li>Password handling: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP password storage</a>.</li><li>Authentication controls: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP authentication</a>.</li><li>Delegated-authorisation security: <a href="https://www.rfc-editor.org/rfc/rfc9700.html">OAuth RFC 9700</a>.</li></ul>
+<h3 id="heading_270">16.3 Files and rebuild commands</h3>
+<ul><li><code>DRMS_Project_Interview_Guide.docx</code>: editable Word document with navigation and diagrams.</li><li><code>DRMS_Project_Interview_Guide.pdf</code>: printable copy of the complete guide.</li><li><code>DRMS_Project_Interview_Guide.html</code>: searchable browser copy with section navigation.</li><li><code>DRMS_Project_Interview_Guide.md</code>: editable source for the guide.</li><li><code>DRMS_Architecture.png</code> and <code>DRMS_Request_Flow.png</code>: standalone diagrams.</li></ul>
+<p>From the repository root:</p>
+<pre><code>python docs/drms-interview/verify_project.py
+python docs/drms-interview/build_guide.py --pdf</code></pre>
+<p>The builder uses python-docx, Pillow and BeautifulSoup4, plus installed Chrome or Edge for PDF printing. All generated deliverables stay in this guide's directory. The existing donation guide remains a separate document.</p></main><p class="hint">Search Q001 through Q160 with browser Find. All answers and follow-ups are included in the Word and PDF copies.</p></body></html>

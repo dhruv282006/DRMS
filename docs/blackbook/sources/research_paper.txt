@@ -1,0 +1,513 @@
+
+--- PAGE 1 ---
+   A Data-Driven Intelligent Framework for Disaster Risk
+       Assessment and Resource Allocation Optimization
+      Mrs. Prerna Solanke (Mentor), Ankita Kukreja, Ajay Lakshawani, Dhruv Bajaj
+      Department of Computer Engineering, Vivekanand Education Society's Institute of Technology (VESIT),
+                                             Mumbai,India.
+         prerna.solanke@ves.ac.in, 2023.ankita.kukreja@ves.ac.in, 2023.ajay.lakshawani@ves.ac.in,
+                                       2023.dhruv.bajaj@ves.ac.in
+
+Abstract - Natural disasters often cause significant damage to communities and infrastructure and the inadequate
+
+relief resources. The traditional disaster response and resource allocation approach is incomplete, fragmented, and
+
+slow to respond to the immediate needs of the community. This study presents a novel approach to optimal
+
+allocation  of resources based on  the comprehensive assessment of risks that uses a data-driven intelligent
+
+decision-support framework for prioritizing the areas and predicting the amount of resources needed. The data
+
+engineering component uses disaster-related data such as historical disaster data, environmental, and weather data,
+
+demography, geographical information, and resource data. The data science component employs machine learning
+
+algorithms to predict possible disaster severity and risk assessment. The framework includes an explainable artificial
+
+intelligence component  to understand  the  relationships between  predictors and  the  target  variable, priority
+
+assessment that estimates the severity and the population affected by the disaster. The framework also implements a
+
+resource allocation model that finds the optimal way to distribute resources based on the predicted need and
+
+availability of resources, community requirements, and constraints. An interactive dashboard visualizes the risk
+
+assessment, priority levels, resource requirements, and allocation. The framework demonstrates how to combine
+
+multiple methods to predict potential disaster severity and use explainable artificial intelligence and optimal resource
+
+allocation model that can be implemented nationwide.
+
+Keywords  -  Disaster Management, Resource  Allocation, Machine Learning, Risk Assessment, Optimization,
+
+Explainable AI, Big Data Analytics, Decision Support System, Disaster Response, Flood Risk Assessment, XGBoost,
+
+K-Means, SHAP.
+
+1. Introduction
+
+Floods are a common disaster faced by Governments, communities and relief organisations. To respond
+effectively, it is not enough to just know there is a risk of flooding. Instead, it needs to be estimated how much
+damage may be caused, which districts require support the most, what factors drive the risk and how resources
+can be allocated.
+
+Current disaster management systems only focus on mapping hazards, predicting flood risk or logistics. All are
+helpful but do not give information on which district requires resources first and how many resources are
+required. This work aims to address this issue by creating a pipeline from preparing the data, using computer
+learning to predict the risk score, explaining the model and allocating resources.
+
+The system we have created is called the Disaster Relief Management System (DRMS). It consists of 7 steps;
+data collection, preprocessing, feature engineering, data integration, computer learning, resource allocation and
+a dashboard for decision making.
+
+--- PAGE 2 ---
+The experiments in this paper are limited to the 33 districts of Assam using Flooding, rainfall, demographic,
+geospatial and resource-inventory data.
+
+The main contributions of this work are: bringing together disaster-related datasets into one district-level table;
+classifying Flooding severity with XGBoost; clustering districts into risk tiers with K-Means independently of
+the classifier; explaining the models predictions with SHAP; combining these outputs into one single priority
+ranking; generating baseline resource recommendations across four categories; and building a dashboard that
+makes all of this usable, in practice.
+
+2. Problem Statement
+
+Disaster management  is about making choices on which places need help first and how to share the limited
+resources for relief. When dealing with flood and other disasters decision makers will consider factors such as the
+amount of rain, vulnerability, potential damage and existing resources. However when data is collected from various
+sources and analysed individually it can be difficult to fully understand the risk and resources required in various
+regions.
+
+The primary problem that this research is attempting to overcome is there is no method in place to link risk
+assessment with early relief planning. Risk can be identified but without understanding the reasons for the high risk,
+districts and whether there are any resource gaps for officials. This can cause issues when the data available is not
+complete or consistent.
+
+This problem has been overcome by creating the new Disaster Relief Management System (DRMS). This consists of
+methods to clean and merge data, a classification method to determine the severity of the situation, grouping areas
+by risk level, explanations of model decisions and recommendations of prioritised resources. The system has been
+designed to aid decision making during disasters within India. Currently testing has been carried out for 33 districts
+in Assam, however it has not been tested nationwide.
+
+The aim of this system is to help officials understand the risk and prioritised resources within each district. It is not
+intended to make decisions for them and cannot guarantee perfect results. The recommendations will depend on the
+quality of the data. Fully overcoming the issue of resource allocation still needs work.
+
+3. Related Work
+
+Machine learning  is often employed when researching flood susceptibility and hazard mapping. Recent
+research within Assam has combined machine learning models and types of data to determine flood susceptible
+regions. By analysing factors, hydrological, topographic and human factors, regions with high flood risk can be
+identified. However, the majority of research does not go onto plan how to distribute relief resources.
+The XGBoost algorithm is a decision tree based Machine Learning method. It can be used with structured data
+and scale effectively to large datasets. SHAP can be used to interpret the models outputs using mathematical
+principles. This allows us to understand what features of the data had an impact on the models decisions.
+K-Means is an unsupervised clustering technique that can group regions. This means that we have a technique
+that can predict, cluster and interpret the models.
+Existing research has been done to optimise the distribution of disaster resources. Models can help to reduce
+response times, reduce costs, meet demand or improve vehicle routing. What makes the DRMS different is that
+it can link historical disaster data and risk scores for each district to make recommendations for relief. This
+technique does not look at resource distribution as a logistical problem but instead links the two.
+This is not a novel technique as all of these techniques are well known and widely used. The novelty comes
+from combining data sources that can predict how severe the flooding will be, along with an unsupervised
+
+--- PAGE 3 ---
+clustering technique which gives the model an explanation, and prioritising priority zones. This has been
+combined into a decision support system to give a pipeline from hazard prediction to resource planning.
+
+4. Problem Formulation
+
+For each district we have an input vector  Xᵢ  equals {Hᵢ, Vᵢ, Eᵢ, Rᵢ}. Hᵢ covers hazard data, Vᵢ covers
+vulnerability factors, Eᵢ covers environmental and rainfall conditions and Rᵢ covers whatever resources are
+already available, in that district.
+
+The predicted severity for each district i will be calculated by the model as: Ŝᵢ = f( Xᵢ ) This will be used to
+classify each district based on severity as LOW, MEDIUM, HIGH. Clustering itself will provide a risk factor
+Cᵢ ∈ {Critical,High,Medium,Low} for each district.
+
+As of now, resources module is just a baseline estimation module. It doesn't solve for constrained optimization.
+It  takes  in  the  priority and demand  info and outputs  the  quantity  of  food,  water, medical  kits and
+shelters.Formulating that as a proper constrained optimization problem, subject to resource, demand, and
+operational limits is planned as a next step.
+
+
+5. Data Sources and Preprocessing
+
+The Disaster Relief Management System (DRMS) utilizes various data sources for assessing disaster risk and
+planning relief. The data includes past flood occurrences, rainfall details, district-specific features, and disaster
+response inventory resources. By integrating this information,  it becomes possible to evaluate the influence of
+several factors on disaster severity and resource allocation.
+
+The records included in the analysis were obtained from India Flood Inventory, India Meteorological Department
+(IMD), Census 2011, India Disaster Resource Network (IDRN), and district-specific geographical data. The data
+sets include information about flood events, rainfall patterns, the social and economic traits of people in areas and
+details, on equipment and supplies used for disaster response.
+
+Prior, to analysis the records were. The records were prepared for integrated assessment. Accordingly, data sets were
+organized, specific attributes selected, district-specific features matched, and attributes identified that could be used
+for developing the model. As a result, 33 districts and 47 attributes were included in the final data set.
+
+An analysis was conducted to classify disaster severity utilizing the XGBoost algorithm and to identify similar
+district clusters using the K-Means method.DRMS includes tools for interpretability that help check how specific
+variables affect the results. This helps spot any bias in the system. Overall the goal of the system is to support
+decisions, in disaster risk management.  It is designed to meet the needs of people involved like policymakers,
+emergency responders and communities.
+
+Even though the DRMS system is made to cover all of India this analysis only used the data sets from the region.
+Therefore the reader should think carefully about the applicability of the results of the model.
+
+
+TABLE 1 — DATA SOURCES USED IN THE CURRENT IMPLEMENTATION
+
+               Source                 Rows                        Role
+
+          India Flood Inventory              908           Historical Assam flood events, 1967–2023
+
+           IFI/DFSI merged                 33                District damage/severity indicators
+
+--- PAGE 4 ---
+         IMD rainfall                  12,276                 District rainfall and anomaly
+
+         IMD normals                  324                Monthly rainfall normals
+
+        IMD 1901–2015                 1,380              Long-term monthly rainfall
+
+            Census 2011                  27                Population and demographics
+
+         IDRN/NIDM                  225              Resource/equipment inventory
+
+         Assam GeoJSON                 33                         District polygons
+
+6. Research Gap
+
+Disaster management not only entails detecting hotspots prone to a disaster but also assessing probable danger
+levels, recognising comparable patterns, and ensuring adequate resources are available for  relief operations.
+However, the current practices are fragmented, and there is no integrated disaster risk assessment model that
+combines severity classification, pattern recognition, and resource auditing to facilitate informed decision-making.
+
+The extant disaster assessment procedures usually adopt a siloed approach by either focussing on the prediction of
+severity  levels, analysing  patterns  of occurrence,  or  auditing  available  resources. While each procedure  is
+informative, the information is not sufficient for strategic resource allocation, particularly at the district level.
+Moreover, some procedures such as the use of predictive models to forecast disaster severity levels can be
+intimidating to users because of the complexity of operations and assumptions involved. Additionally, there is
+inconsistency in the availability of information on disaster occurrences and inventory of resources, especially
+between and within districts. Hence, although audit trails can be used to infer potential gaps in resources, the
+accuracy is often compromised due to varying degrees of data availability during the training phase.
+
+The proposed Disaster Relief Management System predicts disaster severity levels, audits existing resources,
+identifies patterns of clustering based on levels of danger, and provides preliminary recommendations of resources
+prioritized for procurement. The system implements a hybrid architecture that uses XGboost to predict disaster
+severity, K-Means to cluster districts based on identified patterns, and SHAP to explain the reasons for model
+behaviours. The system makes preliminary recommendations on resources needed for effective disaster response by
+leveraging existing resources. The primary value proposition of the current research effort lies in conceptualising a
+comprehensive decision-support system that employs cutting-edge data analytics procedures to transform disaster
+severity assessment, pattern recognition, and resource prioritization, which can enhance operational efficiency
+during disaster response.  It should be noted that the effectiveness of the system relies on accurate results and
+representative data from the district. To ensure the results are reliable further data will need to be collected. The
+work carried out does not use any innovative techniques such as new machine learning algorithms but focuses on
+using existing frameworks to create a system that can be used by disaster management agencies to have a holistict
+approach to disasters.
+
+7. Proposed Architecture
+
+The architecture is divided into stages. First, an input stage. Then a stage of data processing. Next machine
+learning analysis occurs and finally resource planning and decision support. This means that each stage has
+built upon the previous one. Disaster history, rainfall, statistics, and resources information are ingested and
+standardized. The machine learning component provides the severity classification and risk output, while the
+resource module takes priority information and makes relief recommendation. Finally, all this information is
+presented via dashboard.
+
+--- PAGE 5 ---
+                        Fig. 1. High level DRMS architecture adopted from project implementation.
+The system is modularized into several components: data sources, ingestion, distributed storage, data
+processing, and  analytics, machine learning analytics, and decision support dashboard. HDFS,
+Apache Spark, Apache Hive, and Kafka are mentioned as extensions in case of need to scale or
+process streaming data. However, now the experiments run on local files via Pandas pipeline only.
+
+
+
+
+
+                                          Fig. 2. System architecture with modules.
+​
+8. Data Flow and Methodology
+
+--- PAGE 6 ---
+                                Fig. 3. District-level data flow utilized in the implementation.
+
+Data flow begins with files getting loaded into Pandas DataFrames, filtering out of Assam and standardization
+of districts names. After that, aggregation is done at district level. Step-by-step merging into an anchor table of
+33 rows resulting in unified dataset is done. Both machine learning Jupyter notebooks and Streamlit dashboard
+use this dataset.
+
+The Severity_Score feature is derived from four damage indicators, which are normalized into [0,1] range and
+then combined according to the same algorithm, which is used in the project. The total score is given the labels
+LOW, MEDIUM and HIGH. Since the data has 33 rows at the district level the model is kept simple, on
+purpose. Checked using 5-fold stratified cross-validation.
+
+
+
+
+
+9. Machine Learning and Risk Assessment
+A. XGBoost Severity Classification
+
+--- PAGE 7 ---
+XGBoost is used to classify the districts into three severity levels: LOW, MEDIUM, and HIGH. The model
+uses 200 shallow trees with max_depth = 3, learning_rate = 0.05, subsample = 0.8, and colsample_bytree = 0.8.
+Since the dataset is not very large we use stratified five- cross-validation. This helps make sure that each fold
+has a class distribution that's similar, to the overall dataset.
+B. K-Means Risk Clustering
+
+For clustering six features that show hazard, vulnerability and resource capacity are first put on the scale. I tried
+different numbers of clusters looking at the elbow plot and the silhouette score. Four clusters turned out to be
+the choice, for the final analysis. The four clusters are then interpreted as Critical, High, Medium, and Low risk
+tiers.
+
+C. Explainable AI​
+SHAP (SHapley Additive exPlanations) is utilized to measure the contribution made by each of the individual
+features to the prediction made by the model. The Mean Absolute SHAP values give the global rankings of
+importance of the features, whereas the SHAP values at district level aid in understanding the reason behind the
+severity prediction of that district.
+
+D. Priority Ranking​
+The ranking of priorities is created using the severity prediction generated by the XGBoost model, the risk tier
+calculated using K-Means clustering, and the resource gap information.
+
+
+10. Resource Allocation Baseline
+
+The resource engine currently operates on a formula, not an optimizer. Severity class, district population and a
+resource gap multiplier together determine how much food, water, medical kits and shelter to recommend. We
+call it a baseline on purpose because it does not yet solve a constrained optimization problem.
+
+The resource-gap score originates from the difference between normalized severity and normalized resource
+availability so districts with severity and low registered resources receive a higher rank. One real limitation
+here: only two of the thirty-three districts in our dataset have any registered IDRN resources thus every
+unregistered  district receives the maximum gap score by default according to the preprocessing rule we
+documented.
+
+11. Experimental Results
+
+              TABLE 2 — XGBOOST CLASSIFICATION RESULTS
+
+          Class              Precision         Recall         F1            Support
+
+     LOW                0.73            0.73           0.73             11
+
+     MEDIUM             0.86            0.86           0.86             21
+
+      HIGH               0.90            0.91           0.78             1
+
+     Weighted Avg.           0.89            0.78           0.83             33
+Overall cross-validation accuracy comes out to 79%. The HIGH class has one district in the dataset so the
+precision, recall and F1 scores, for this class alone are not statistically reliable.
+
+--- PAGE 8 ---
+                             Fig. 4. XGBoost confusion matrix and feature-importance analysis.
+As we can see from the confusion matrix and classification numbers, our model has performed best on the
+LOW and MEDIUM classes, but struggled with HIGH due to only having one district of HIGH to train off.
+The 79% accuracy is far more meaningful when taking into account the class support values.
+
+
+
+
+
+                      Fig. 5. Elbow Method and Silhouette Score employed for selecting the K value.
+As can be seen, at K=4, the silhouette score becomes 0.336 & the elbow chart curves around this value, hence
+our decision to use four clusters and further interpret these as four risk levels.
+
+--- PAGE 9 ---
+Fig. 6. Clustering analysis results and Agreement Analysis between K-Means clusters and XGBoost severity classes.
+
+Clustering divides the districts into nine eight High, fifteen Medium and one Low. The comparison with
+XGBoost severity classes in the Agreement Analysis allows us to observe where the two approaches converge
+and differ from each other.
+
+
+
+
+
+12. Explainability and Spatial Decision Support
+
+--- PAGE 10 ---
+                       Fig. 7. Severe level map of Assam from the output of the XGBoost algorithm.
+
+The map shows the severity level output from the model within Assam, enabling anyone to easily understand
+which areas are most severely affected. The inclusion of the priority table along with the map helps in
+identifying such districts.
+
+--- PAGE 11 ---
+                             Fig. 8. Risk Tier Map and Decision Support Dashboard of Assam.
+
+In figure the analysis results have been divided into four levels i.e., High, Medium, and Low, which have been
+incorporated in the risk tier map. The decision support dashboard incorporates all these in one single interface
+to enable a non-technical person to use it.
+
+
+13. Resource Allocation Results
+
+   TABLE 3 — SAMPLE RESOURCE RECOMMENDATIONS FROM THE CURRENT BASELINE
+
+  Rank         District        Severity      Population      Food      Water (L)     Medical /
+                                                                                            Shelter
+
+    1       Lakhimpur     HIGH       1,042,137      1,042,137     4,168,548    208,427 /
+                                                                                416,854
+
+    2       Karimganj   MEDIUM      1,228,686      573,796      2,295,185    114,759 /
+                                                                                229,518
+
+    3         Cachar    MEDIUM      1,736,617      808,395      3,233,580    161,679 /
+                                                                                323,358
+
+    4         Barpeta    MEDIUM      1,693,622      782,327      3,129,306    156,465 /
+                                                                                312,930
+
+    5        Nagaon    MEDIUM      2,823,768      1,197,527     4,790,108    239,505 /
+                                                                                479,010
+The above table demonstrates the application of the engine to translate the priorities of the districts to the
+numeric values. The food recommendation for Lakhimpur is based on the fact that it is the only district that is
+marked as HIGH severity level and has many people living there.  It should be stressed that the given
+information is the result of models, not the confirmed requirements. For the actual distribution, it is necessary
+to get the figures about the demand, check the inventory, transportation capacity and confirm the results with a
+person on the spot.
+
+--- PAGE 12 ---
+14. Discussion
+
+Despite the relatively low size of the district-level data used in the current study, all the stages of the workflow
+were applied, such as supervised learning, unsupervised clustering, explainability, visualization and planning of
+resources. The XGBoost model reached 79% accuracy in cross-validation. It means that the selected features
+have the information that may help distinguish between flood-severity levels. Besides, according to SHAP
+analysis, the important features were historical injury counts, average deaths per event, flooded area percent.
+
+The K-Means gives a different approach to risk evaluation at the district level. Four-cluster solution got 0.336
+of silhouette score, which means that there is a moderate level of separation of the clusters. At that, the
+differences of the cluster profiles show the presence of different combinations of the hazards, vulnerability and
+resources-related characteristics among the districts. Applying the supervised classification and unsupervised
+clustering makes it possible to assess the regional risk from two angles.
+
+An important practical feature of the system under discussion is the fact that the analysis includes not only the
+classification or mapping but also the generation of the district priority ranking and resource recommendations,
+which is demonstrated through the dashboard. Thus, the connection between the risk assessment and the
+preliminary allocation of the relief resources is established.
+
+However,  it  is necessary to note that the current findings should be interpreted carefully due to certain
+limitations. The dataset includes only 33 district-level observations, among which only one is HIGH severity
+class. Besides, the IDRN resource inventory is incomplete while the most of rainfall data is historical. These
+factors limit the ability to generalize the current findings.
+
+
+15. Limitations and Future Research
+
+First this experiment is specific to Assam. Operates at the district level. The architecture is designed to scale
+beyond that. We have not yet tested it at a national level.
+
+Second resource allocation remains a formula, not a mathematical optimizer. The next phase should define
+decision variables xᵢᵣ representing how much of resource r goes to district i and optimize a measure such as
+unmet demand to the actual availability of each resource and the needs of each district.
+
+Third we do not yet incorporate real-time rainfall or river-level data. Planned additions include IMD/CWC
+feeds, a seven-day LSTM rainfall-forecasting component, a resource inventory and PySpark processing to
+eventually cover more, than 700 districts across India.
+
+Fourth we  still need  to compare  the  allocation model  against  baselines, such  as equal allocation or
+severity-only allocation using metrics like unmet demand, resource coverage, allocation efficiency and fairness.
+That comparison is what would truly justify labeling the version as an optimization contribution.
+
+
+16. Proposed Optimization Extension
+Currently, the system computes a recommended number of relief materials to allot to each district based on its
+severity  level, population and calculated resource-gap score. While this provides a good basis for initial
+planning, it does not account for any maximum limits that may be placed on available resources at a given
+time.
+
+--- PAGE 13 ---
+The next step of this project is to frame this part as a constrained optimization problem. Here xᵢᵣ is the amount
+of resource r that we give to district i. The symbol dᵢᵣ is the projected need of resource r in that district. The
+symbol aᵣ is the amount of resource r that we will give out. The symbol pᵢ is the weight that we give to district i
+based on the DRMS score. The goal of the optimization is to lower the weighted unmet demand, across all
+districts and all resource types.
+
+
+
+
+
+where NN means the number of districts and RR means the number of
+resource categories.
+
+The allocation must meet the following limits:
+
+Resource availability:
+
+
+
+
+
+This ensures that the total quantity distributed for a particular resource does not exceed the available stock.
+
+District demand:
+
+
+
+
+                        ​
+This stops the model from assigning an amount or giving more resources than a district needs.
+
+The weight priority pip_i is derived from existing data from the system, for instance, XGBoost severity, K-Means
+risk  tier, population and resource-gap score. This means the optimisation stage can take into account the risk
+assessment of each step within the framework to determine resource distribution.
+
+Further constraints can be added depending on the operational context, for example, vehicle capacity, storage
+capacity, time to transport, delivery restrictions and minimum resource coverage.
+
+--- PAGE 14 ---
+17. Conclusion
+
+The paper details a data driven methodology that could be used to assess disaster risk and determine how to
+best allocate resources to areas affected. The system has been built using 7 datasets, pre-processing the data to
+the district level, feature engineering and then classifying the severity of disasters using XGBoost. K-Means
+was used to cluster the data by risk. To understand the predictions SHAP was used, then districts were
+prioritised and baseline resources calculated. A Streamlit dashboard was created to visualise the data. The
+system performed well on the data set provided, XGBoost achieved % accuracy using cross-validation and
+K-Means achieved a Silhouette score of 0.336 when K=4. A map showing severity and risk was produced. The
+system was able to give recommendations for the amount of food, water, medical kits and shelter needed. The
+system has been built to provide the basis for the project. Next steps would be to create and test a constrained
+optimisation model. Including metrics to measure the efficiency of the resource allocation and how much
+demand is unfulfilled will fill gaps in the resource data. Using real time data will also be included to see if
+anything still holds true on a national scale.
+
+References
+
+     [1] ​ T. Chen and C. Guestrin, “XGBoost: A scalable tree boosting system,” in Proc. 22nd ACM SIGKDD
+           Int. Conf. Knowledge Discovery and Data Mining (KDD), 2016, pp. 785–794, doi:
+        10.1145/2939672.2939785.
+
+     [2] ​ J. MacQueen, “Some methods for classification and analysis of multivariate observations,” in Proc.
+         5th Berkeley Symp. Mathematical Statistics and Probability, 1967, pp. 281–297.
+
+     [3] ​ E. N. Kapukaya and S. I. Satoglu, “A multi-objective dynamic resource allocation model for search
+        and rescue and first aid tasks in disaster response by employing volunteers,” Logistics, vol. 9, no. 1,
+          p. 41, 2025, doi: 10.3390/logistics9010041.
+     [4] ​ M. Muaafa, A. L. Concho, and J. E. Ramirez-Marquez, “Emergency resource allocation for disaster
+         response: An evolutionary approach,” in Proc. 12th Int. Probabilistic Safety Assessment and
+       Management Conf. (PSAM 2014), Honolulu, HI, USA, 2014.
+
+     [5] ​ S. K. Pradhan et al., “Spatial analysis of flood hazard zoning map using novel hybrid machine
+         learning technique in Assam, India,” Remote Sensing, vol. 14, no. 24, p. 6229, 2022, doi:
+         10.3390/rs14246229.
+
+     [6] ​ National Disaster Management Authority, Government of India, National Disaster Management Plan,
+         2019.
+
+     [7] ​ India Meteorological Department, Ministry of Earth Sciences, Government of India, rainfall and
+         climate data resources.
+
+     [8] ​ Assam State Disaster Management Authority, Government of Assam, annual flood and
+         disaster-management reports.
+
+     [9] India Flood Inventory, IIT Delhi, historical flood-event data used in the project implementation.
+
+     [10] India Disaster Resource Network / National Institute of Disaster Management, disaster-resource
+         inventory data used in the project implementation.

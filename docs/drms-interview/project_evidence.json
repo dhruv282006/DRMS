@@ -1,0 +1,199 @@
+{
+  "verification_date": "2026-10-30",
+  "method": "Static code inspection and runtime cleaning functions compiled in isolation; no config imports, secret reads, provider requests or training.",
+  "raw_rows": 816,
+  "raw_columns": 40,
+  "normalised_duplicate_extra_rows": 84,
+  "duplicate_groups": 12,
+  "cleaned_unique_district_state_pairs": 732,
+  "source_state_labels": [
+    "ANDAMAN & NICOBAR",
+    "ANDHRA PRADESH",
+    "ARUNACHAL PRADESH",
+    "ASSAM",
+    "BIHAR",
+    "CHANDIGARH",
+    "CHHATTISGARH",
+    "DADRA & NAGAR HAVE",
+    "DAMAN & DIU",
+    "DELHI",
+    "GOA",
+    "GUJARAT",
+    "HARYANA",
+    "HIMACHAL PRADESH",
+    "JAMMU & KASHMIR",
+    "JHARKHAND",
+    "KARNATAKA",
+    "KERALA",
+    "LADAKH",
+    "LAKSHADWEEP",
+    "MADHYA PRADESH",
+    "MAHARASHTRA",
+    "MANIPUR",
+    "MEGHALAYA",
+    "MIZORAM",
+    "NAGALAND",
+    "ODISHA",
+    "PUDUCHERRY",
+    "PUNJAB",
+    "RAJASTHAN",
+    "SIKKIM",
+    "TAMIL NADU",
+    "TELANGANA",
+    "TRIPURA",
+    "UTTAR PRADESH",
+    "UTTARAKHAND",
+    "WEST BENGAL"
+  ],
+  "source_state_label_count": 37,
+  "features": [
+    "Monsoon_Normal_Rain_mm",
+    "Annual_Normal_Rain_mm",
+    "Flood_Freq_Per_Year",
+    "Pct_Flooded_Area",
+    "Avg_Duration_Days",
+    "DFSI_Score",
+    "Population",
+    "Urban_Rural_Ratio",
+    "current_rainfall_mm",
+    "forecast_24hr_rain_mm",
+    "rainfall_anomaly_ratio",
+    "consecutive_rain_days"
+  ],
+  "feature_count": 12,
+  "training_target": "Severity_Score",
+  "training_uses_raw_csv": true,
+  "training_split_counts_for_current_input": {
+    "train": 652,
+    "test": 164
+  },
+  "domain_api_operation_count": 16,
+  "domain_operations": [
+    {
+      "method": "GET",
+      "path": "/api/states",
+      "handler": "list_states",
+      "source": "flood-dashboard/backend/routers/states.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/{state_name}/districts",
+      "handler": "get_state_districts",
+      "source": "flood-dashboard/backend/routers/states.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/{state_name}/summary",
+      "handler": "get_state_summary",
+      "source": "flood-dashboard/backend/routers/states.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/weather/status",
+      "handler": "weather_status",
+      "source": "flood-dashboard/backend/routers/weather.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/weather/bulk",
+      "handler": "weather_bulk",
+      "source": "flood-dashboard/backend/routers/weather.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/weather/district/{district_name}",
+      "handler": "weather_for_district",
+      "source": "flood-dashboard/backend/routers/weather.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/predict",
+      "handler": "predict_flood",
+      "source": "flood-dashboard/backend/routers/prediction.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/priority/{state_name}",
+      "handler": "get_priority_ranking",
+      "source": "flood-dashboard/backend/routers/priority.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources/{state_name}",
+      "handler": "get_resource_allocation",
+      "source": "flood-dashboard/backend/routers/resources.py"
+    },
+    {
+      "method": "POST",
+      "path": "/api/route",
+      "handler": "get_route",
+      "source": "flood-dashboard/backend/routers/routing.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/alerts",
+      "handler": "get_alerts",
+      "source": "flood-dashboard/backend/routers/alerts.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/geojson/{state_name}",
+      "handler": "get_state_geojson",
+      "source": "flood-dashboard/backend/routers/geojson.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/geojson",
+      "handler": "get_all_geojson",
+      "source": "flood-dashboard/backend/routers/geojson.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/csv",
+      "handler": "download_csv_report",
+      "source": "flood-dashboard/backend/routers/reports.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/{state_name}",
+      "handler": "get_dashboard_data",
+      "source": "flood-dashboard/backend/routers/dashboard.py"
+    },
+    {
+      "method": "GET",
+      "path": "/api/alert-detail/{state_name}/{district_name}",
+      "handler": "get_alert_detail",
+      "source": "flood-dashboard/backend/routers/alert_detail.py"
+    }
+  ],
+  "manual_service_routes": [
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/health"
+    }
+  ],
+  "model_artifact_present": true,
+  "model_accuracy": "Not asserted; no verified evaluation report supplied.",
+  "dockerfile_present_at_yaml_reference": false,
+  "frontend_declared_dependencies": {
+    "@tailwindcss/vite": "^4.2.4",
+    "axios": "^1.15.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.11.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.14.2",
+    "recharts": "^3.8.1",
+    "tailwindcss": "^4.2.4",
+    "zustand": "^5.0.12"
+  },
+  "cleaning_log": [
+    "[Data] Found 12 duplicated districts",
+    "[Data] After deduplication: 732 unique districts"
+  ]
+}

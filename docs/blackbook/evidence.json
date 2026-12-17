@@ -1,0 +1,506 @@
+{
+  "date": "2026-11-19",
+  "mode": "Offline; no provider keys loaded; saved model left unchanged",
+  "raw_rows": 816,
+  "columns": 40,
+  "cleaned_rows": 732,
+  "source_labels": 37,
+  "duplicate_extra_rows": 84,
+  "geojson_features": 501,
+  "assam_districts": 33,
+  "domain_operations": 16,
+  "tests": [
+    {
+      "id": "T01",
+      "requirement": "Service health",
+      "method": "GET",
+      "path": "/health",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 4.58
+    },
+    {
+      "id": "T02",
+      "requirement": "FR-01: state catalogue",
+      "method": "GET",
+      "path": "/api/states",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 4.5
+    },
+    {
+      "id": "T03",
+      "requirement": "FR-02: district retrieval",
+      "method": "GET",
+      "path": "/api/states/ASSAM/districts",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 17.6
+    },
+    {
+      "id": "T04",
+      "requirement": "FR-02: state summary",
+      "method": "GET",
+      "path": "/api/states/ASSAM/summary",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 8.19
+    },
+    {
+      "id": "T05",
+      "requirement": "FR-03: unified dashboard",
+      "method": "GET",
+      "path": "/api/dashboard/ASSAM",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 30.3
+    },
+    {
+      "id": "T06",
+      "requirement": "FR-04: weather fallback status",
+      "method": "GET",
+      "path": "/api/weather/status",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 3.3
+    },
+    {
+      "id": "T07",
+      "requirement": "FR-04: bulk weather",
+      "method": "GET",
+      "path": "/api/weather/bulk?state=ASSAM",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 9.65
+    },
+    {
+      "id": "T08",
+      "requirement": "FR-04: coordinate weather",
+      "method": "GET",
+      "path": "/api/weather/district/Baksa?lat=26.1&lon=91.7",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 3.04
+    },
+    {
+      "id": "T09",
+      "requirement": "FR-05: ML prediction",
+      "method": "POST",
+      "path": "/api/predict",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 20.27
+    },
+    {
+      "id": "T10",
+      "requirement": "FR-06: district priority",
+      "method": "GET",
+      "path": "/api/priority/ASSAM",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 28.66
+    },
+    {
+      "id": "T11",
+      "requirement": "FR-07: resource allocation",
+      "method": "GET",
+      "path": "/api/resources/ASSAM",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 31.37
+    },
+    {
+      "id": "T12",
+      "requirement": "FR-08: route fallback",
+      "method": "POST",
+      "path": "/api/route",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 2.89
+    },
+    {
+      "id": "T13",
+      "requirement": "FR-09: alerts",
+      "method": "GET",
+      "path": "/api/alerts?state=ASSAM",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 30.72
+    },
+    {
+      "id": "T14",
+      "requirement": "FR-10: state GeoJSON",
+      "method": "GET",
+      "path": "/api/geojson/ASSAM",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 5.32
+    },
+    {
+      "id": "T15",
+      "requirement": "FR-10: national GeoJSON",
+      "method": "GET",
+      "path": "/api/geojson",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 143.86
+    },
+    {
+      "id": "T16",
+      "requirement": "FR-11: CSV report",
+      "method": "GET",
+      "path": "/api/reports/csv?state=ASSAM",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 20.87
+    },
+    {
+      "id": "T17",
+      "requirement": "FR-12: alert detail",
+      "method": "GET",
+      "path": "/api/alert-detail/ASSAM/Baksa",
+      "expected": 200,
+      "actual": 200,
+      "result": "PASS",
+      "elapsed_ms": 10.14
+    },
+    {
+      "id": "T18",
+      "requirement": "Unknown state handling",
+      "method": "GET",
+      "path": "/api/states/UNKNOWN/districts",
+      "expected": 404,
+      "actual": 404,
+      "result": "PASS",
+      "elapsed_ms": 3.36
+    },
+    {
+      "id": "T19",
+      "requirement": "Unknown district handling",
+      "method": "POST",
+      "path": "/api/predict",
+      "expected": 404,
+      "actual": 404,
+      "result": "PASS",
+      "elapsed_ms": 4.77
+    },
+    {
+      "id": "T20",
+      "requirement": "Malformed prediction handling",
+      "method": "POST",
+      "path": "/api/predict",
+      "expected": 422,
+      "actual": 422,
+      "result": "PASS",
+      "elapsed_ms": 1.6
+    },
+    {
+      "id": "T21",
+      "requirement": "Missing weather coordinates",
+      "method": "GET",
+      "path": "/api/weather/district/UNKNOWN",
+      "expected": 422,
+      "actual": 422,
+      "result": "PASS",
+      "elapsed_ms": 1.3
+    },
+    {
+      "id": "T22",
+      "requirement": "Pool conservation: all five resource categories",
+      "expected": "allocated <= pool",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "id": "T23",
+      "requirement": "Modeled affected population bounded by population",
+      "expected": "0 <= affected <= population",
+      "actual": true,
+      "result": "PASS"
+    }
+  ],
+  "pass_count": 23,
+  "csv": {
+    "columns": 25,
+    "data_rows": 33,
+    "header": [
+      "District",
+      "State",
+      "Severity_Score",
+      "Severity_Class",
+      "Predicted_Severity",
+      "Flood_Probability",
+      "Risk_Level",
+      "Population",
+      "Affected_Population",
+      "Deaths_Historical",
+      "Flood_Freq_Per_Year",
+      "Monsoon_Rain_mm",
+      "Resource_Gap_Score",
+      "Required_Teams",
+      "Available_Teams",
+      "Allocated_Teams",
+      "Est_Cost_INR",
+      "Priority_Score",
+      "Priority_Rank",
+      "Current_Rainfall_mm",
+      "Forecast_24hr_mm",
+      "Rainfall_Anomaly",
+      "Alert_Level",
+      "Recommendation",
+      "Generated_At"
+    ]
+  },
+  "state_counts": {
+    "UTTAR PRADESH": 75,
+    "MADHYA PRADESH": 52,
+    "BIHAR": 38,
+    "TAMIL NADU": 37,
+    "MAHARASHTRA": 36,
+    "TELANGANA": 33,
+    "GUJARAT": 33,
+    "RAJASTHAN": 33,
+    "ASSAM": 33,
+    "ODISHA": 30,
+    "KARNATAKA": 30,
+    "CHHATTISGARH": 27,
+    "ARUNACHAL PRADESH": 25,
+    "JHARKHAND": 24,
+    "WEST BENGAL": 23,
+    "PUNJAB": 22,
+    "JAMMU & KASHMIR": 22,
+    "HARYANA": 22,
+    "MANIPUR": 16,
+    "KERALA": 14,
+    "ANDHRA PRADESH": 13,
+    "UTTARAKHAND": 13,
+    "HIMACHAL PRADESH": 12,
+    "DELHI": 11,
+    "MEGHALAYA": 11,
+    "NAGALAND": 11,
+    "TRIPURA": 8,
+    "MIZORAM": 8,
+    "PUDUCHERRY": 4,
+    "SIKKIM": 4,
+    "ANDAMAN & NICOBAR": 3,
+    "DAMAN & DIU": 2,
+    "GOA": 2,
+    "LADAKH": 2,
+    "LAKSHADWEEP": 1,
+    "DADRA & NAGAR HAVE": 1,
+    "CHANDIGARH": 1
+  },
+  "severity_counts": {
+    "MINIMAL": 60,
+    "LOW": 438,
+    "MEDIUM": 229,
+    "HIGH": 5,
+    "CRITICAL": 0
+  },
+  "assam_summary": {
+    "state": "ASSAM",
+    "total_districts": 33,
+    "high_risk_count": 0,
+    "medium_risk_count": 24,
+    "low_risk_count": 9,
+    "total_population": 41012246,
+    "total_affected_population": 14029772,
+    "avg_severity_score": 4.42,
+    "max_severity_score": 5.82,
+    "total_resource_gap": 21.26,
+    "avg_flood_freq": 2.11,
+    "total_deaths": 3420
+  },
+  "assam_priority": [
+    {
+      "district": "Nagaon",
+      "priority_score": 67.61,
+      "predicted_severity": 5.65,
+      "population": 2823768,
+      "resource_gap": 0.718,
+      "action_required": "MONITOR",
+      "time_to_action_hrs": 12,
+      "rank": 1
+    },
+    {
+      "district": "Barpeta",
+      "priority_score": 65.18,
+      "predicted_severity": 7.57,
+      "population": 1693622,
+      "resource_gap": 0.689,
+      "action_required": "DEPLOY_6HR",
+      "time_to_action_hrs": 6,
+      "rank": 2
+    },
+    {
+      "district": "Karimganj",
+      "priority_score": 64.59,
+      "predicted_severity": 8.62,
+      "population": 1228686,
+      "resource_gap": 0.848,
+      "action_required": "IMMEDIATE",
+      "time_to_action_hrs": 2,
+      "rank": 3
+    },
+    {
+      "district": "Lakhimpur",
+      "priority_score": 64.31,
+      "predicted_severity": 8.6,
+      "population": 1042137,
+      "resource_gap": 0.783,
+      "action_required": "IMMEDIATE",
+      "time_to_action_hrs": 2,
+      "rank": 4
+    },
+    {
+      "district": "Dhubri",
+      "priority_score": 62.84,
+      "predicted_severity": 6.95,
+      "population": 1949258,
+      "resource_gap": 0.677,
+      "action_required": "DEPLOY_6HR",
+      "time_to_action_hrs": 6,
+      "rank": 5
+    },
+    {
+      "district": "Dibrugarh",
+      "priority_score": 60.59,
+      "predicted_severity": 7.16,
+      "population": 1326335,
+      "resource_gap": 0.739,
+      "action_required": "DEPLOY_6HR",
+      "time_to_action_hrs": 6,
+      "rank": 6
+    },
+    {
+      "district": "Sivasagar",
+      "priority_score": 59.96,
+      "predicted_severity": 7.65,
+      "population": 1151050,
+      "resource_gap": 0.775,
+      "action_required": "DEPLOY_6HR",
+      "time_to_action_hrs": 6,
+      "rank": 7
+    },
+    {
+      "district": "Kamrup",
+      "priority_score": 59.92,
+      "predicted_severity": 6.85,
+      "population": 1517542,
+      "resource_gap": 0.673,
+      "action_required": "DEPLOY_6HR",
+      "time_to_action_hrs": 6,
+      "rank": 8
+    },
+    {
+      "district": "Goalpara",
+      "priority_score": 59.04,
+      "predicted_severity": 7.78,
+      "population": 1008183,
+      "resource_gap": 0.716,
+      "action_required": "DEPLOY_6HR",
+      "time_to_action_hrs": 6,
+      "rank": 9
+    },
+    {
+      "district": "Cachar",
+      "priority_score": 58.82,
+      "predicted_severity": 5.94,
+      "population": 1736617,
+      "resource_gap": 0.701,
+      "action_required": "MONITOR",
+      "time_to_action_hrs": 12,
+      "rank": 10
+    }
+  ],
+  "worked_example": {
+    "district": {
+      "district": "Example",
+      "population": 200000,
+      "impact_population": 50000,
+      "urban_rural_ratio": 0.6,
+      "resource_gap_score": 0.5,
+      "flood_freq_per_year": 1.5,
+      "latitude": 26.1,
+      "longitude": 91.7,
+      "severity_score": 8
+    },
+    "priority": {
+      "district": "Example",
+      "priority_score": 60.5,
+      "predicted_severity": 8,
+      "population": 200000,
+      "resource_gap": 0.5,
+      "action_required": "IMMEDIATE",
+      "time_to_action_hrs": 2
+    },
+    "allocation": {
+      "total_pool": {
+        "rescue_teams": 9,
+        "boats": 1,
+        "medical_units": 4,
+        "relief_camps": 1,
+        "helicopters": 1
+      },
+      "allocation_plan": [
+        {
+          "district": "Example",
+          "priority_rank": 1,
+          "predicted_severity": 8,
+          "required": {
+            "rescue_teams": 40,
+            "boats": 8,
+            "medical_units": 20,
+            "relief_camps": 4,
+            "helicopters": 2,
+            "total_units": 400
+          },
+          "available": {
+            "rescue_teams": 6,
+            "boats": 1,
+            "medical_units": 3,
+            "relief_camps": 1,
+            "helicopters": 1,
+            "total_units": 300
+          },
+          "allocated_from_pool": {
+            "rescue_teams": 9,
+            "boats": 1,
+            "medical_units": 4,
+            "relief_camps": 1,
+            "helicopters": 1
+          },
+          "resource_gap_pct": 62.2,
+          "estimated_cost_inr": 88080,
+          "dispatch_eta_hrs": 0.2,
+          "dispatch_distance_km": 8.0,
+          "dispatch_from": "Guwahati HQ",
+          "dispatch_lat": 26.1445,
+          "dispatch_lon": 91.7362,
+          "status": "INSUFFICIENT"
+        }
+      ],
+      "total_cost_inr": 88080,
+      "coverage_pct": 0.0,
+      "unmet_districts": [
+        "Example"
+      ]
+    }
+  }
+}

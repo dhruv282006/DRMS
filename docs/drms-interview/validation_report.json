@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "question_answers": 160,
+  "answered_followups_at_least": 160,
+  "extended_conversations": 12,
+  "numbered_sections": 16,
+  "embedded_docx_images": 2,
+  "pdf_pages": 70,
+  "source_words": 23845,
+  "checks": [
+    "sequential source/Word/HTML question IDs",
+    "HTML and Word internal navigation",
+    "diagram assets and DOCX embedding",
+    "DOCX ZIP integrity",
+    "PDF header, EOF, page objects and outline",
+    "Windows PDF rendering and manual review of selected pages performed separately"
+  ]
+}

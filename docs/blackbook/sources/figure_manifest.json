@@ -1,0 +1,90 @@
+[
+  {
+    "file": "paper_block_architecture.png",
+    "source": "DRMS \u2013 Disater Relief Management System (1).pdf",
+    "source_pages": [
+      5
+    ],
+    "xref": 19
+  },
+  {
+    "file": "paper_modular_architecture.png",
+    "source": "DRMS \u2013 Disater Relief Management System (1).pdf",
+    "source_pages": [
+      5
+    ],
+    "xref": 21
+  },
+  {
+    "file": "paper_dataflow.png",
+    "source": "DRMS \u2013 Disater Relief Management System (1).pdf",
+    "source_pages": [
+      6
+    ],
+    "xref": 24
+  },
+  {
+    "file": "paper_confusion.png",
+    "source": "DRMS \u2013 Disater Relief Management System (1).pdf",
+    "source_pages": [
+      8
+    ],
+    "xref": 29
+  },
+  {
+    "file": "paper_feature_importance.png",
+    "source": "DRMS \u2013 Disater Relief Management System (1).pdf",
+    "source_pages": [
+      8
+    ],
+    "xref": 30
+  },
+  {
+    "file": "paper_elbow_silhouette.png",
+    "source": "DRMS \u2013 Disater Relief Management System (1).pdf",
+    "source_pages": [
+      8
+    ],
+    "xref": 31
+  },
+  {
+    "file": "paper_clusters.png",
+    "source": "DRMS \u2013 Disater Relief Management System (1).pdf",
+    "source_pages": [
+      9
+    ],
+    "xref": 34
+  },
+  {
+    "file": "paper_agreement.png",
+    "source": "DRMS \u2013 Disater Relief Management System (1).pdf",
+    "source_pages": [
+      9
+    ],
+    "xref": 35
+  },
+  {
+    "file": "paper_severity_map.png",
+    "source": "DRMS \u2013 Disater Relief Management System (1).pdf",
+    "source_pages": [
+      10
+    ],
+    "xref": 38
+  },
+  {
+    "file": "paper_risk_map.png",
+    "source": "DRMS \u2013 Disater Relief Management System (1).pdf",
+    "source_pages": [
+      10
+    ],
+    "xref": 39
+  },
+  {
+    "file": "paper_dashboard.png",
+    "source": "DRMS \u2013 Disater Relief Management System (1).pdf",
+    "source_pages": [
+      11
+    ],
+    "xref": 42
+  }
+]

@@ -1,0 +1,1085 @@
+{
+  "pdf_pages": 77,
+  "errors": [],
+  "chapter_start_pages": [
+    15,
+    19,
+    27,
+    31,
+    39,
+    48,
+    51,
+    70
+  ],
+  "figures_checked": 30,
+  "figure_caption_checks": [
+    {
+      "caption": "Figure 4.1: Implemented DRMS application architecture, derived from the repository",
+      "pages": [
+        31
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 4.2: Research manuscript block architecture; source: supplied DRMS paper, Fig. 1, p. 5 [1]",
+      "pages": [
+        32
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 4.3: Research modular architecture with proposed scaling components; source: DRMS paper, Fig. 2, p. 5 [1]",
+      "pages": [
+        33
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 4.4: Operator workflow from state selection to report export",
+      "pages": [
+        34
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 4.5: State-selection request sequence across the frontend and backend",
+      "pages": [
+        35
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 4.6: Indicative project Gantt chart using relative weeks",
+      "pages": [
+        37
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 5.1: Runtime data cleaning and district-serving flowchart",
+      "pages": [
+        40
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 5.2: Assam study district-level data flow; source: DRMS paper, Fig. 3, p. 6 [1]",
+      "pages": [
+        41
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 5.3: Current XGBoost training and inference workflow",
+      "pages": [
+        42
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 5.4: Greedy resource allocation and residual-gap workflow",
+      "pages": [
+        44
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.1: Actual application state-selection screen",
+      "pages": [
+        51
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.2: Actual Assam dashboard with district map, priorities and modeled resource status",
+      "pages": [
+        52
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.3: Actual weather page in the local offline demonstration",
+      "pages": [
+        53
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.4: Actual analytics page for the selected state",
+      "pages": [
+        53
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.5: Actual resource allocation and gap-analysis page",
+      "pages": [
+        54
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.6: Actual dispatch-routing page with an estimated fallback route",
+      "pages": [
+        55
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.7: Actual alert page for the selected state",
+      "pages": [
+        56
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.8: Actual reports page with state CSV download and preview",
+      "pages": [
+        56
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.9: Supplied Assam-study confusion matrix; source: DRMS paper, part of Fig. 4, p. 8 [1]",
+      "pages": [
+        58
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.10: Redrawn counts from the paper's confusion matrix; source counts: DRMS paper, Fig. 4 [1]",
+      "pages": [
+        59
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.11: Verified record counts and historical severity distribution in the cleaned repository data",
+      "pages": [
+        61
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.12: Cleaned district-record coverage for the ten largest source geographic groups",
+      "pages": [
+        61
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.13: Study feature importance and SHAP plots; source: DRMS paper, part of Fig. 4, p. 8 [1]",
+      "pages": [
+        62
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.14: K selection using elbow and silhouette plots; source: DRMS paper, Fig. 5, p. 8 [1]",
+      "pages": [
+        62
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.15: Assam-study clustering analysis; source: DRMS paper, part of Fig. 6, p. 9 [1]",
+      "pages": [
+        63
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.16: Cluster/class agreement analysis; source: DRMS paper, part of Fig. 6, p. 9 [1]",
+      "pages": [
+        63
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.17: Assam research severity map; source: DRMS paper, Fig. 7, p. 10 [1]",
+      "pages": [
+        64
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.18: Assam research K-Means risk-tier map; source: DRMS paper, map on p. 10 [1]",
+      "pages": [
+        64
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure 7.19: Research decision-support dashboard; source: DRMS paper, Fig. 8, p. 11 [1]",
+      "pages": [
+        65
+      ],
+      "same_page_image": true
+    },
+    {
+      "caption": "Figure A.1: First page of the supplied DRMS manuscript, included as source-identity evidence [1]",
+      "pages": [
+        74
+      ],
+      "same_page_image": true
+    }
+  ],
+  "pdf_fonts": [
+    "BCDEEE+TimesNewRomanPS-ItalicMT",
+    "BCDFEE+TimesNewRomanPS-ItalicMT",
+    "BCDGEE+TimesNewRomanPSMT",
+    "BCDHEE+TimesNewRomanPSMT",
+    "BCDIEE+TimesNewRomanPS-BoldMT",
+    "BCDJEE+TimesNewRomanPS-BoldMT",
+    "BCDKEE+Cambria"
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "body_chars": 1015,
+      "first_lines": [
+        "     VIVEKANAND EDUCATION SOCIETY\u2019S",
+        "         INSTITUTE OF TECHNOLOGY",
+        "",
+        "     An Autonomous Institute Affiliated to the University of Mumbai"
+      ],
+      "images": 1
+    },
+    {
+      "page": 2,
+      "body_chars": 1182,
+      "first_lines": [
+        "                 CERTIFICATE",
+        "",
+        "          VIVEKANAND EDUCATION SOCIETY\u2019S",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 3,
+      "body_chars": 1187,
+      "first_lines": [
+        "          PROJECT REPORT APPROVAL",
+        "",
+        "",
+        "             For the Bachelor of Engineering (Computer Engineering)"
+      ],
+      "images": 0
+    },
+    {
+      "page": 4,
+      "body_chars": 1252,
+      "first_lines": [
+        "               DECLARATION",
+        "",
+        "",
+        "We declare that this written submission represents our ideas in our own words and that,"
+      ],
+      "images": 0
+    },
+    {
+      "page": 5,
+      "body_chars": 1274,
+      "first_lines": [
+        "           ACKNOWLEDGEMENT",
+        "",
+        "",
+        "We express our sincere gratitude to our project mentor, Ms. Prerna Solanke, Assistant"
+      ],
+      "images": 0
+    },
+    {
+      "page": 6,
+      "body_chars": 1798,
+      "first_lines": [
+        "    COURSE OUTCOMES AND PROJECT MAPPING",
+        "",
+        "",
+        "The course outcomes below follow the supplied Capstone Project\u2013II template [12]. The"
+      ],
+      "images": 0
+    },
+    {
+      "page": 7,
+      "body_chars": 1515,
+      "first_lines": [
+        "             CO\u2013PO\u2013PSO MAPPING",
+        "",
+        "",
+        "Proposed project mapping, using the template scale: 3 = high correlation; 2 = moderate; 1 ="
+      ],
+      "images": 0
+    },
+    {
+      "page": 8,
+      "body_chars": 5706,
+      "first_lines": [
+        "             TABLE OF CONTENTS",
+        "",
+        "",
+        "CHAPTER 1: INTRODUCTION ........................................................................................................... 1"
+      ],
+      "images": 0
+    },
+    {
+      "page": 9,
+      "body_chars": 5818,
+      "first_lines": [
+        "     4.3.3 Logical data model .............................................................................................................. 22",
+        "     4.3.4 Scoring design ..................................................................................................................... 22",
+        "     4.3.5 Security and accountability design ...................................................................................... 23",
+        "   4.4 Project Scheduling and Tracking ................................................................................................ 23"
+      ],
+      "images": 0
+    },
+    {
+      "page": 10,
+      "body_chars": 2626,
+      "first_lines": [
+        "     7.7.1 Assessment boundary and reporting basis ........................................................................... 53",
+        "     7.7.2 Material sustainability topics ............................................................................................... 53",
+        "     7.7.3 Targets and progress ............................................................................................................ 53",
+        "     7.7.4 SDG alignment and evidence .............................................................................................. 54"
+      ],
+      "images": 0
+    },
+    {
+      "page": 11,
+      "body_chars": 4105,
+      "first_lines": [
+        "                 LIST OF FIGURES",
+        "",
+        "",
+        "Figure 4.1: Implemented DRMS application architecture, derived from the repository....................... 17"
+      ],
+      "images": 0
+    },
+    {
+      "page": 12,
+      "body_chars": 3537,
+      "first_lines": [
+        "                  LIST OF TABLES",
+        "",
+        "",
+        "Table F.1: Course outcomes and DRMS evidence ................................................................................. v"
+      ],
+      "images": 0
+    },
+    {
+      "page": 13,
+      "body_chars": 927,
+      "first_lines": [
+        "             LIST OF ABBREVIATIONS",
+        "",
+        "",
+        "Abbreviation     Meaning"
+      ],
+      "images": 0
+    },
+    {
+      "page": 14,
+      "body_chars": 2011,
+      "first_lines": [
+        "                 ABSTRACT",
+        "",
+        "",
+        "Flood-response planning  requires decision-makers  to connect hazard  information with"
+      ],
+      "images": 0
+    },
+    {
+      "page": 15,
+      "body_chars": 2544,
+      "first_lines": [
+        "CHAPTER 1: INTRODUCTION",
+        "",
+        "1.1 Introduction",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 16,
+      "body_chars": 2472,
+      "first_lines": [
+        "consequences of limited capacity. A ranked view helps an operator compare districts without",
+        "",
+        "manually sorting several spreadsheets.",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 17,
+      "body_chars": 2565,
+      "first_lines": [
+        "hazard-zoning study by Singha et al. evaluates multiple machine-learning methods using",
+        "",
+        "flood-conditioning factors and produces spatial hazard information [3]. Such work establishes",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 18,
+      "body_chars": 2515,
+      "first_lines": [
+        "The expected beneficiaries are analysts who need a consolidated view and students who need",
+        "",
+        "a practical application of machine learning, APIs and geospatial visualization. No reduction",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 19,
+      "body_chars": 2290,
+      "first_lines": [
+        "CHAPTER 2: LITERATURE SURVEY AND",
+        "ANALYSIS",
+        "",
+        "2.1 Brief Overview of the Literature Survey"
+      ],
+      "images": 0
+    },
+    {
+      "page": 20,
+      "body_chars": 2053,
+      "first_lines": [
+        "reliable resource inventories and saved experiment  artefacts. Publication or acceptance",
+        "",
+        "evidence was not included with the supplied PDF; it is referenced as a supplied manuscript.",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 21,
+      "body_chars": 3664,
+      "first_lines": [
+        "2.2.6 Constrained disaster resource allocation",
+        "",
+        "Kapukaya and Satoglu formulate disaster response as a multi-objective stochastic allocation",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 22,
+      "body_chars": 2870,
+      "first_lines": [
+        "2.3 Patent Search",
+        "",
+        "A technical search was performed on 19 November 2026 for catastrophic-event prediction,",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 23,
+      "body_chars": 3154,
+      "first_lines": [
+        "The resulting design decision is to present DRMS as an integrated planning prototype with",
+        "",
+        "transparent intermediate outputs. The immediate research priorities are consistent scoring,",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 24,
+      "body_chars": 2727,
+      "first_lines": [
+        "Optional provider keys are required for live weather and road-network routes. Simulation and",
+        "",
+        "distance-estimation  paths make  demonstrations  possible  without  these  services.  This",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 25,
+      "body_chars": 3162,
+      "first_lines": [
+        "2.6.4 Operational feasibility and risk mitigation",
+        "",
+        "The  state  selector and seven  application pages provide a  familiar browser workflow.",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 26,
+      "body_chars": 554,
+      "first_lines": [
+        "2.7 Expected Outcomes and Deliverables",
+        "",
+        "The delivered technical outcome is a working planning interface backed by district APIs, a",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 27,
+      "body_chars": 3127,
+      "first_lines": [
+        "CHAPTER 3: REQUIREMENT GATHERING",
+        "FOR THE PROPOSED SYSTEM",
+        "",
+        "3.1 Introduction to Requirement Gathering"
+      ],
+      "images": 0
+    },
+    {
+      "page": 28,
+      "body_chars": 4015,
+      "first_lines": [
+        " ID                          Requirement                  Acceptance evidence",
+        "",
+        "                                                                    National or state-filtered",
+        " FR-10                          Serve geographic boundaries"
+      ],
+      "images": 0
+    },
+    {
+      "page": 29,
+      "body_chars": 3060,
+      "first_lines": [
+        "                             Requirement or proposed",
+        " ID                                                              Status in this report",
+        "                                   target",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 30,
+      "body_chars": 812,
+      "first_lines": [
+        "3.5 Constraints",
+        "",
+        "The principal constraints are incomplete source provenance, small research-study sample",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 31,
+      "body_chars": 850,
+      "first_lines": [
+        "CHAPTER 4: PROPOSED DESIGN",
+        "",
+        "4.1 Block Diagram of the System",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 32,
+      "body_chars": 2086,
+      "first_lines": [
+        "  Figure 4.2: Research manuscript block architecture; source: supplied DRMS paper, Fig. 1, p. 5 [1]",
+        "",
+        "4.2 Modular Design of the System",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 33,
+      "body_chars": 1623,
+      "first_lines": [
+        " Module                        Inputs                       Outputs and responsibility",
+        "",
+        "                                 Dispatch and destination         Route or Haversine estimate,",
+        " Routing service"
+      ],
+      "images": 1
+    },
+    {
+      "page": 34,
+      "body_chars": 551,
+      "first_lines": [
+        "selection allows these views to reuse the same geographic context. Figure 4.4 gives the",
+        "",
+        "intended navigation sequence.",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 35,
+      "body_chars": 1916,
+      "first_lines": [
+        "            Figure 4.5: State-selection request sequence across the frontend and backend",
+        "",
+        "The application has 16 domain operations plus the service-information and health routes.",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 36,
+      "body_chars": 2510,
+      "first_lines": [
+        " Method                     Route                        Contract",
+        "",
+        "                                                             Route details and estimate",
+        " POST                               /api/route"
+      ],
+      "images": 0
+    },
+    {
+      "page": 37,
+      "body_chars": 1581,
+      "first_lines": [
+        "4.3.5 Security and accountability design",
+        "",
+        "Current controls include server-side provider configuration, typed request models and a",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 38,
+      "body_chars": 540,
+      "first_lines": [
+        "inference without repeated training. These are implementation observations, not measured",
+        "",
+        "energy savings.",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 39,
+      "body_chars": 1960,
+      "first_lines": [
+        "CHAPTER 5: IMPLEMENTATION OF THE",
+        "PROPOSED SYSTEM",
+        "",
+        "5.1 Methodology Employed for Development"
+      ],
+      "images": 0
+    },
+    {
+      "page": 40,
+      "body_chars": 354,
+      "first_lines": [
+        "                  Figure 5.1: Runtime data cleaning and district-serving flowchart",
+        "",
+        "The manuscript's Assam data-engineering flow is reproduced in Figure 5.2 [1, Fig. 3, p. 6]. It",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 41,
+      "body_chars": 1195,
+      "first_lines": [
+        "        Figure 5.2: Assam study district-level data flow; source: DRMS paper, Fig. 3, p. 6 [1]",
+        "",
+        "5.2.2 XGBoost regression training",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 42,
+      "body_chars": 1306,
+      "first_lines": [
+        "generation step is not explicitly seeded in the training function, identical split seeds alone do",
+        "",
+        "not make retraining fully reproducible. The raw-data training path also allows duplicated",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 43,
+      "body_chars": 2437,
+      "first_lines": [
+        "SHAP  explanations. A  future  explanation  service  should  record  the model  version,",
+        "",
+        "background data, feature order and attribution method used for each result.",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 44,
+      "body_chars": 1283,
+      "first_lines": [
+        "specific divisors estimate rescue teams, boats, medical units, camps and helicopters. Each",
+        "",
+        "category has a minimum assumed capacity.",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 45,
+      "body_chars": 2395,
+      "first_lines": [
+        " Category         Required          Estimated local    Pool allocation    Remaining gap",
+        "",
+        " Rescue teams      40               6                9                25",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 46,
+      "body_chars": 2562,
+      "first_lines": [
+        "The CSV report contains 25 columns for identifiers, historical and adjusted scores, risk",
+        "",
+        "labels, population, resources, priority, rainfall, recommendations and a timestamp. The CSV",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 47,
+      "body_chars": 2652,
+      "first_lines": [
+        "5.3.2 Current repository data",
+        "",
+        "                 Table 5.3: Verified repository data artefacts and their use",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 48,
+      "body_chars": 2098,
+      "first_lines": [
+        "CHAPTER 6: TESTING OF THE PROPOSED",
+        "SYSTEM",
+        "",
+        "6.1 Introduction to Testing"
+      ],
+      "images": 0
+    },
+    {
+      "page": 49,
+      "body_chars": 2881,
+      "first_lines": [
+        "    ID     Scenario                         Method  Expected      Observed      Result",
+        "",
+        "    T02   FR-01: state catalogue              GET     200           200         PASS",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 50,
+      "body_chars": 2879,
+      "first_lines": [
+        " Test area                     Evidence obtained           What remains",
+        "",
+        "                                                      More states, boundary values",
+        " Data and route integration        23 local checks passed"
+      ],
+      "images": 0
+    },
+    {
+      "page": 51,
+      "body_chars": 931,
+      "first_lines": [
+        "CHAPTER 7: RESULTS AND DISCUSSION",
+        "",
+        "7.1 User Interface Screenshots for the Respective Modules",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 52,
+      "body_chars": 418,
+      "first_lines": [
+        "    Figure 7.2: Actual Assam dashboard with district map, priorities and modeled resource status",
+        "",
+        "7.1.2 Weather and analytics",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 53,
+      "body_chars": 133,
+      "first_lines": [
+        "Figure 7.3: Actual weather page in the local offline demonstration",
+        "",
+        "",
+        ""
+      ],
+      "images": 2
+    },
+    {
+      "page": 54,
+      "body_chars": 439,
+      "first_lines": [
+        "7.1.3 Resources and dispatch routes",
+        "",
+        "Figure 7.5 shows the resource-planning interface. Its availability, required quantities and",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 55,
+      "body_chars": 419,
+      "first_lines": [
+        "             Figure 7.6: Actual dispatch-routing page with an estimated fallback route",
+        "",
+        "7.1.4 Alerts and reports",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 56,
+      "body_chars": 134,
+      "first_lines": [
+        "         Figure 7.7: Actual alert page for the selected state",
+        "",
+        "",
+        ""
+      ],
+      "images": 2
+    },
+    {
+      "page": 57,
+      "body_chars": 2539,
+      "first_lines": [
+        "7.2 Performance Evaluation Measures",
+        "",
+        "7.2.1 Local service observations",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 58,
+      "body_chars": 497,
+      "first_lines": [
+        "Figure 7.9 reproduces  the manuscript image and Figure 7.10 redraws  its counts  for",
+        "",
+        "readability. Both represent the supplied study, not a rerun. The single HIGH observation",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 59,
+      "body_chars": 892,
+      "first_lines": [
+        " Figure 7.10: Redrawn counts from the paper's confusion matrix; source counts: DRMS paper, Fig. 4",
+        "                                                   [1]",
+        "",
+        "7.2.3 Resource-planning measures"
+      ],
+      "images": 1
+    },
+    {
+      "page": 60,
+      "body_chars": 2690,
+      "first_lines": [
+        "7.3 Input Parameters and Features Considered",
+        "",
+        "Table 7.2 lists the 12 predictors declared in the current regression pipeline. Historical severity",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 61,
+      "body_chars": 935,
+      "first_lines": [
+        " Figure 7.11: Verified record counts and historical severity distribution in the cleaned repository data",
+        "",
+        "Figure 7.12 shows the ten largest source-label groups by district-record count. Record count",
+        ""
+      ],
+      "images": 2
+    },
+    {
+      "page": 62,
+      "body_chars": 805,
+      "first_lines": [
+        " Figure 7.13: Study feature importance and SHAP plots; source: DRMS paper, part of Fig. 4, p. 8 [1]",
+        "",
+        "Figure 7.14 reproduces the elbow and silhouette plots. The manuscript selects four clusters",
+        ""
+      ],
+      "images": 2
+    },
+    {
+      "page": 63,
+      "body_chars": 861,
+      "first_lines": [
+        "      Figure 7.15: Assam-study clustering analysis; source: DRMS paper, part of Fig. 6, p. 9 [1]",
+        "",
+        "",
+        ""
+      ],
+      "images": 2
+    },
+    {
+      "page": 64,
+      "body_chars": 177,
+      "first_lines": [
+        "     Figure 7.17: Assam research severity map; source: DRMS paper, Fig. 7, p. 10 [1]",
+        "",
+        "",
+        ""
+      ],
+      "images": 2
+    },
+    {
+      "page": 65,
+      "body_chars": 1841,
+      "first_lines": [
+        "      Figure 7.19: Research decision-support dashboard; source: DRMS paper, Fig. 8, p. 11 [1]",
+        "",
+        "The manuscript's baseline assigns Lakhimpur a HIGH class and reports food, water, medical",
+        ""
+      ],
+      "images": 1
+    },
+    {
+      "page": 66,
+      "body_chars": 3047,
+      "first_lines": [
+        "                 Table 7.4: Research study versus current implementation",
+        "",
+        " Aspect                        Supplied Assam study          Current repository",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 67,
+      "body_chars": 3316,
+      "first_lines": [
+        "7.7 Sustainability Impact Assessment and Rubric Justification",
+        "",
+        "7.7.1 Assessment boundary and reporting basis",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 68,
+      "body_chars": 3605,
+      "first_lines": [
+        " Topic                 Current baseline       Proposed next target    Evidence needed",
+        "",
+        "                        862.89 kB minified       Evaluate route-based     Saved build reports and",
+        "  Initial frontend transfer   main JS; 260.52 kB        splitting and compare    browser transfer"
+      ],
+      "images": 0
+    },
+    {
+      "page": 69,
+      "body_chars": 4288,
+      "first_lines": [
+        "                                                                         Evidence-based",
+        " Criterion         Weight           Rating             Points",
+        "                                                                                         justification",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 70,
+      "body_chars": 2398,
+      "first_lines": [
+        "CHAPTER 8: CONCLUSION",
+        "",
+        "DRMS  connects  district  records,  geographic  views,  prediction and  response-planning",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 71,
+      "body_chars": 2071,
+      "first_lines": [
+        "The research manuscript has only one HIGH-class observation and inconsistent numerical",
+        "",
+        "classification metrics. Its notebooks, raw predictions and complete analytical datasets were",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 72,
+      "body_chars": 2747,
+      "first_lines": [
+        "REFERENCES",
+        "",
+        "[1] P. Solanke, A. Kukreja, A. Lakshawani, and D. Bajaj, \u201cA Data-Driven Intelligent",
+        "Framework for Disaster Risk Assessment and Resource Allocation Optimization,\u201d supplied"
+      ],
+      "images": 0
+    },
+    {
+      "page": 73,
+      "body_chars": 523,
+      "first_lines": [
+        "US10445303B2,         Oct.         15,        2019.         Publication         record:",
+        "https://patents.google.com/patent/US20130332474A1/en  . Legal  status not independently",
+        "determined.",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 74,
+      "body_chars": 527,
+      "first_lines": [
+        "APPENDIX I: PROJECT EVIDENCE AND",
+        "SUPPORTING DOCUMENTS",
+        "",
+        "A. IPR and Research Publication Evidence"
+      ],
+      "images": 1
+    },
+    {
+      "page": 75,
+      "body_chars": 2947,
+      "first_lines": [
+        "                        Table A.1: Supporting-document register",
+        "",
+        " Document                    Evidence available             Submission action",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 76,
+      "body_chars": 2369,
+      "first_lines": [
+        " File in docs/blackbook                        Purpose",
+        "",
+        " report_content.md                                  Editable chapter text and source attributions",
+        ""
+      ],
+      "images": 0
+    },
+    {
+      "page": 77,
+      "body_chars": 239,
+      "first_lines": [
+        "E. Video Presentation",
+        "",
+        "Department-approved              video                presentation                 folder:",
+        ""
+      ],
+      "images": 0
+    }
+  ]
+}

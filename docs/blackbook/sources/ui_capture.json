@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-19",
+  "mode": "Actual local UI; API credentials disabled in preview process",
+  "screenshots": [
+    "ui_01_state_selection.png",
+    "ui_02_dashboard.png",
+    "ui_03_weather.png",
+    "ui_04_analytics.png",
+    "ui_05_resources.png",
+    "ui_06_routing.png",
+    "ui_07_alerts.png",
+    "ui_08_reports.png"
+  ],
+  "page_errors": []
+}

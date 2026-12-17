@@ -1,0 +1,1426 @@
+
+--- PAGE 1 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+    Capstone Project Report Format for Computer Department
+
+                  Academic Year: 2026-27
+
+Sequence in which Pages should be arranged in the Report:
+
+
+       ●​  Title Page
+
+       ●​  Certificate Page
+
+                        ​   Certificate of Industrial Project from Industry (If any)
+
+       ●​ Report Approval
+
+       ●​ Declaration
+
+       ●​ Acknowledgement
+
+       ●​ Course Outcomes & CO-PO-PSO Mapping (specific to your project)
+
+       ●​ Table of Contents
+
+             1.​ Chapter Index
+             2.​ List of Figures
+             3.​ List of Tables
+
+       ●​ Abstract (200 to 300 words)
+
+       ●​ Chapters
+
+References (papers + books +Patent)
+
+Appendix - I
+
+1.IPR Documents Proof :-
+
+          ●​ Research Paper published in Conference / Journal
+
+          ●​  Certification of publication/presentation
+
+2. Award certificate for project competition (if any)
+
+3. Progress review sheet 1 and 2
+
+      Note : One Video Presentation :- Folder link will be shared in the mail
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 2 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+                              Index
+
+             Title                         ​  ​           ​           ​           ​           ​           Page No.
+
+     Abstract
+
+      Chapter 1: Introduction
+
+       1.1 Introduction
+
+​      1.2 Motivation
+
+​      1.3 Problem Definition
+
+       1.4 Existing Systems
+
+       1.5 Lacuna of the existing systems
+
+​      1.6 Relevance of the Project
+
+​      1.7 Alignment with the United Nations SDGs
+
+      Chapter 2: Literature Survey & Analysis
+
+       A. Brief Overview of Literature Survey
+
+       B. Related Works
+
+       2.1 Research Papers Referred
+
+            a. Abstract of the research paper
+
+           b. Inference drawn
+
+       2.2 Patent search
+
+      Links  1. European Patent
+
+                2. US patent
+
+        2.3. Inference drawn
+
+       2.4 Comparison with the existing system
+
+       2.5 Feasibility Analysis
+
+              a.​ Technical Feasibility
+
+             b.​ Economic and Financial Feasibility - Proposed budget
+
+               c.​ Cost-effectiveness analysis
+
+             d.​ Operational feasibility & Risk and mitigation analysis
+
+             e.​ Environmental and sustainability feasibility
+
+                  f.​  Legal, ethical and privacy feasibility
+
+       2.6 Expected Outcomes / Deliverables
+
+      Chapter 3: Requirement Gathering for the Proposed System
+
+       3.1 Introduction to requirement gathering
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 3 ---
+           VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+3.2 Functional Requirements
+
+3.3 Non-Functional Requirements
+
+3.4. Hardware, Software and tools utilized
+
+3.5 Constraints
+
+Chapter 4: Proposed Design
+
+4.1 Block diagram of the system
+
+4.2 Modular design of the system
+
+4.3 Detailed Design
+
+4.4 Project Scheduling & Tracking using Timeline / Gantt Chart
+
+4.5 Sustainability by Design Decisions
+
+Chapter 5: Implementation of the Proposed System
+
+5.1. Methodology employed for development
+
+5.2 Algorithms and flowcharts for the respective modules developed
+
+5.3 Datasets source and utilization
+
+Chapter 6: Testing of the Proposed System
+
+6.1 Introduction to testing
+
+6.2. Types of tests Considered
+
+6.3 Various test case scenarios considered & its Results
+
+6.4 Inference drawn from the test cases
+
+Chapter 7: Results and Discussion
+
+7.1. Screenshots of User Interface (UI) for the respective module
+
+7.2. Performance Evaluation measures
+
+7.3. Input Parameters / Features considered
+
+7.4. Graphical and statistical output
+
+7.5. Comparison of results with existing systems
+
+7.6. Inference drawn
+
+7.7 Sustainability Impact Assessment and Rubric Justification
+
+Chapter 8: Conclusion
+
+8.1 Limitations
+
+8.2 Future Scope
+
+
+References
+
+
+
+                       Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 4 ---
+          VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+Appendix
+
+1. IPR Document Details
+ ●​   Paper published
+ ●​    Certificate of publication
+ ●​    Plagiarism report
+ ●​    Project review sheet
+
+2. Competition certificates
+
+
+
+
+
+                      Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 5 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+
+
+VIVEKANAND EDUCATION SOCIETY’S INSTITUTE OF TECHNOLOGY
+
+        An Autonomous Institute Affiliated to the University of Mumbai
+
+          DEPARTMENT OF COMPUTER ENGINEERING
+
+
+
+
+
+                    CAPSTONE PROJECT–II
+
+                      PROJECT REPORT
+
+               [ENTER THE APPROVED PROJECT TITLE]
+
+                 Submitted in partial fulfilment of the requirements for the
+
+            Bachelor of Engineering (B.E.) Degree in Computer Engineering
+
+                         Semester VII | Academic Year 2026–27
+
+                                  Submitted by
+
+                            [Student Name 1] – [Class / Roll No.]
+
+                            [Student Name 2] – [Class / Roll No.]
+
+                            [Student Name 3] – [Class / Roll No.]
+
+                            [Student Name 4] – [Class / Roll No.]
+
+                                     Project Mentor
+
+                          [Name and Designation]
+
+                                 A.​Y. 2026–27
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 6 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+General Instructions
+
+
+    ●​  Report should include proper table of content
+
+    ●​  Figure/Table should be appropriately named & should be included in list of Figures
+
+      / Tables.
+
+    ●​ The report should be justified.
+
+    ●​  Line spacing should be 1.5.
+
+    ●​  Fonts for Heading/ Section / subsection / Body Text)
+   Heading 1 (Times New Roman 20 Bold)
+
+    Heading 2 (Times New Roman 16 Bold)
+
+     Heading 3 (Times New Roman 14 Bold)
+
+     Heading 4 (Times New Roman 14)
+
+     Body Text (Times New Roman 12)
+
+
+Formatting guidelines
+
+ Element                    Required format
+ Font                          Times New Roman throughout
+ Chapter heading (Heading 1)      20 pt, bold
+ Section heading (Heading 2)      16 pt, bold
+ Subsection heading (Heading 3)    14 pt, bold
+ Body text                     12 pt, justified
+ Line spacing                        1.5 for body text
+                           Number sequentially by chapter; add descriptive captions
+ Figures and tables
+                              and include them in the relevant lists
+                                Update the Table of Contents, List of Figures and List of
+ Contents
+                                   Tables after final formatting
+                               Use one consistent citation style throughout; follow the
+ References
+                                department-approved style and cite every source used
+
+Final quality checklist
+
+●​ Keep the page sequence specified in this template.
+●​ Ensure the title, student names, roll numbers, mentor details and academic year are
+
+    accurate.
+●​ Use original writing; cite all external ideas, figures, datasets, code, papers and patents.
+●​ Include evidence for implementation, testing, validation, performance and deployment
+
+    claims.
+●​ Check that every figure/table is numbered, captioned and referred to in the text.
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 7 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+●​ Attach the required IPR/publication evidence, plagiarism report, AI-content detection report,
+   competition certificates (if applicable), and Progress Review Sheets 1 and 2.
+●​ Add the video presentation using the folder/link communicated by the department; do not
+   embed a broken or access-restricted link.
+●​ Obtain mentor guidance and the required signatures/approvals before final submission.
+
+Note: Where a signature, grade, approval or certificate must be issued by the Institute,
+
+mentor, examiner or industry partner, leave the designated space for the authorized
+
+person. Do not self-certify or fabricate approvals.
+
+References (template)
+
+
+ASME standard
+Book,
+[1] Merritt, H. E., 1971, Gear Engineering, Pitman, New York, pp. 82–83.
+
+Journal Paper,
+[2] Arakere, N. K., and Nataraj, C., 1998, “Vibration of High-Speed Spur Gear Webs,” ASME
+Journal of Vibration Acoustics, 120(3), pp. 791–800.
+
+Proceeding Paper,
+[3] Stewart, R. M., 1977, “Some Useful Data Analysis Techniques for Gearbox Diagnostics,”
+Proceedings of the Meeting on the Application of Time Series Analysis, ISVR, University of
+Southampton, Southampton, UK.
+
+Thesis,
+[4] Kong, D. W., 2008, “Research on the Dynamics and Fault Diagnosis of the Large Gear
+Transmission Systems,” Ph.D., thesis, JiLin University, Changchun, China.
+
+Patent
+Patents Basic Format:
+[1] J. K. Author, “Title of patent,” U.S. Patent x xxx xxx, Abbrev. Month, day, year.
+Example:
+ [1]  J. P. Wilkinson, “Nonlinear resonant circuit devices,” U.S. Patent 3 624 125, July 16,
+1990. NOTE: Use “issued date” if several dates are given.
+--------------------------------------------------------------
+
+IEEE standard
+Book,
+[1] J. F. Curtis, (Ed.), Processes and Disorders of Human Comm-unication. New York: Harper
+and Row, 1978.
+
+Journal Paper,
+[2]  J. Schroeterand M. M. Sondhi, “Techniques for estimating vocal-tract shapes from the
+speech signal,”IEEE Trans. Speech Audio Process., vol. 2, no. 1, pp. 133–150, 1994.
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 8 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+
+Proceeding paper,
+[3]  J. M. Pardo, “Vocal tract shape analysis for children,” in Proc. IEEE Int. Conf. Acoust.,
+Speech, Signal Process., 1982, pp. 763–766.
+
+Patent
+Patents Basic Format:
+[1] J. K. Author, “Title of patent,” U.S. Patent x xxx xxx, Abbrev. Month, day, year.
+Example:
+ [1]  J. P. Wilkinson, “Nonlinear resonant circuit devices,” U.S. Patent 3 624 125, July 16,
+1990. NOTE: Use “issued date” if several dates are given.
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 9 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+    VIVEKANAND EDUCATION SOCIETY’S INSTITUTE OF
+                TECHNOLOGY
+      An Autonomous Institute Affiliated to University of Mumbai
+                 Department of Computer Engineering
+
+
+
+
+
+                                 Project Report on
+
+
+            PROJECT TITLE
+
+
+In partial fulfillment of the Fourth Year, Bachelor of Engineering (B.E.) Degree in
+
+Computer Engineering  at  the University of Mumbai for the Academic Year
+
+2026-27
+
+
+                            Submitted by
+                ABC (D17 - A , Roll no -  )
+                 PQR (D17 - A , Roll no -  )
+
+
+
+                              Project Mentor
+                         Dr./Mr. / Mrs. Name of Mentor
+
+
+                                  (2026-27)
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 10 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+
+
+    VIVEKANAND EDUCATION SOCIETY’S INSTITUTE OF
+                TECHNOLOGY
+    An Autonomous Institute Affiliated to University of Mumbai
+            Department of Computer Engineering
+
+
+
+
+
+​                               ​
+                  Certificate
+This  is  to  certify  that Group members name   of  Fourth Year Computer
+Engineering studying in Vivekanand Education Society’s Institute of Technology,
+affiliated to University of Mumbai have satisfactorily completed the project on
+“Exact title of the project” as a part of their coursework of Capstone Project - II
+for Semester-VII under the guidance of their mentor Prof. xyz in the year 2026-27
+.
+
+This  thesis/dissertation/project  report  entitled  (Title) by  (Author Name)  is
+approved for the degree of ____________ (Degree details).
+
+​         ​         ​         ​
+Programme Outcomes            Grade
+
+PO1,PO2,PO3,PO4,PO5,PO6,PO7,
+PO8, PO9, PO10, PO11, PSO1, PSO2
+
+
+
+
+Date:
+
+Project Guide:
+
+------------------------------------------
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 11 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+
+
+This page should have the certificate of industrial project (If any)
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 12 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+          Project Report Approval
+                 For
+        B. E(Computer Engineering)
+
+
+
+
+This  thesis/dissertation/project  report  entitled  (Title) by  (Author Name)  is
+
+approved for the degree of ____________ (Degree details).
+
+
+
+
+
+                                                                   Internal Examiner
+
+                                                       ---------------------------------------------
+
+
+                                                             External Examiner
+
+                                                       ---------------------------------------------
+
+
+
+                                             Head of the Department
+
+                                                     -----------------------------------------------
+
+                                                                          Principal
+
+                                                     -----------------------------------------------
+
+
+Date:
+Place:
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 13 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+
+                Declaration
+
+
+We declare that this written submission represents our ideas in our own words and
+where others' ideas or words have been included, we have adequately cited and
+referenced the original sources. We also declare that we have adhered to  all
+principles of academic honesty and  integrity and have not misrepresented or
+fabricated or falsified any idea/data/fact/source in our submission. We understand
+that any violation of the above will be cause for disciplinary action by the Institute
+and can also evoke penal action from the sources which have thus not been
+properly cited or from whom proper permission has not been taken when needed.
+
+
+-----------------------------------------               -----------------------------------------
+(Signature)                                   (Signature)
+-----------------------------------------               -----------------------------------------
+(Name of student and Roll No.)           (Name of student and Roll No.)
+
+
+
+-----------------------------------------               -----------------------------------------
+(Signature)                                   (Signature)
+-----------------------------------------               -----------------------------------------
+(Name of student and Roll No.)           (Name of student and Roll No.)
+
+
+
+Date:
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 14 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+        ACKNOWLEDGEMENT
+
+
+We are thankful to our college Vivekanand Education Society’s Institute of Technology for
+
+considering our project and extending help at all stages needed during our work of collecting
+
+information regarding the project.
+
+
+It gives us immense pleasure to express our deep and sincere gratitude to Assistant Professor
+
+(Project Guide) for her kind help and valuable advice during the development of project
+
+synopsis and for her guidance and suggestions.
+
+
+We are deeply indebted to our Principal Dr. (Mrs.) J.M. Nair and the Head of the Computer
+
+Department Dr. (Mrs.) Nupur Giri for giving us this valuable opportunity to do this project.
+
+
+We express our hearty thanks to them for their assistance without which it would have been
+
+difficult to finish this project report successfully.
+
+
+We convey our deep sense of gratitude to all teaching and non-teaching staff for their constant
+
+encouragement, support and selfless help throughout the project work. It is a great pleasure to
+
+acknowledge the help and suggestion, which we received from the Department of Computer
+
+Engineering.
+
+
+We wish to express our profound thanks to all those who helped us in gathering information
+
+about the project. Our families too have provided moral support and encouragement several
+
+times.
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 15 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+
+        DEPARTMENT OF COMPUTER ENGINEERING
+
+
+COURSE OUTCOMES FOR CAPSTONE PROJECT–II
+
+   Course
+                                         Description
+  Outcome
+    CO1     Implement and integrate all modules of the proposed system effectively.
+              Perform testing, debugging, validation, and performance optimization of
+    CO2
+               the developed solution.
+              Analyze  project outcomes  using  appropriate  engineering  tools and
+    CO3
+                metrics.
+              Demonstrate deployment readiness, usability, security, scalability, and
+    CO4
+                 sustainability considerations.
+               Analyze,  interpret, and present research outcomes  effectively using
+    CO5      appropriate research methodologies, analytical tools, and presentation
+               techniques.
+               Present  and  defend  the  complete  project  professionally  through
+    CO6      demonstrations,    presentations,   and   comprehensive    technical
+              documentation.
+
+
+
+CO–PO–PSO Mapping Table
+
+                                                 PO1  PO1  PSO  PSO
+CO  PO1  PO2  PO3  PO4  PO5  PO6  PO7  PO8  PO9
+                                                              0     1     1     2
+ CO1  2     3     3     –     3     –     –     –     3     –     2     3     3
+ CO2  2     3     2     3     3     –     –     –     2     –     2     3     2
+ CO3  2     3     2     3     3     –     –     –     –     2     2     3     2
+ CO4  2     2     3     2     3     2     3     2     –     –     3     3     3
+ CO5  2     3     –     3     3     –     –     2     –     3     2     2     2
+ CO6  –     –     –     –     2     –     –     2     3     3     2     2     2
+
+
+Mapping scale: 3 = High correlation; 2 = Moderate correlation; 1 = Low correlation; – = No
+
+direct correlation.
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 16 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+TABLE OF CONTENTS
+
+[In Microsoft Word, use References → Table of Contents → Automatic Table after applying
+
+heading styles. Update the table after all editing and pagination are complete.]
+
+
+LIST OF FIGURES
+
+[Insert figure number, caption and page number for every figure in the report.]
+
+
+LIST OF TABLES
+
+[Insert table number, caption and page number for every table in the report.]
+
+
+LIST OF ABBREVIATIONS (IF REQUIRED)
+
+[List abbreviations alphabetically with their full forms.
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 17 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+                    ABSTRACT
+
+[Write 200–300 words. Briefly state the problem and  its significance, the project objective,
+
+proposed approach/methodology, major technologies or  datasets, key implementation and
+
+evaluation outcomes, and the main conclusion. Include quantitative results where available.
+
+Avoid citations, unexplained abbreviations and claims not supported by the report.]
+
+Keywords: [Provide 4–6 relevant keywords]
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 18 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+CHAPTER 1: INTRODUCTION
+
+
+1.1 Introduction
+
+[Introduce the application domain, context and need for the project.]
+
+
+1.2 Motivation
+
+[Explain the practical, technical, research or societal motivation.]
+
+
+1.3 Problem Definition
+
+[State the specific problem, target users/stakeholders, scope and intended outcome clearly.]
+
+
+1.4 Existing Systems
+
+[Describe relevant existing approaches or systems, supported by citations.]
+
+
+1.5 Lacunae in Existing Systems
+
+[Identify limitations or gaps supported by the literature and comparison; avoid unsupported
+
+claims.]
+
+
+1.6 Relevance of the Project
+
+[Explain expected relevance, beneficiaries, application context and potential impact.]
+
+1.7 Alignment with the United Nations Sustainable Development Goals (SDGs)
+
+Identify only the UN Sustainable Development Goals directly relevant to your project.
+
+Explain how the project objectives or features relate to the selected SDGs. Where possible,
+
+identify a relevant SDG target and provide measurable evidence or an indicator.
+
+Do not claim an SDG impact that is not supported by the project scope or results.
+
+SDG alignment table
+
+
+                               Project        Expected        or
+SDG  No.  and Relevant  SDG                                    Indicator     /
+                        Component   / Demonstrated
+Name         Target                                         Evidence
+                              Objective       Contribution
+
+
+                                [Relevant                               [Metric,      test
+[SDG   number [Target number                   [Specific
+                           module       or                       result  or  other
+and name]     or description]                   contribution]
+                                  objective]                            evidence]
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 19 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+[Additional
+                [Relevant
+SDG,               if                 [Project feature] [Contribution]       [Evidence]
+                 target]
+applicable]
+
+
+Instructions for students
+
+   ●​ Select SDGs based on a genuine connection to the project.
+
+   ●​ Explain the relationship rather than listing SDG names alone.
+
+   ●​ Include evidence wherever available.
+
+   ●​ Mention SDG alignment in the abstract only when relevant and justified.
+
+
+CHAPTER 2: LITERATURE SURVEY
+
+
+2.1 Brief Overview of the Literature Survey
+
+[Explain the search scope, keywords, databases/sources and selection criteria used, where
+
+applicable.]
+
+
+2.2 Related Works / Research Papers Referred
+
+[For each important paper, provide the complete citation, problem addressed, method,
+
+dataset/setting, main findings, limitations and inference relevant to your project.]
+
+                                                              Limitations      /
+ Paper / citation    Method / approach  Key findings
+                                                             inference
+ [Author, year]        [Method]             [Finding]             [Inference]
+ [Author, year]        [Method]             [Finding]             [Inference]
+
+
+
+2.3 Patent Search
+
+[Document relevant patent searches, including search terms, patent title/number, jurisdiction,
+
+link, status/date checked and relevance. Include European Patent Office and US patent search
+
+links where relevant. Do not claim legal freedom to operate without qualified review.]
+
+
+2.4 Inference Drawn
+
+[Synthesize what the literature and patent search indicate; explain how the proposed project
+
+responds to identified gaps.]
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 20 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+2.5 Comparison with Existing Systems
+
+                                                                  Difference   in
+                 Features     /
+ System / paper                  Strengths       Limitations     proposed
+              method
+                                                     work
+ [Existing
+                    [Details]          [Strengths]       [Limitations]     [Comparison]
+ system 1]
+ [Existing
+                    [Details]          [Strengths]       [Limitations]     [Comparison]
+ system 2]
+
+2.6 Feasibility Analysis
+
+[Students should provide supporting evidence through a cost estimate, resource requirements,
+
+risk assessment, expected benefits, and measurable outcomes.]
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 21 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+CHAPTER 3: REQUIREMENT GATHERING FOR THE PROPOSED SYSTEM
+
+
+3.1 Introduction to Requirement Gathering
+
+[Describe stakeholders, requirement-gathering methods and scope.]
+
+
+3.2 Functional Requirements
+
+[List the functions the system must perform. Use uniquely identified, testable requirements
+
+such as FR-01, FR-02, etc.]
+
+
+3.3 Non-Functional Requirements
+
+[Specify measurable expectations for performance, security, usability, reliability, accessibility,
+
+scalability and maintainability, as applicable.]
+
+
+3.4 Hardware, Software, Technologies and Tools Utilized
+
+ Category                  Tool / specification        Purpose / version
+                                [Processor,         RAM,
+ Hardware                                              [Purpose]
+                             device/sensors]
+ Software / OS             [Name and version]          [Purpose]
+ Languages / frameworks    [Name and version]          [Purpose]
+ Database / cloud / APIs     [Name and version]          [Purpose]
+ Testing / analytics / version
+                        [Name and version]          [Purpose]
+ control
+
+
+
+3.5 Constraints
+
+[Describe project boundaries, resource/time constraints, dependencies, data availability,
+
+ethical/privacy requirements and assumptions.]
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 22 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+CHAPTER 4: PROPOSED DESIGN
+
+
+4.1 Block Diagram of the System
+
+[Insert a  legible,  labelled system block diagram. Explain the main components and
+
+data/control flow below it.]
+
+
+4.2 Modular Design of the System
+
+[Describe each module, its responsibilities, inputs/outputs, interfaces and dependencies.]
+
+
+4.3 Detailed Design
+
+[Include  relevant  architecture,  UML/ER  diagrams,  database  schema,  API  design,
+
+sequence/activity diagrams, security design or model design as applicable. Explain each
+
+diagram.]
+
+
+4.4 Project Scheduling and Tracking
+
+[Insert a Gantt chart/timeline showing  tasks, milestones, planned  vs. actual progress,
+
+dependencies and risks. Explain any deviations.]
+
+
+4.5 Sustainability-by-Design Decisions
+
+[Explain design choices that reduce unnecessary compute/storage/network  use, extend
+
+hardware life, improve accessibility/inclusion, protect privacy or reduce operational waste,
+
+only where relevant. State trade-offs.]
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 23 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+CHAPTER 5: IMPLEMENTATION OF THE PROPOSED SYSTEM
+
+
+5.1 Methodology Employed for Development
+
+[Describe the development workflow, environment, design choices and implementation
+
+sequence.]
+
+
+5.2 Algorithms and Flowcharts for Modules Developed
+
+[Provide pseudocode/algorithms and clear flowcharts for important modules. Explain inputs,
+
+outputs and relevant implementation decisions. Avoid pasting large code listings into the
+
+main chapter.]
+
+
+5.3 Dataset Sources and Utilization
+
+[For  each  dataset,  state  source/link,  access  date,  licence/permission,  size,  features,
+
+preprocessing, train/validation/test split and intended use. For projects without datasets,
+
+describe the data or test inputs used.]
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 24 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+CHAPTER 6: TESTING OF THE PROPOSED SYSTEM
+
+
+6.1 Introduction to Testing
+
+[State the testing objectives, scope, environment and strategy.]
+
+
+6.2 Types of Tests Considered
+
+[Select relevant  tests, such as unit, integration, system, usability, security, performance,
+
+compatibility, acceptance or model validation. Explain why each is appropriate.]
+
+
+6.3 Test Case Scenarios
+
+            Module   /  Input     /
+                                      Expected     Actual        Status     /
+ Test ID      requiremen  preconditio
+                                            result        result       evidence
+                   t          n
+                                                                             [Pass/Fail +
+ TC-01        [Module]      [Input]        [Expected]    [Actual]
+                                                                           reference]
+                                                                             [Pass/Fail +
+ TC-02        [Module]      [Input]        [Expected]    [Actual]
+                                                                           reference]
+                                                                             [Pass/Fail +
+ TC-03        [Module]      [Input]        [Expected]    [Actual]
+                                                                           reference]
+
+
+
+6.4 Inference Drawn from Test Cases
+
+[Summarize pass/fail trends, defects identified, fixes applied, unresolved issues and evidence
+
+supporting validation.]
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 25 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+CHAPTER 7: RESULTS AND DISCUSSION
+
+
+7.1 User Interface Screenshots for Respective Modules
+
+[Insert clear screenshots with figure numbers and captions. Explain the workflow and what
+
+each screenshot demonstrates. Remove personal, confidential or sensitive information.]
+
+
+7.2 Performance Evaluation Measures
+
+[Define each metric, why it is suitable, the test setup and measured values. For ML/AI systems,
+
+report suitable metrics and evaluation protocol; for other systems, report relevant latency,
+
+throughput, reliability, resource use or task success measures.]
+
+
+7.3 Input Parameters / Features Considered
+
+[Describe inputs, features, parameters, configuration values and their rationale.]
+
+
+7.4 Graphical and Statistical Output
+
+[Include labelled graphs/tables with units, legends, sample sizes and interpretation. State
+
+uncertainty or repeated-run information where appropriate.]
+
+
+7.5 Comparison of Results with Existing Systems
+
+[Compare with baselines or prior work using fair, clearly stated conditions. Cite sources and
+
+disclose differences in datasets, hardware, settings or metrics.]
+
+
+7.6 Inference Drawn
+
+[Explain what the evidence demonstrates, whether objectives were met, key trade-offs,
+
+limitations and unexpected results. Avoid claims beyond the evidence.]
+
+
+7.7 SUSTAINABILITY IMPACT ASSESSMENT AND RUBRIC JUSTIFICATION
+
+[Define the reporting boundary and period; identify material impacts; use indicators and a
+
+stated method; compare results with a baseline/target where possible; link relevant SDG
+
+targets; identify governance, social and environmental effects; and disclose limitations and
+
+data gaps.]
+
+
+7.7.1 Scope, boundary and evidence
+
+[State project life-cycle stages and system boundary (e.g., development, training, hosting,
+
+usage, maintenance and  disposal), reporting period, locations/users, included/excluded
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 26 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+processes, data sources, assumptions and known gaps. Distinguish measured data from
+
+estimates.]
+
+
+7.7.2 Material sustainability topics
+
+[Identify which environmental, social and governance topics are material to this specific
+
+project and why. Consider energy/compute, emissions, water if relevant, materials/e-waste,
+
+accessibility, inclusion, user well-being, privacy/security, fairness, safety, accountability and
+
+community effects. Identify only whichever is applicable to your project]
+
+
+ Dimension  /  Project relevance  Indicator    /  Evidence      Boundary   /
+ topic        and     potential  unit           source          limitation
+              impact
+ Environment:  [Why  material  /  [kWh, runtime,  [Meter/log/pro  [Period      /
+ energy      /  N/A rationale]      cloud    usage,  vider data]      estimate]
+ compute                           proxy]
+ Environment:  [Why  material  /  [kg       CO₂e,  [Method     /  [Scope / factor
+ emissions   /  N/A rationale]       distance,         factor source]    limits]
+ travel                              proxy]
+ Environment:  [Why  material  /  [kg,             [Inventory   /  [End-of-life
+ materials    / N/A rationale]       reuse/recyclin   record]         gap]
+ waste                            g count]
+ Social:  access  [Affected  users  /  [Task  success,  [Test / survey]   [Sample size /
+ /  inclusion /  groups]               accessibility                        bias]
+ usability                             checks,    user
+                                    feedback]
+ Social: safety /  [Potential benefit /  [Incident         [Test / review /  [Ethics      /
+ well-being   /  harm]               count, outcome  consented      sample limits]
+ community                           metric,          study]
+                                    feedback]
+ Governance:    [Data and decision  [Vulnerabilities  [Audit  /  test  [Coverage    /
+ privacy     /  risks]                                 ,        access  evidence]        residual risk]
+ security     /                         controls,   bias
+ fairness                            checks]
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 27 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+7.7.3 Sustainability targets and progress
+
+[Set realistic project-specific targets where feasible. Identify baseline, target, time horizon,
+
+actual value, variance and corrective action. If no baseline exists, describe how it will be
+
+established.]
+
+
+ Topic / target   Baseline and  Target / due  Actual result  Status        /
+                 date          date                          corrective
+                                                              action
+ [e.g.,    reduce  [Baseline]      [Target]       [Measured      [Status/action]
+ redundant                                           result]
+ compute]
+ [e.g.,              [Baseline]      [Target]       [Measured      [Status/action]
+ accessibility   /                                     result]
+ privacy]
+ [e.g.,  waste  /  [Baseline]      [Target]       [Measured      [Status/action]
+ device reuse]                                        result]
+
+
+
+7.7.4 SDG alignment and evidence
+
+[State whether the connection  is design intent, expected contribution, tested output or
+
+demonstrated outcome. Avoid attributing broad SDG progress to a small prototype without
+
+evidence.]
+
+
+7.7.5 Sustainability assessment rubric
+
+Use the rubric below to make the basis for each rating transparent. Score only the evidence
+
+presented in the report. If a dimension is genuinely not applicable, explain why and mark
+
+N/A rather than assigning an arbitrary score. Mentor/examiner should apply the same
+
+descriptors consistently.
+
+
+ Criterion      Weig  0 – Not  1 – Initial  2           – 3 – Strong
+                 ht    evidenc              Developing
+                    ed
+ A.       Scope, 15%  No       Boundary/  Boundary  and  Clear   life-cycle
+ materiality and        boundar   topics       material topics  boundary,
+ baseline               y     or  stated  but  explained;        justified
+                          relevant   vague;  no  baseline partly  material  topics,
+                           topics                 defined          reporting period
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 28 ---
+                 VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+                            identifie   baseline                  and
+                    d          rationale                     baseline/data
+                                                           gaps stated
+B.          20%  No       Mentions   Uses   relevant  Quantifies/esti
+Environmental/         relevant   impacts      indicator(s)     mates  relevant
+resource               impact    without     with   method  energy,
+impacts                 consider  method or  and     some  emissions,
+                     ed        evidence    evidence        materials/waste
+                                                              or explains N/A
+                                                            with     sound
+                                                                       rationale;
+                                                     method    and
+                                                                        limits disclosed
+C. Social value, 20%  No social  Benefits     Stakeholders    Impact      on
+inclusion   and          effects     asserted    and    relevant  affected   users
+safety                  consider  without     usability/acces  assessed   with
+                     ed        stakeholde   sibility/safety    suitable
+                                      r evidence  measures        tests/feedback;
+                                                    identified        inclusion, safety
+                                                       and  limitations
+                                                       documented
+D.  Governance, 20%   Risks not  Generic     Relevant  risks  Data   handling,
+privacy,                 consider   statements  and    controls  consent/licensi
+security   and        ed        only        documented;     ng,      security,
+ethics                                 some            fairness/accoun
+                                                     verification       tability controls
+                                                       and          test
+                                                             evidence clearly
+                                                       documented
+E. SDG linkage 10%  No       SDGs listed  Relevant  SDG  Target-level
+and measurable        SDG/targ  without     target     and  mapping,
+targets                   et         causal       plausible        baseline/target/
+                         linkage    explanatio   indicator         indicator   and
+                            n            linked       to  supporting
+                                                  project          evidence;
+                                                             expected     vs
+                                                          demonstrated
+                                                            impact
+                                                                 distinguished
+F.           15%  No        Anecdotal   Metrics/metho  Evidence
+Measurement,            results     results; no  ds/results       traceable   and
+
+
+                              Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 29 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+ transparency           or       method or  partly           repeatable;
+ and                       limitatio   limitations  reproducible;    assumptions,
+ improvement           ns                       limitations       uncertainty,
+                                             noted          gaps       and
+                                                                    corrective/futur
+                                                             e        actions
+                                                                   disclosed
+
+
+
+Scoring method: rate each criterion 0–3. Weighted points = (criterion rating ÷ 3) × criterion
+
+weight. Total sustainability rubric score = sum of weighted points, out of 100. Suggested
+
+interpretation for formative feedback only: 0–39 = evidence insufficient; 40–59 = emerging;
+
+60–79 = satisfactory; 80–100 = strong. These bands are proposed for consistent project
+
+review and are not copied from SL2 or an external standard; the department may approve
+
+or revise them.
+
+
+7.7.6 Evidence and limitations statement
+
+[State which sustainability indicators were measured, estimated, tested qualitatively or not
+
+assessed; identify the evidence artefact (table, log, screenshot, survey, calculation, audit or
+
+source); explain data quality and limitations. Do not describe expected outcomes as achieved
+
+outcomes.]
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 30 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+CHAPTER 8: CONCLUSION
+
+
+8.1 Limitations
+
+[State current technical, data, evaluation, deployment or scope limitations candidly.]
+
+
+8.2 Future Scope
+
+[Identify   realistic   next   steps,  improvements,   extensions  or  deployment/research
+
+opportunities.]
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
+
+--- PAGE 31 ---
+                  VESIT | Department of Computer Engineering | Capstone Project–II | AY 2026–27
+
+APPENDIX – I: PROJECT EVIDENCE AND SUPPORTING DOCUMENTS
+
+
+A. IPR / Research Publication Evidence
+
+●​ Research paper published / accepted / presented (if applicable), with full citation and
+
+   status evidence.
+●​  Certificate of publication or presentation (if applicable).
+●​ Patent / IPR filing or related evidence, if applicable. Clearly distinguish filed, published,
+
+   granted and planned status.
+
+B. Project Competition / Award Certificates
+
+[Attach relevant certificates for project competitions or awards, if any. If not applicable, write
+
+“Not applicable.”]
+
+
+C. Progress Review Sheets
+
+[Attach Progress Review Sheet 1 and Progress Review Sheet 2 in the prescribed format.]
+
+
+D. Additional Supporting Material
+
+[Add only relevant supporting material such as consent/ethics approval where required,
+
+supplementary test results, user manuals or deployment evidence. Do not include confidential
+
+information without authorization.]
+
+
+E. Video Presentation
+
+[Insert the video presentation folder link shared by the department. Check that the link opens
+
+for authorized reviewers.]
+
+
+
+
+
+                               Capstone Project–II Blackbook | Academic Year 2026–27
